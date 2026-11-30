@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "name": "bat",
+      "version": "0.27.0",
+      "desc": "Cat clone with syntax highlighting and Git integration",
+      "deps": [],
+      "file": "bat-0.27.0.toml",
+      "size": 789,
+      "blake3": "84427968a30bb90459ca88c10a006461861706dd39dcaf8cc0b7edbf07db08a9"
+    },
+    {
+      "name": "fd",
+      "version": "10.5.2",
+      "desc": "Simple and fast alternative to find",
+      "deps": [],
+      "file": "fd-10.5.2.toml",
+      "size": 758,
+      "blake3": "f9fcb9c2ed4283867e1e5b0283712bc099941e771a376736388ada97db17b5ed"
+    },
+    {
+      "name": "fzf",
+      "version": "0.75.0",
+      "desc": "General-purpose command-line fuzzy finder",
+      "deps": [],
+      "file": "fzf-0.75.0.toml",
+      "size": 524,
+      "blake3": "86fff77eb444af2e58d8eee9084583d27a76a3a70acf7f0b0b2913356e486824"
+    },
+    {
+      "name": "htop",
+      "version": "3.5.3",
+      "desc": "Interactive process viewer",
+      "deps": [
+        "glibc",
+        "ncurses"
+      ],
+      "file": "htop-3.5.3.toml",
+      "size": 594,
+      "blake3": "8cc9d60a55a155ed025d654704a577e23451680ce1283b2d62320f8753908b9b"
+    },
+    {
+      "name": "jq",
+      "version": "1.7.1",
+      "desc": "Command-line JSON processor",
+      "deps": [
+        "glibc",
+        "oniguruma"
+      ],
+      "file": "jq-1.7.1.toml",
+      "size": 624,
+      "blake3": "50e07c3fb3bf1ce00282fe5c7cd870b0295f0edc4a26d9c2c20a70f0219c62d5"
+    },
+    {
+      "name": "nano",
+      "version": "9.3",
+      "desc": "Small friendly terminal text editor",
+      "deps": [
+        "glibc",
+        "ncurses"
+      ],
+      "file": "nano-9.3.toml",
+      "size": 568,
+      "blake3": "a98c1f306d09fce5029ecc2db9ab7c2054167f859a596f7f3183ce0ad1e2d0de"
+    },
+    {
+      "name": "ripgrep",
+      "version": "16.0.0",
+      "desc": "Line-oriented search tool using regex syntax",
+      "deps": [],
+      "file": "ripgrep-16.0.0.toml",
+      "size": 788,
+      "blake3": "3b43c61f8ac103c2ce3dd5d338a5287a7aa2c4e1699d56573d0328c62b03f773"
+    },
+    {
+      "name": "tmux",
+      "version": "3.8",
+      "desc": "Terminal multiplexer",
+      "deps": [
+        "glibc",
+        "libevent",
+        "ncurses"
+      ],
+      "file": "tmux-3.8.toml",
+      "size": 509,
+      "blake3": "3365ad57980022788e49b5ed5f22914396cc55bea4aff1c34ea0dd4fdedb3dc5"
+    },
+    {
+      "name": "zoxide",
+      "version": "0.10.0",
+      "desc": "Smarter cd command for navigating directories",
+      "deps": [],
+      "file": "zoxide-0.10.0.toml",
+      "size": 1042,
+      "blake3": "88d43c2ce3938bfc8bd244d33d07ee80d912e955803276d7164f921302eb65d5"
+    }
+  ]
+}

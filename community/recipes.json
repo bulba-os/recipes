@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "name": "bottom",
+      "version": "0.15.0",
+      "desc": "Cross-platform system monitor with graphs",
+      "deps": [],
+      "file": "bottom-0.15.0.toml",
+      "size": 816,
+      "blake3": "47ce0e06dc5db34a3e44d3d509b233d0822d46bf14889f1680d04b3a5190b001"
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8",
+      "desc": "Block-sorting file compressor and libbz2",
+      "deps": [
+        "glibc"
+      ],
+      "file": "bzip2-1.0.8.toml",
+      "size": 975,
+      "blake3": "12f14ef589ab21bee2908c7b7202c0a4e7c73167381816e570e9a30fbc522bd1"
+    },
+    {
+      "name": "curl",
+      "version": "8.23.0",
+      "desc": "Command-line HTTP and HTTPS client with libcurl",
+      "deps": [
+        "glibc",
+        "openssl"
+      ],
+      "file": "curl-8.23.0.toml",
+      "size": 919,
+      "blake3": "b32d992d932329e16ee7080e58989240cc8966338a84549485f91a94193c39eb"
+    },
+    {
+      "name": "delta",
+      "version": "0.23.0",
+      "desc": "Viewer for Git and diff output",
+      "deps": [],
+      "file": "delta-0.23.0.toml",
+      "size": 616,
+      "blake3": "0ba4b64f240381da798b15ac522a9154c56bdb6636274ba1bdef9282e6add9fd"
+    },
+    {
+      "name": "duf",
+      "version": "0.9.1",
+      "desc": "Disk usage and free space utility",
+      "deps": [],
+      "file": "duf-0.9.1.toml",
+      "size": 574,
+      "blake3": "9128a86280a2e29f8e337cce0f3521e8e2dfaa46165674ebfb08001d9cce588d"
+    },
+    {
+      "name": "dust",
+      "version": "1.2.8",
+      "desc": "More intuitive version of du",
+      "deps": [],
+      "file": "dust-1.2.8.toml",
+      "size": 609,
+      "blake3": "b755a3c2301b5d7ecbb75fad6db188657aea0a0c8146a4efae6bdacf9855adac"
+    },
+    {
+      "name": "ed",
+      "version": "1.22.6",
+      "desc": "Line-oriented text editor",
+      "deps": [
+        "glibc"
+      ],
+      "file": "ed-1.22.6.toml",
+      "size": 715,
+      "blake3": "faa972cbe28adec34fcf7f28aa032c97796ec8b4fa08dc73a3cbddcfb93df486"
+    },
+    {
+      "name": "fastfetch",
+      "version": "2.72.0",
+      "desc": "Fast system information display",
+      "deps": [
+        "glibc"
+      ],
+      "file": "fastfetch-2.72.0.toml",
+      "size": 1183,
+      "blake3": "6ed66edb18df799ed3065aa525eb85fee6743b359b12f9651fe6b1d567830ff9"
+    },
+    {
+      "name": "file",
+      "version": "5.45",
+      "desc": "File type identification utility and libmagic",
+      "deps": [
+        "glibc",
+        "zlib"
+      ],
+      "file": "file-5.45.toml",
+      "size": 704,
+      "blake3": "a83870ef2004bdcc798dd1c5977d9924d383acd3a884b84f343b7c3ee4d99b83"
+    },
+    {
+      "name": "gzip",
+      "version": "1.13",
+      "desc": "GNU compression and decompression utility",
+      "deps": [
+        "glibc"
+      ],
+      "file": "gzip-1.13.toml",
+      "size": 634,
+      "blake3": "885269813c98984154f79300959765dee13fc6dc36b46ca27bcb3643c306f1b0"
+    },
+    {
+      "name": "hello",
+      "version": "1.0.0",
+      "desc": "hello from a bulb recipe",
+      "deps": [],
+      "file": "hello-1.0.0.toml",
+      "size": 472,
+      "blake3": "e45ab81d6ef1413261223ade97ad8178d549790912d594d193553cf10924140f"
+    },
+    {
+      "name": "hyperfine",
+      "version": "2.0.0",
+      "desc": "Command-line benchmarking tool",
+      "deps": [],
+      "file": "hyperfine-2.0.0.toml",
+      "size": 834,
+      "blake3": "5375a9cb83e136323e3f36bbbe9f0af03d5eaceb93a781401303ca32595a93e9"
+    },
+    {
+      "name": "just",
+      "version": "1.59.0",
+      "desc": "Command runner",
+      "deps": [],
+      "file": "just-1.59.0.toml",
+      "size": 936,
+      "blake3": "b3e13908e04d1a2da9838dc34ed43660770a134fbf50283c84507fea27473b5d"
+    },
+    {
+      "name": "lazygit",
+      "version": "0.66.3",
+      "desc": "Terminal UI for Git commands",
+      "deps": [
+        "git"
+      ],
+      "file": "lazygit-0.66.3.toml",
+      "size": 628,
+      "blake3": "30808a5efcacc1fe271e97fa3f1af66e5969e8e94b726cbdbf04207fde346ad3"
+    },
+    {
+      "name": "less",
+      "version": "710",
+      "desc": "Pager for terminal output",
+      "deps": [
+        "glibc",
+        "ncurses"
+      ],
+      "file": "less-710.toml",
+      "size": 501,
+      "blake3": "b9d61ba33f12d52f59c87806c44cd3be074ce0c418e55bef263ce0c00dccd64e"
+    },
+    {
+      "name": "lsof",
+      "version": "4.99.5",
+      "desc": "List information about open files",
+      "deps": [
+        "glibc"
+      ],
+      "file": "lsof-4.99.5.toml",
+      "size": 618,
+      "blake3": "387398d845a5da3c0c20d6fbe9d3739711f3311a938f1dd360c0ca067caaec47"
+    },
+    {
+      "name": "lz4",
+      "version": "1.11.1",
+      "desc": "LZ4 compression tools and library",
+      "deps": [
+        "glibc"
+      ],
+      "file": "lz4-1.11.1.toml",
+      "size": 474,
+      "blake3": "9f6a06627d786e40a39b418c262ae6d19725014c62592fcba10c89aaaaaf1be2"
+    },
+    {
+      "name": "micro",
+      "version": "2.0.15",
+      "desc": "Modern terminal text editor",
+      "deps": [],
+      "file": "micro-2.0.15.toml",
+      "size": 938,
+      "blake3": "65af04367c91cf20a7d23befe7eae4322cc69ef845d1ee61a2051a67d29cb38b"
+    },
+    {
+      "name": "ncdu",
+      "version": "1.22",
+      "desc": "NCurses disk usage analyzer",
+      "deps": [
+        "glibc",
+        "ncurses"
+      ],
+      "file": "ncdu-1.22.toml",
+      "size": 636,
+      "blake3": "3a88b6759984826a9da3def56f06857479203e9e38a621b17f0d1bd8b5ab8c32"
+    },
+    {
+      "name": "p7zip",
+      "version": "17.06",
+      "desc": "7-Zip file archiver with high compression ratio",
+      "deps": [
+        "glibc"
+      ],
+      "file": "p7zip-17.06.toml",
+      "size": 973,
+      "blake3": "21ce896d38409c40f4d101d363c3efbbeb030adb74d37b4e0377975b4e0e49a6"
+    },
+    {
+      "name": "procs",
+      "version": "0.14.12",
+      "desc": "Modern replacement for ps",
+      "deps": [],
+      "file": "procs-0.14.12.toml",
+      "size": 560,
+      "blake3": "a8aa0440a67fa4e8d0fa21167606bcfcd84faf1305fa8d487fc601333cd346b7"
+    },
+    {
+      "name": "rsync",
+      "version": "3.5.2",
+      "desc": "Fast incremental file transfer utility",
+      "deps": [
+        "glibc"
+      ],
+      "file": "rsync-3.5.2.toml",
+      "size": 673,
+      "blake3": "d4bca8825329a4bbbf2be66d89cf0bd3a14ebe8ea35d590ad363405328e77372"
+    },
+    {
+      "name": "sd",
+      "version": "1.1.0",
+      "desc": "Intuitive find and replace CLI",
+      "deps": [],
+      "file": "sd-1.1.0.toml",
+      "size": 910,
+      "blake3": "615fb341e734b00449fdf11bd58f6c903d22dc1484785b0a07e09d75195a8118"
+    },
+    {
+      "name": "starship",
+      "version": "1.27.0",
+      "desc": "Minimal cross-shell prompt",
+      "deps": [],
+      "file": "starship-1.27.0.toml",
+      "size": 556,
+      "blake3": "dff36ff2d298a3c3719abfc64055f6513ba15ac9c8b216bb0967bf165c87b706"
+    },
+    {
+      "name": "strace",
+      "version": "6.15",
+      "desc": "System call tracer and signal decoder",
+      "deps": [
+        "glibc"
+      ],
+      "file": "strace-6.15.toml",
+      "size": 989,
+      "blake3": "d78e66972af6987344862cbe3c3f2a9b785b1caa3ede5c263b364ea09e637dfc"
+    },
+    {
+      "name": "tree",
+      "version": "2.2.1",
+      "desc": "Recursive directory listing utility",
+      "deps": [
+        "glibc"
+      ],
+      "file": "tree-2.2.1.toml",
+      "size": 630,
+      "blake3": "cd1deddcd9d431cfca232a0e7cebddf1793773e0a441a3c9516d0f7c037f0f21"
+    },
+    {
+      "name": "unzip",
+      "version": "6.0",
+      "desc": "ZIP archive extraction utility",
+      "deps": [
+        "glibc"
+      ],
+      "file": "unzip-6.0.toml",
+      "size": 741,
+      "blake3": "0c8c6bd8b6d3f1536620375196f0c01a9ab5d35394bba79f5561693c94c3fe2b"
+    },
+    {
+      "name": "wget",
+      "version": "1.25.0",
+      "desc": "Command-line file downloader",
+      "deps": [
+        "glibc",
+        "openssl",
+        "zlib"
+      ],
+      "file": "wget-1.25.0.toml",
+      "size": 686,
+      "blake3": "d0d9780a03482aaae5c227042c305b39a084b4fbf0168f0c4d94bbb82682004c"
+    },
+    {
+      "name": "which",
+      "version": "2.23",
+      "desc": "Locate a command in the executable search path",
+      "deps": [
+        "glibc"
+      ],
+      "file": "which-2.23.toml",
+      "size": 686,
+      "blake3": "a23cfedf26d704c2972ef3b759649b02283d92359d172685f2607c0662c744fb"
+    },
+    {
+      "name": "xz",
+      "version": "5.8.1",
+      "desc": "LZMA compression tools and liblzma",
+      "deps": [
+        "glibc"
+      ],
+      "file": "xz-5.8.1.toml",
+      "size": 920,
+      "blake3": "c4c24fab6744f1225815de6ec60c4cc550c8db6a646a96329fd90366fad0ed6a"
+    },
+    {
+      "name": "yazi",
+      "version": "26.9.1",
+      "desc": "Terminal file manager with image previews",
+      "deps": [],
+      "file": "yazi-26.9.1.toml",
+      "size": 1658,
+      "blake3": "6dd8dddd7f1f7803a9e78f237d4aa3a4b053418cf896990dcbaee6399dbdb9d5"
+    },
+    {
+      "name": "zellij",
+      "version": "0.46.1",
+      "desc": "Terminal workspace and multiplexer",
+      "deps": [],
+      "file": "zellij-0.46.1.toml",
+      "size": 550,
+      "blake3": "1723b981af68d6c0483f3da3971c0282042a02a44dc679fbfdebe84e80ccaf04"
+    },
+    {
+      "name": "zip",
+      "version": "3.0",
+      "desc": "ZIP archive creation utility",
+      "deps": [
+        "glibc",
+        "bzip2"
+      ],
+      "file": "zip-3.0.toml",
+      "size": 914,
+      "blake3": "460e7708b78701a031a75d0ff6da2e535d272aec27fd208a450dc67e9b03bd58"
+    },
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "desc": "Zstandard compression tools and library",
+      "deps": [
+        "glibc",
+        "lz4",
+        "xz",
+        "zlib"
+      ],
+      "file": "zstd-1.6.0.toml",
+      "size": 503,
+      "blake3": "b558b08eba11114f43bc8a39936af020b1931509b213a545d38a4e0e5db64047"
+    }
+  ]
+}
