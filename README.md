@@ -62,17 +62,17 @@ sudo bulb repo add community \
 ```sh
 # Search both enabled catalogs.
 bulb recipe search jq
-bulb recipe search delta
+bulb recipe search bottom
 
 # Inspect source, trust, and the signed TOML hash.
 bulb recipe info fzf
-bulb recipe info delta
+bulb recipe info bottom
 
 # Build an official recipe.
 bulb build fzf --out build
 
 # Build a community recipe with explicit consent.
-bulb build delta --allow-community --out build
+bulb build bottom --allow-community --out build
 ```
 
 Builds require `bubblewrap` (`bwrap`) and network access for recipe sources. Local recipe files require `--allow-local`:
