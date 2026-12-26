@@ -1,0 +1,24 @@
+[package]
+name = "make"
+version = "4.4.1"
+release = 1
+arch = "x86_64"
+desc = "GNU make build automation tool"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["make"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz"
+blake3 = "a7d8aee97b7e9a525ef561afa84eea0d929f246e3aafa420231c0602151cf9eb"
+extract = true
+strip = 1
+
+[build]
+build = ["./configure --prefix=\"$PREFIX\" --without-guile", "make"]
+check = ["./make --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "rm -f \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -18,4 +18,4 @@ strip = 1
 [build]
 build = ["./configure --prefix=\"$PREFIX\" --enable-utf8 --disable-nls --disable-libmagic", "make"]
 check = ["./src/nano --version"]
-install = ["make DESTDIR=\"$DESTDIR\" install"]
+install = ["make DESTDIR=\"$DESTDIR\" install", "rm -f \"$DESTDIR/usr/share/info/dir\""]

@@ -1,0 +1,26 @@
+[package]
+name = "lm-sensors"
+version = "3.6.2"
+release = 1
+arch = "x86_64"
+desc = "Hardware sensor monitoring tools and library"
+license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
+deps = ["glibc"]
+provides = ["lm-sensors", "sensors", "libsensors"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/lm-sensors/lm-sensors/archive/refs/tags/V3-6-2.tar.gz"
+blake3 = "e46bdd2e0e327293f14100347817a728bb6dea9f3875444775aae6f3a5bdc26a"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe" }
+prepare = ["sed -i 's|^EXLDFLAGS := .*|EXLDFLAGS := $(ALL_LDFLAGS)|' Makefile"]
+build = ["make CC=\"$CC\" PREFIX=\"$PREFIX\" MANDIR=/usr/share/man"]
+check = ["./prog/sensors/sensors -v"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" PREFIX=\"$PREFIX\" MANDIR=/usr/share/man install",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/lm-sensors/COPYING\"",
+]

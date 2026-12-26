@@ -1,0 +1,30 @@
+[package]
+name = "wtype"
+version = "0.5"
+release = 1
+arch = "x86_64"
+desc = "Wayland virtual keyboard and text input tool"
+license = "MIT"
+deps = ["glibc", "wayland", "wayland-protocols", "xkbcommon"]
+provides = ["wtype"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/atx/wtype/archive/refs/tags/v0.5.tar.gz"
+blake3 = "d913a8b29adfd8bde1862d1cac2a967595866fcadb36fd528edb70bf91289b1d"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  "cat > cross.ini <<EOF\n[binaries]\nc = '${CC:-cc}'\ncpp = '${CXX:-c++}'\nar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'\npkg-config = 'pkg-config'\n\n[host_machine]\nsystem = 'linux'\ncpu_family = 'x86_64'\ncpu = 'x86_64'\nendian = 'little'\nEOF",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload",
+  "ninja -C build",
+]
+check = ["./build/wtype 2>&1 | grep -q '^Usage:'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/wtype/LICENSE\"",
+]

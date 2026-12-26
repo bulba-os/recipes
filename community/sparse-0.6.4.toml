@@ -1,0 +1,25 @@
+[package]
+name = "sparse"
+version = "0.6.4"
+release = 1
+arch = "x86_64"
+desc = "Static analysis tool for C"
+license = "MIT"
+deps = ["glibc"]
+provides = ["sparse"]
+conflicts = []
+
+[[source]]
+url = "https://www.kernel.org/pub/software/devel/sparse/dist/sparse-0.6.4.tar.xz"
+blake3 = "d251d4c565464d97ed26076abf017cbc95dca9d132a3580d51aa8269b02e0a61"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" LLVM_CONFIG=false"]
+check = ["./sparse --version"]
+install = [
+  "make CC=\"$CC\" LLVM_CONFIG=false PREFIX=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/sparse/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,42 @@
+[package]
+name = "swaylock"
+version = "1.8.6"
+release = 1
+arch = "x86_64"
+desc = "Screen locker for Wayland"
+license = "MIT"
+deps = ["glibc", "wayland", "wayland-protocols", "xkbcommon", "cairo", "gdk-pixbuf", "pam"]
+provides = ["swaylock"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/swaywm/swaylock/releases/download/v1.8.6/swaylock-1.8.6.tar.gz"
+blake3 = "4c9a61f4e288f72e8c1d810b92313df374400fcc2c6db1936758506bce08b353"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Dman-pages=disabled",
+  "ninja -C build",
+]
+check = ["./build/swaylock --version"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/swaylock/LICENSE\"",
+]

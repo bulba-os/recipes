@@ -1,0 +1,27 @@
+[package]
+name = "html2text"
+version = "2.4.0"
+release = 1
+arch = "x86_64"
+desc = "html2text is a command line utility, written in C++, that converts HTML documents into plain text."
+license = "GPL-2.0-or-later"
+deps = ["glibc", "libstdc++"]
+provides = ["html2text"]
+conflicts = []
+
+[[source]]
+url = "https://gitlab.com/grobian/html2text/-/archive/v2.4.0/html2text-v2.4.0.tar.gz"
+blake3 = "6957c49ed07268e65d9243b8de4950075beaf1e087f20cff87dc36a3c59b604b"
+extract = true
+strip = 1
+
+[build]
+build = ["./configure --prefix=\"$PREFIX\" --disable-nls && make CC=\"$CC\" CXX=\"$CXX\""]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'html2text' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "install -Dm755 \"html2text\" \"$DESTDIR\"/usr/bin/html2text",
+  "install -Dm644 \"html2text.1\" \"$DESTDIR\"/usr/share/man/man1/html2text.1",
+  "install -Dm644 \"html2textrc.5\" \"$DESTDIR\"/usr/share/man/man5/html2textrc.5",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/html2text/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

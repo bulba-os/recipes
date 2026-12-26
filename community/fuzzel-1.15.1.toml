@@ -1,0 +1,43 @@
+[package]
+name = "fuzzel"
+version = "1.15.1"
+release = 1
+arch = "x86_64"
+desc = "Wayland application launcher"
+license = "MIT"
+deps = ["glibc", "fcft", "tllist", "fontconfig", "pixman", "cairo", "wayland", "wayland-protocols", "xkbcommon", "libpng"]
+provides = ["fuzzel"]
+conflicts = []
+
+[[source]]
+url = "https://codeberg.org/dnkl/fuzzel/releases/download/1.15.1/fuzzel-1.15.1.tar.gz"
+blake3 = "5bc2863c4ab1841675d139c6cc13e435058a33374520830752518824cca17bc7"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+  "sed -i \"/subdir('doc')/d\" meson.build",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload",
+  "ninja -C build",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./build/fuzzel --version"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/fuzzel/LICENSE\"",
+]

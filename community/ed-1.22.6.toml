@@ -19,4 +19,4 @@ env = { CFLAGS = "-O2 -pipe" }
 prepare = ["mkdir ed-src && bsdtar -xf \"$SRC_DIR/ed-1.22.6.tar.lz\" -C ed-src --strip-components 1"]
 build = ["cd ed-src && ./configure --prefix=\"$PREFIX\" && make"]
 check = ["cd ed-src && make check"]
-install = ["cd ed-src && make DESTDIR=\"$DESTDIR\" install", "install -Dm644 ed-src/COPYING \"$DESTDIR/usr/share/doc/ed/COPYING\""]
+install = ["cd ed-src && make DESTDIR=\"$DESTDIR\" install", "install -Dm644 ed-src/COPYING \"$DESTDIR/usr/share/doc/ed/COPYING\"", "install -Dm644 ed-src/COPYING \"$DESTDIR/usr/share/licenses/ed/COPYING\"", "rm -f \"$DESTDIR/usr/share/info/dir\""]

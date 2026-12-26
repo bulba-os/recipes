@@ -1,0 +1,25 @@
+[package]
+name = "lshw"
+version = "02.20"
+release = 1
+arch = "x86_64"
+desc = "Hardware information lister"
+license = "GPL-2.0-only"
+deps = ["glibc", "zlib"]
+provides = ["lshw"]
+conflicts = []
+
+[[source]]
+url = "https://ezix.org/software/files/lshw-B.02.20.tar.gz"
+blake3 = "cc3f8f41df7b3b92a94c9b7a20e05b8e53c7420ee8b608a8df1e04b62e1b59fe"
+extract = true
+strip = 1
+
+[build]
+build = ["make VERSION=02.20 NO_VERSION_CHECK=1 ZLIB=1"]
+check = ["./src/lshw -version"]
+install = [
+  "make VERSION=02.20 NO_VERSION_CHECK=1 ZLIB=1 DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/lshw/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

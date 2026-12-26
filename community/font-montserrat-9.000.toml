@@ -1,0 +1,25 @@
+[package]
+name = "font-montserrat"
+version = "9.000"
+release = 1
+arch = "x86_64"
+desc = "The Montserrat Font Project"
+license = "OFL-1.1"
+deps = ["glibc"]
+provides = ["font-montserrat"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/JulietaUla/Montserrat/archive/refs/tags/v9.000/font-montserrat-9.000.tar.gz"
+blake3 = "b0ede54620c02ca63dc34c7381b691093d98ec1e4286d7acb1d135ae26d8849f"
+extract = true
+strip = 1
+
+[build]
+build = ["true"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); FONT=$(find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) | head -n1); [ -n \"$FONT\" ] || { echo 'no font file found' >&2; exit 1; }; fc-scan --format \"%{family}\\n\" \"$FONT\" | grep -q ."]
+install = [
+  "find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) -exec sh -c 'for f; do install -Dm644 \"$f\" \"$0/$(basename \"$f\")\"; done' \"$DESTDIR/usr/share/fonts/montserrat\" {} +",
+  "install -Dm644 \"OFL.txt\" \"$DESTDIR/usr/share/licenses/font-montserrat/OFL.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

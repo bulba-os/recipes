@@ -1,0 +1,33 @@
+[package]
+name = "rgbds"
+version = "1.0.4"
+release = 1
+arch = "x86_64"
+desc = "An assembly toolchain for the Nintendo Game Boy and Game Boy Color"
+license = "MIT"
+deps = ["glibc", "libpng", "libstdc++"]
+provides = ["rgbds"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/gbdev/rgbds/archive/v1.0.4.tar.gz"
+blake3 = "a872a31a71c532e3fcceb282c20d6de2f05275f38569fed878159573952dbd2b"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\" PREFIX=/usr"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 8 -type f -perm -u+x \\( -name 'rgbds' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 8 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; for p in --version -V --help -h ''; do OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" $p 2>&1); rc=$?; [ \"$rc\" -ne 124 ] && printf '%s' \"$OUT\" | grep -viE '(^|[^[:alnum:]])(error|errors|fatal|cannot|can.t|failed|failure|must be|not found|no such|denied|refused|invalid|unknown|unrecognized|unrecognised|abort|aborted|panic|segmentation|crash)' | grep -qiE '[0-9]+\\.[0-9]+|\\busage\\b|\\bhelp\\b|\\boptions\\b|\\bsynopsis\\b|\\bversion\\b|\\bsyntax\\b|\\bok\\b' && exit 0; done; echo 'no positive output from binary' >&2; exit 1"]
+install = [
+  "make CC=\"$CC\" CXX=\"$CXX\" PREFIX=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 contrib/bash_compl/_rgbasm.bash  \t\t\"$DESTDIR\"/usr/share/bash-completion/completions/rgbasm",
+  "install -Dm644 contrib/bash_compl/_rgbfix.bash  \t\t\"$DESTDIR\"/usr/share/bash-completion/completions/rgbfix",
+  "install -Dm644 contrib/bash_compl/_rgbgfx.bash  \t\t\"$DESTDIR\"/usr/share/bash-completion/completions/rgbgfx",
+  "install -Dm644 contrib/bash_compl/_rgblink.bash  \t\t\"$DESTDIR\"/usr/share/bash-completion/completions/rgblink",
+  "install -Dm644 contrib/zsh_compl/_rgbasm  \t\t\"$DESTDIR\"/usr/share/zsh/site-functions/_rgbasm",
+  "install -Dm644 contrib/zsh_compl/_rgbfix  \t\t\"$DESTDIR\"/usr/share/zsh/site-functions/_rgbfix",
+  "install -Dm644 contrib/zsh_compl/_rgbgfx  \t\t\"$DESTDIR\"/usr/share/zsh/site-functions/_rgbgfx",
+  "install -Dm644 contrib/zsh_compl/_rgblink  \t\t\"$DESTDIR\"/usr/share/zsh/site-functions/_rgblink",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/rgbds/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

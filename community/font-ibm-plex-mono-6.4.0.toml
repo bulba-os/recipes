@@ -1,0 +1,30 @@
+[package]
+name = "font-ibm-plex-mono"
+version = "6.4.0"
+release = 1
+arch = "x86_64"
+desc = "IBM Plex Mono typeface"
+license = "OFL-1.1"
+deps = ["glibc"]
+provides = ["font-ibm-plex-mono"]
+conflicts = []
+
+[[source]]
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf"
+blake3 = "f89bde51472b6bc9eb287f19660252789e827aa55e8c6bf410b628a509d88880"
+dest = "IBMPlexMono-Regular.ttf"
+extract = false
+
+[[source]]
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt"
+blake3 = "1a5700cba4852d89c93831cb7f708916054f831ccc0aac926fb5043a9a13c537"
+dest = "OFL.txt"
+extract = false
+
+[build]
+check = ["fc-scan --format \"%{family}\\\\n\" \"IBMPlexMono-Regular.ttf\" >/dev/null"]
+install = [
+  "install -Dm644 \"IBMPlexMono-Regular.ttf\" \"$DESTDIR/usr/share/fonts/ibmplexmono/IBMPlexMono-Regular.ttf\"",
+  "install -Dm644 \"OFL.txt\" \"$DESTDIR/usr/share/licenses/font-ibm-plex-mono/OFL.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

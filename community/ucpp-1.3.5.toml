@@ -1,0 +1,28 @@
+[package]
+name = "ucpp"
+version = "1.3.5"
+release = 1
+arch = "x86_64"
+desc = "C preprocessor which is embeddable, quick, light and C99 compliant"
+license = "BSD-3-Clause"
+deps = ["glibc"]
+provides = ["ucpp"]
+conflicts = []
+
+[[source]]
+url = "https://gitlab.com/scarabeusiv/ucpp/uploads/79f08e39c676f15ed8a59335f6c9b924/ucpp-1.3.5.tar.xz"
+blake3 = "155c61505b0321594eccde28ff0b8cd93fe8ea55641795a40695b2e321d5c5d4"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --disable-static",
+  "make",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'ucpp' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/ucpp/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

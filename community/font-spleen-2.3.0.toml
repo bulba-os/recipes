@@ -1,0 +1,25 @@
+[package]
+name = "font-spleen"
+version = "2.3.0"
+release = 1
+arch = "x86_64"
+desc = "Monospaced bitmap font"
+license = "BSD-2-Clause"
+deps = ["glibc"]
+provides = ["font-spleen"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/fcambus/spleen/releases/download/2.3.0/spleen-2.3.0.tar.gz"
+blake3 = "3a515409053a6fee04c3b4e47594ff94752ab93288227b6bba763730396763ac"
+extract = true
+strip = 1
+
+[build]
+build = ["gzip -9n ./*.psfu"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); FONT=$(find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) | head -n1); [ -n \"$FONT\" ] || { echo 'no font file found' >&2; exit 1; }; fc-scan --format \"%{family}\\n\" \"$FONT\" | grep -q ."]
+install = [
+  "find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) -exec sh -c 'for f; do install -Dm644 \"$f\" \"$0/$(basename \"$f\")\"; done' \"$DESTDIR/usr/share/fonts/spleen\" {} +",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/font-spleen/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

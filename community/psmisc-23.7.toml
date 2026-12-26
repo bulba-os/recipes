@@ -1,0 +1,28 @@
+[package]
+name = "psmisc"
+version = "23.7"
+release = 1
+arch = "x86_64"
+desc = "Utilities for managing processes: fuser, killall, pstree"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "ncurses"]
+provides = ["psmisc"]
+conflicts = []
+
+[[source]]
+url = "https://downloads.sourceforge.net/psmisc/psmisc-23.7.tar.xz"
+blake3 = "4243e75b2310e94400eb51ce8f5b13b4d1ee0eb36a6ae23c0716259f447172af"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc",
+  "make",
+]
+check = ["./src/killall -V"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/psmisc/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

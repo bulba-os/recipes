@@ -1,0 +1,42 @@
+[package]
+name = "slurp"
+version = "1.5.0"
+release = 1
+arch = "x86_64"
+desc = "Wayland region selector"
+license = "MIT"
+deps = ["glibc", "wayland", "wayland-protocols", "cairo", "xkbcommon"]
+provides = ["slurp"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/emersion/slurp/releases/download/v1.5.0/slurp-1.5.0.tar.gz"
+blake3 = "8657e8b2682d67adb3dfc052f6603ec8601f94d362f2311bd17a84b87eafd850"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Dman-pages=disabled",
+  "ninja -C build",
+]
+check = ["./build/slurp -h 2>&1 | grep -q '^Usage:'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/slurp/LICENSE\"",
+]

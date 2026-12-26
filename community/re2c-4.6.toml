@@ -1,0 +1,28 @@
+[package]
+name = "re2c"
+version = "4.6"
+release = 1
+arch = "x86_64"
+desc = "Lexer generator for C and C++"
+license = "Public-Domain"
+deps = ["glibc", "libstdc++"]
+provides = ["re2c"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/skvadrik/re2c/releases/download/4.6/re2c-4.6.tar.xz"
+blake3 = "2d265871daadc2fa076ebd6bf078848d6ebbad7e67400d710e9b57fe1c546ee1"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc",
+  "make",
+]
+check = ["./re2c --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/re2c/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

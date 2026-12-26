@@ -1,0 +1,32 @@
+[package]
+name = "xdg-utils"
+version = "1.2.1"
+release = 1
+arch = "x86_64"
+desc = "Desktop integration utilities for XDG"
+license = "MIT"
+deps = ["glibc"]
+provides = ["xdg-utils", "xdg-open", "xdg-mime"]
+conflicts = []
+
+[[source]]
+url = "https://gitlab.freedesktop.org/xdg/xdg-utils/-/archive/v1.2.1/xdg-utils-v1.2.1.tar.gz"
+blake3 = "690e2518aac250626a1f2b080b78e102c34eed1962b275e6878233876b19883b"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  "sed -i 's/^all:.*/all: scripts/' Makefile.in",
+  "sed -i -e 's/^all:.*/all: scripts/' -e 's/^scripts:.*/scripts: $(SCRIPTS)/' -e 's/^%: %.in %.txt/%: %.in/' scripts/Makefile.in",
+  "for s in xdg-desktop-menu xdg-desktop-icon xdg-mime xdg-icon-resource xdg-open xdg-email xdg-screensaver xdg-settings; do : > \"scripts/$s.txt\"; done",
+]
+build = [
+  "./configure --prefix=\"$PREFIX\" --mandir=/usr/share/man",
+  "make",
+]
+check = ["sh -n scripts/xdg-open"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" -C scripts install",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/xdg-utils/LICENSE\"",
+]

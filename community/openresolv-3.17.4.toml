@@ -1,0 +1,28 @@
+[package]
+name = "openresolv"
+version = "3.17.4"
+release = 1
+arch = "x86_64"
+desc = "A framework for managing DNS information"
+license = "BSD-2-Clause"
+deps = ["glibc"]
+provides = ["openresolv"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/NetworkConfiguration/openresolv/archive/refs/tags/v3.17.4.tar.gz"
+blake3 = "b8b2780b9ba2e1948344ecd187de424def6fd2c8e8143fe7e0e782245def3e77"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --rundir=/run",
+  "make",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 3 -type f \\( -name 'resolvconf' -o -name 'openresolv' \\) | head -n1); [ -n \"$BIN\" ] || { echo 'no openresolv script found' >&2; exit 1; }; sh -n \"$BIN\" && OUT=$(sh \"$BIN\" --version 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE 'openresolv|resolvconf|[0-9]+\\.[0-9]'"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/openresolv/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

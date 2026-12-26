@@ -1,0 +1,29 @@
+[package]
+name = "advancecomp"
+version = "2.6"
+release = 1
+arch = "x86_64"
+desc = "A collection of recompression utilities for your .ZIP archives, .PNG snapshots, .MNG video clips and .GZ files"
+license = "GPL-3.0-or-later"
+deps = ["glibc", "libstdc++", "zlib"]
+provides = ["advancecomp"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/amadvance/advancecomp/archive/v2.6.tar.gz"
+blake3 = "ad31cfe143601cd79939ce99555364699fcc25e1d5ff78b59c983c0cc1e9e291"
+extract = true
+strip = 1
+
+[build]
+prepare = ["autoreconf -i"]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'advzip' -o -name 'advpng' -o -name 'advmng' -o -name 'advdef' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE 'usage|advancecomp|version|help'"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/advancecomp/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

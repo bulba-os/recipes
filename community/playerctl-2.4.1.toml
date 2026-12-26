@@ -1,0 +1,30 @@
+[package]
+name = "playerctl"
+version = "2.4.1"
+release = 1
+arch = "x86_64"
+desc = "Media player controller for MPRIS"
+license = "LGPL-3.0-or-later"
+deps = ["glibc", "glib"]
+provides = ["playerctl"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/altdesktop/playerctl/archive/refs/tags/v2.4.1.tar.gz"
+blake3 = "6a8f5b93a25f6127c729822be96f423c645f2bd19c5b3d1570e643bb06f30613"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  "cat > cross.ini <<EOF\n[binaries]\nc = '${CC:-cc}'\ncpp = '${CXX:-c++}'\nar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'\npkg-config = 'pkg-config'\n\n[host_machine]\nsystem = 'linux'\ncpu_family = 'x86_64'\ncpu = 'x86_64'\nendian = 'little'\nEOF",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Dgtk-doc=false -Dintrospection=false",
+  "ninja -C build",
+]
+check = ["./build/playerctl/playerctl --version"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/playerctl/COPYING\"",
+]

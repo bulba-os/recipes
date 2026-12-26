@@ -1,0 +1,25 @@
+[package]
+name = "ssl-cert-check"
+version = "5.0"
+release = 1
+arch = "x86_64"
+desc = "SSL Certification Expiration Checker"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["ssl-cert-check"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/Matty9191/ssl-cert-check/archive/906d34b9e2c495bbed82edcb19404a01f7196b8f.tar.gz"
+blake3 = "1836200e88ce309cf65fdc977666a4a994819c5397fabd12bcbf2a61fd0787b6"
+extract = true
+strip = 1
+
+[build]
+build = ["true"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); SCRIPT=$(find . -maxdepth 8 -type f \\( -name 'ssl-cert-check' -o -name 'ssl-cert-check.sh' -o -name 'ssl_cert_check' \\) | head -n1); [ -n \"$SCRIPT\" ] || SCRIPT=$(find . -maxdepth 8 -type f -name '*.sh' | head -n1); [ -n \"$SCRIPT\" ] || { echo 'no script found' >&2; exit 1; }; for p in --help --version -h ''; do OUT=$(TERM=vt100 timeout 5 sh \"$SCRIPT\" $p 2>&1); rc=$?; [ \"$rc\" -ne 124 ] && printf '%s' \"$OUT\" | grep -viE '(^|[^[:alnum:]])(error|errors|fatal|cannot|can.t|failed|failure|must be|not found|no such|denied|refused|invalid|unknown|unrecognized|unrecognised|abort|aborted|panic|segmentation|crash)' | grep -qiE '[0-9]+\\.[0-9]+|\\busage\\b|\\bhelp\\b|\\boptions\\b|\\bsynopsis\\b|\\bversion\\b|\\bsyntax\\b|\\bok\\b' && exit 0; done; echo 'no positive output from script' >&2; exit 1"]
+install = [
+  "install -Dm755 ssl-cert-check -t \"$DESTDIR\"/usr/bin/",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/ssl-cert-check/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

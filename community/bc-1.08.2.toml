@@ -1,0 +1,28 @@
+[package]
+name = "bc"
+version = "1.08.2"
+release = 1
+arch = "x86_64"
+desc = "Arbitrary precision numeric processing language (calculator)"
+license = "GPL-3.0-or-later"
+deps = ["glibc", "readline"]
+provides = ["bc"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/bc/bc-1.08.2.tar.gz"
+blake3 = "3b1391fbcea440b4abd0c7296a97f6de9b564659320038ff4c3bc7cbc9f5dcee"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --with-readline",
+  "make",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'bc' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/bc/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

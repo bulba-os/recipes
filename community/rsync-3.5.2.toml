@@ -17,4 +17,5 @@ strip = 1
 
 [build]
 build = ["./configure --prefix=\"$PREFIX\" --with-included-zlib --with-included-popt --disable-openssl --disable-md2man --disable-xxhash --disable-zstd --disable-lz4 --disable-idn --disable-acl-support", "make"]
-install = ["make DESTDIR=\"$DESTDIR\" install"]
+check = ["./rsync --version | grep -q 'rsync  version 3.5.2'"]
+install = ["make DESTDIR=\"$DESTDIR\" install", "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/rsync/COPYING\""]

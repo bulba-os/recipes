@@ -1,0 +1,25 @@
+[package]
+name = "figlet"
+version = "2.2.5"
+release = 1
+arch = "x86_64"
+desc = "Create large letters out of ordinary text"
+license = "BSD-3-Clause"
+deps = ["glibc"]
+provides = ["figlet"]
+conflicts = []
+
+[[source]]
+url = "https://deb.debian.org/debian/pool/main/f/figlet/figlet_2.2.5.orig.tar.gz"
+blake3 = "36b11be6bb87952787c0ceb3354824efabc9c4ae84a300b1d105d1afa8c24812"
+extract = true
+strip = 1
+
+[build]
+build = ["make DEFAULTFONTDIR=/usr/share/figlet/fonts all"]
+check = ["./figlet -d fonts test"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" BINDIR=/usr/bin MANDIR=/usr/share/man DEFAULTFONTDIR=/usr/share/figlet/fonts install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/figlet/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

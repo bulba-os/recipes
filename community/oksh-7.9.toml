@@ -1,0 +1,28 @@
+[package]
+name = "oksh"
+version = "7.9"
+release = 1
+arch = "x86_64"
+desc = "Portable OpenBSD ksh"
+license = "Public-Domain"
+deps = ["glibc"]
+provides = ["oksh"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/ibara/oksh/releases/download/oksh-7.9/oksh-7.9.tar.gz"
+blake3 = "88370b805f22fb3729a1b3b3279ca91ebbf99b00431f62b8a6c462a52d5c6559"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc",
+  "make",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./oksh -c \"echo ok\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LEGAL\" \"$DESTDIR/usr/share/licenses/oksh/LEGAL\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

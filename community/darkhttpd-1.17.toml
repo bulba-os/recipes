@@ -1,0 +1,25 @@
+[package]
+name = "darkhttpd"
+version = "1.17"
+release = 1
+arch = "x86_64"
+desc = "Simple static HTTP server"
+license = "ISC"
+deps = ["glibc"]
+provides = ["darkhttpd"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/emikulic/darkhttpd/archive/v1.17.tar.gz"
+blake3 = "95de452db356b927f48b332f0d7134fcee20a60edb375301ad4f5541b8c2b466"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CFLAGS=\"-O2 -pipe\""]
+check = ["./darkhttpd --help 2>&1 | grep -qi usage"]
+install = [
+  "install -Dm755 darkhttpd \"$DESTDIR/usr/bin/darkhttpd\"",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/darkhttpd/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

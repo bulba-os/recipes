@@ -1,0 +1,27 @@
+[package]
+name = "mksh"
+version = "59c"
+release = 1
+arch = "x86_64"
+desc = "MirBSD Korn shell"
+license = "MirOS AND Unicode-DFS-2016"
+deps = ["glibc"]
+provides = ["mksh"]
+conflicts = []
+
+[[source]]
+url = "https://deb.debian.org/debian/pool/main/m/mksh/mksh_59c.orig.tar.gz"
+blake3 = "d322e91ec2dc79637c6c3d45df57361d4b387a8da844fb1d1a3bad009ce6d669"
+extract = true
+strip = 1
+
+[build]
+prepare = ["sed -n '1,30p' dot.mkshrc > LICENSE"]
+build = ["sh Build.sh -r"]
+check = ["./mksh -c \"echo ok\""]
+install = [
+  "install -Dm755 mksh \"$DESTDIR/usr/bin/mksh\"",
+  "install -Dm644 mksh.1 \"$DESTDIR/usr/share/man/man1/mksh.1\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/mksh/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

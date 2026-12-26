@@ -1,0 +1,29 @@
+[package]
+name = "sipcalc"
+version = "1.1.6"
+release = 1
+arch = "x86_64"
+desc = "Console-based IP subnet calculator"
+license = "BSD-3-Clause"
+deps = ["glibc"]
+provides = ["sipcalc"]
+conflicts = []
+
+[[source]]
+url = "https://www.routemeister.net/projects/sipcalc/files/sipcalc-1.1.6.tar.gz"
+blake3 = "c7dedf2192d5c70891a2d6a8ec334d2fc895a53439c547ab5838c4f88cefe7bd"
+extract = true
+strip = 1
+
+[build]
+prepare = ["sed -i 's#/usr/local/include#${SYSROOT}/usr/include#; s#/usr/local/lib#${SYSROOT}/usr/lib#' configure"]
+build = [
+  "./configure",
+  "make",
+]
+check = ["./src/sipcalc --version"]
+install = [
+  "make prefix=\"$DESTDIR/usr\" MANDIR=\"$DESTDIR/usr/share/man/man1\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/sipcalc/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

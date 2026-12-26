@@ -1,0 +1,25 @@
+[package]
+name = "dmidecode"
+version = "3.7"
+release = 1
+arch = "x86_64"
+desc = "DMI/SMBIOS table decoder"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["dmidecode"]
+conflicts = []
+
+[[source]]
+url = "https://download.savannah.gnu.org/releases/dmidecode/dmidecode-3.7.tar.xz"
+blake3 = "6da97cb364d8e2948361dbf10eab08a541ecec6a110f6b0b02ef922d40ee3606"
+extract = true
+strip = 1
+
+[build]
+build = ["make prefix=/usr"]
+check = ["./dmidecode --version"]
+install = [
+  "make prefix=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/dmidecode/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

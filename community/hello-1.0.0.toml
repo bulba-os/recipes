@@ -15,10 +15,6 @@ blake3 = "0f23b267b577af0992cf20e83172e8a0c92359ed85598176141856c46c6a68c3"
 extract = false
 
 [build]
-build = ["cc -O2 -o hello hello.c"]
-install = ["install -Dm755 hello \"$DESTDIR/usr/bin/hello\""]
-
-[[subpackage]]
-name = "hello-bin"
-desc = "hello binary"
-paths = ["usr/bin"]
+build = ["$CC -O2 -o hello hello.c"]
+check = ["./hello | grep -q 'hello from BulbaOS'"]
+install = ["install -Dm755 hello \"$DESTDIR/usr/bin/hello\"", "mkdir -p \"$DESTDIR/usr/share/licenses/hello\" && printf 'MIT License\n\nCopyright (c) 2026 BulbaOS contributors\n' > \"$DESTDIR/usr/share/licenses/hello/LICENSE\""]

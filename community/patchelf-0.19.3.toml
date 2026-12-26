@@ -1,0 +1,28 @@
+[package]
+name = "patchelf"
+version = "0.19.3"
+release = 1
+arch = "x86_64"
+desc = "Small utility to modify ELF executables"
+license = "GPL-3.0-or-later"
+deps = ["glibc", "libstdc++"]
+provides = ["patchelf"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/NixOS/patchelf/releases/download/0.19.3/patchelf-0.19.3.tar.gz"
+blake3 = "8c90a38f89002ac163b673777111c37bbcc4492206021fdf71960c058d3a306c"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["./src/patchelf --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/patchelf/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -16,11 +16,12 @@ extract = true
 strip = 1
 
 [build]
-build = ["make 7za OPTFLAGS=\"-O2 -pipe\" CXX=\"g++ -static-libstdc++ -static-libgcc\""]
+build = ["make 7za OPTFLAGS=\"-O2 -pipe\" CXX=\"$CXX -static-libstdc++ -static-libgcc\""]
 check = ["bin/7za i >/dev/null", "printf 'smoke\\n' > smoke.txt && bin/7za a -bd -y smoke.7z smoke.txt >/dev/null && bin/7za t -bd smoke.7z >/dev/null && rm -f smoke.7z smoke.txt"]
 install = [
   "install -Dm755 bin/7za \"$DESTDIR/usr/bin/7za\"",
   "install -Dm644 man1/7za.1 \"$DESTDIR/usr/share/man/man1/7za.1\"",
   "install -Dm644 DOC/License.txt \"$DESTDIR/usr/share/doc/p7zip/LICENSE.txt\"",
+  "install -Dm644 DOC/License.txt \"$DESTDIR/usr/share/licenses/p7zip/License.txt\"",
   "install -Dm644 README \"$DESTDIR/usr/share/doc/p7zip/README\"",
 ]

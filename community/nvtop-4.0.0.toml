@@ -1,0 +1,28 @@
+[package]
+name = "nvtop"
+version = "4.0.0"
+release = 1
+arch = "x86_64"
+desc = "Interactive GPU process monitoring tool"
+license = "GPL-3.0-or-later"
+deps = ["glibc", "ncurses", "libdrm", "systemd"]
+provides = ["nvtop"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/Syllo/nvtop/archive/refs/tags/4.0.0.tar.gz"
+blake3 = "a5b3042d83c714002eda80e1127b3186ec6c2dc1c36bd801ed5c29a3f112fc5b"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe", CXXFLAGS = "-O2 -pipe" }
+build = [
+  "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_SYSROOT=\"$SYSROOT\" -DCMAKE_FIND_ROOT_PATH=\"$SYSROOT\" -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY -DBUILD_TESTING=OFF",
+  "cmake --build build --parallel",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/usr/lib\" ./build/src/nvtop --version"]
+install = [
+  "DESTDIR=\"$DESTDIR\" cmake --install build",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/nvtop/COPYING\"",
+]

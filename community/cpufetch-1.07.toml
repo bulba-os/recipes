@@ -1,0 +1,25 @@
+[package]
+name = "cpufetch"
+version = "1.07"
+release = 1
+arch = "x86_64"
+desc = "simple yet fancy CPU architecture fetching tool"
+license = "MIT"
+deps = ["glibc"]
+provides = ["cpufetch"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/Dr-Noob/cpufetch/archive/refs/tags/v1.07.tar.gz"
+blake3 = "cad414ca11b9f24b8890f763038bb356d630f6601d29c06da0e669d84b5b26ec"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\""]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'cpufetch' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "make CC=\"$CC\" CXX=\"$CXX\" DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/cpufetch/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

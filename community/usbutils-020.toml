@@ -1,0 +1,30 @@
+[package]
+name = "usbutils"
+version = "020"
+release = 1
+arch = "x86_64"
+desc = "USB device listing utilities"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "libusb", "systemd"]
+provides = ["usbutils", "lsusb", "usbhid-dump"]
+conflicts = []
+
+[[source]]
+url = "https://mirrors.edge.kernel.org/pub/linux/utils/usb/usbutils/usbutils-020.tar.xz"
+blake3 = "3b464d68f3c97c842f01db819f3a7088a5598d96b5f2329793f3178015c3f7de"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  "cat > cross.ini <<EOF\n[binaries]\nc = '${CC:-cc}'\ncpp = '${CXX:-c++}'\nar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'\npkg-config = 'pkg-config'\n\n[host_machine]\nsystem = 'linux'\ncpu_family = 'x86_64'\ncpu = 'x86_64'\nendian = 'little'\nEOF",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload",
+  "ninja -C build",
+]
+check = ["./build/lsusb --version"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSES/GPL-2.0-or-later.txt \"$DESTDIR/usr/share/licenses/usbutils/GPL-2.0-or-later.txt\"",
+]

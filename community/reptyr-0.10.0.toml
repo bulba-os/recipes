@@ -1,0 +1,25 @@
+[package]
+name = "reptyr"
+version = "0.10.0"
+release = 1
+arch = "x86_64"
+desc = "Utility for moving a running process to a new terminal"
+license = "MIT"
+deps = ["glibc"]
+provides = ["reptyr"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/nelhage/reptyr/archive/reptyr-0.10.0.tar.gz"
+blake3 = "f1d10a54e5f8f3e897893a4894f66fcd6323d221acd92a0dc25a5ce8aef28ed7"
+extract = true
+strip = 1
+
+[build]
+build = ["make"]
+check = ["./reptyr -h"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" PREFIX=/usr install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/reptyr/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

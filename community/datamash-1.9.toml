@@ -1,0 +1,28 @@
+[package]
+name = "datamash"
+version = "1.9"
+release = 1
+arch = "x86_64"
+desc = "Command-line statistical operations on text files"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["datamash"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/datamash/datamash-1.9.tar.gz"
+blake3 = "9f73fd9cf7c978ba9d441f2e975a7d7e3c27f5857858f57334857d36445f876b"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var --disable-werror",
+  "make",
+]
+check = ["./datamash --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/datamash/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

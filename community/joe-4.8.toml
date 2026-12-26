@@ -1,0 +1,29 @@
+[package]
+name = "joe"
+version = "4.8"
+release = 1
+arch = "x86_64"
+desc = "Joe's Own Editor, a terminal-based text editor"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "ncurses"]
+provides = ["joe"]
+conflicts = []
+
+[[source]]
+url = "https://downloads.sourceforge.net/project/joe-editor/JOE%20sources/joe-4.8/joe-4.8.tar.gz"
+blake3 = "f4a4772da4beaefa43433ce918a641dc1bb96bab433f730b7e4fa3f789e2f7f9"
+extract = true
+strip = 1
+
+[build]
+env = { ac_cv_sizeof_char = "1", ac_cv_sizeof_short = "2", ac_cv_sizeof_int = "4", ac_cv_sizeof_long = "8", ac_cv_sizeof_long_long = "8", ac_cv_sizeof_void_p = "8", ac_cv_sizeof_off_t = "8" }
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc",
+  "make",
+]
+check = ["TERM=vt100 LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./joe/joe --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/joe/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

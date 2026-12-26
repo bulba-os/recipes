@@ -1,0 +1,31 @@
+[package]
+name = "m4"
+version = "1.4.20"
+release = 1
+arch = "x86_64"
+desc = "GNU macro processor"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["m4"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/m4/m4-1.4.20.tar.xz"
+blake3 = "4f4b8c7c8e13b6b1cd05c2b97f6275eb445f39d0ef2afc206933b9fc78ad78da"
+extract = true
+strip = 1
+
+[build]
+# glibc 2.44 turned memchr/bsearch/wmemchr into _Generic macros; the bundled
+# gnulib prototypes then fail to parse. Undefine them before the declarations.
+prepare = [
+  "sed -i '/^_GL_EXTERN_C void \\*memchr/i #undef memchr' lib/string.in.h",
+  "sed -i '/^_GL_EXTERN_C void \\*bsearch/i #undef bsearch' lib/stdlib.in.h",
+  "sed -i '/^_GL_EXTERN_C wchar_t \\*wmemchr/i #undef wmemchr' lib/wchar.in.h",
+]
+build = ["./configure --prefix=\"$PREFIX\"", "make"]
+check = ["./src/m4 --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "rm -f \"$DESTDIR/usr/share/info/dir\"",
+]

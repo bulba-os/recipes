@@ -1,0 +1,42 @@
+[package]
+name = "grim"
+version = "1.4.0"
+release = 1
+arch = "x86_64"
+desc = "Wayland screenshot utility"
+license = "MIT"
+deps = ["glibc", "wayland", "wayland-protocols", "pixman", "libpng", "libjpeg"]
+provides = ["grim"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/emersion/grim/releases/download/v1.4.0/grim-1.4.0.tar.gz"
+blake3 = "d0663277bb68a214f877467b72caf35a1120ff2d09c586b2d981548f100e1e6f"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Dman-pages=disabled",
+  "ninja -C build",
+]
+check = ["./build/grim -h 2>&1 | grep -q '^Usage:'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/grim/LICENSE\"",
+]

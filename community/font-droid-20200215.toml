@@ -1,0 +1,25 @@
+[package]
+name = "font-droid"
+version = "20200215"
+release = 1
+arch = "x86_64"
+desc = "General-purpose fonts released by Google as part of Android."
+license = "Apache-2.0"
+deps = ["glibc", "fontconfig"]
+provides = ["font-droid"]
+conflicts = []
+
+[[source]]
+url = "https://dev.alpinelinux.org/archive/android-fonts/android-fonts-4.2.2_r1.2.tar.gz"
+blake3 = "ddbae5622bc85f487707e551d3c52afc491efedce2973ceb7e94674716ee1d06"
+extract = true
+strip = 0
+
+[build]
+build = ["true"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); FONT=$(find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) | head -n1); [ -n \"$FONT\" ] || { echo 'no font file found' >&2; exit 1; }; fc-scan --format \"%{family}\\n\" \"$FONT\" | grep -q ."]
+install = [
+  "find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) -exec sh -c 'for f; do install -Dm644 \"$f\" \"$0/$(basename \"$f\")\"; done' \"$DESTDIR/usr/share/fonts/droid\" {} +",
+  "install -Dm644 \"NOTICE\" \"$DESTDIR/usr/share/licenses/font-droid/NOTICE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

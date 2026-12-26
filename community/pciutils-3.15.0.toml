@@ -1,0 +1,24 @@
+[package]
+name = "pciutils"
+version = "3.15.0"
+release = 1
+arch = "x86_64"
+desc = "PCI bus listing and configuration utilities"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["pciutils", "lspci", "setpci"]
+conflicts = []
+
+[[source]]
+url = "https://mj.ucw.cz/download/linux/pci/pciutils-3.15.0.tar.gz"
+blake3 = "5401403f9acc28fb3ef563fb52481df4287b668720c6bf2e6dce72da020536a9"
+extract = true
+strip = 1
+
+[build]
+build = ["make CROSS_COMPILE=x86_64-buildroot-linux-gnu- PREFIX=\"$PREFIX\" ZLIB=no DNS=no LIBKMOD=no HWDB=no SHARED=no"]
+check = ["./lspci --version"]
+install = [
+  "make CROSS_COMPILE=x86_64-buildroot-linux-gnu- PREFIX=\"$PREFIX\" DESTDIR=\"$DESTDIR\" ZLIB=no DNS=no LIBKMOD=no HWDB=no SHARED=no install",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/pciutils/COPYING\"",
+]

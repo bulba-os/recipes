@@ -1,0 +1,29 @@
+[package]
+name = "torsocks"
+version = "2.5.0"
+release = 1
+arch = "x86_64"
+desc = "Wrapper to safely torify applications"
+license = "GPL-2.0-only"
+deps = ["glibc"]
+provides = ["torsocks"]
+conflicts = []
+
+[[source]]
+url = "https://gitlab.torproject.org/tpo/core/torsocks/-/archive/v2.5.0/torsocks-v2.5.0.tar.gz"
+blake3 = "5a0957467f2b08e49b347078b189fa2474ceed60ab7f1368c73a429aa90a3606"
+extract = true
+strip = 1
+
+[build]
+prepare = ["autoreconf -i"]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 6 -type f -name 'torsocks' -not -name '*.in' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || { echo 'no built torsocks script found' >&2; exit 1; }; sh -n \"$BIN\" && grep -qi torsocks \"$BIN\" && find . -maxdepth 6 -type f -name 'libtorsocks.so*' | grep -q ."]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/torsocks/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

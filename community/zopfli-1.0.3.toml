@@ -1,0 +1,28 @@
+[package]
+name = "zopfli"
+version = "1.0.3"
+release = 1
+arch = "x86_64"
+desc = "Zopfli, a zlib-compatible compression utility"
+license = "Apache-2.0"
+deps = ["glibc"]
+provides = ["zopfli"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/google/zopfli/archive/refs/tags/zopfli-1.0.3.tar.gz"
+blake3 = "1437ee0dc480b12af61b63d4406bbeae342371a4cf3f315d9dc91d62a13ddb5f"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" -DCMAKE_SYSROOT=\"$SYSROOT\" -DBUILD_TESTING=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+  "cmake --build build --parallel",
+]
+check = ["[ -x build/zopfli ] && [ -x build/zopflipng ] && ./build/zopfli 2>&1 | grep -q 'Please provide'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" cmake --install build",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/zopfli/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

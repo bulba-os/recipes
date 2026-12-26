@@ -1,0 +1,26 @@
+[package]
+name = "sl"
+version = "5.02"
+release = 1
+arch = "x86_64"
+desc = "Steam locomotive animation for the terminal"
+license = "MIT"
+deps = ["glibc", "ncurses"]
+provides = ["sl"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/mtoyoda/sl/archive/5.02.tar.gz"
+blake3 = "038a352e882a2cc6ac7e852cd7869e44860c07807216a9b97133ebd865fda971"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CFLAGS=\"-O2 -pipe\""]
+check = ["TERM=vt100 LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./sl -h </dev/null >/dev/null 2>&1"]
+install = [
+  "install -Dm755 sl \"$DESTDIR/usr/bin/sl\"",
+  "install -Dm644 sl.1 \"$DESTDIR/usr/share/man/man1/sl.1\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/sl/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

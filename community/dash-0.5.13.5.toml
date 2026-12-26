@@ -1,0 +1,28 @@
+[package]
+name = "dash"
+version = "0.5.13.5"
+release = 1
+arch = "x86_64"
+desc = "POSIX-compliant shell (Debian Almquist shell)"
+license = "BSD-3-Clause AND GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["dash", "sh"]
+conflicts = []
+
+[[source]]
+url = "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.13.5.orig.tar.gz"
+blake3 = "7871678c86c4fda68266f79b4914d38792a8c4604e221cc3fc8d901da21560a1"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc",
+  "make",
+]
+check = ["./src/dash -c \"echo ok\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/dash/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,24 @@
+[package]
+name = "indent"
+version = "2.2.13"
+release = 1
+arch = "x86_64"
+desc = "C source code formatter"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["indent"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/indent/indent-2.2.13.tar.xz"
+blake3 = "073902e5321db2b0b78b20af9d64444663d7eaa00f738bfe16f7cc3c6560b0b0"
+extract = true
+strip = 1
+
+[build]
+build = ["./configure --prefix=\"$PREFIX\"", "make"]
+check = ["./src/indent --version 2>&1 | grep -q \"GNU indent\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "rm -f \"$DESTDIR/usr/share/info/dir\"",
+]

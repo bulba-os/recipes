@@ -1,0 +1,30 @@
+[package]
+name = "moon-buggy"
+version = "1.0.51"
+release = 1
+arch = "x86_64"
+desc = "Jump and run game for the terminal"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "ncurses"]
+provides = ["moon-buggy"]
+conflicts = []
+
+[[source]]
+url = "https://www.seehuhn.de/programs/moon-buggy-1.0.51.tar.gz"
+blake3 = "05713dd1fd88ba10e13c953abdad98928aabcdb3673e3331bbd22c4b099ef6d2"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe -Wno-error=incompatible-pointer-types" }
+prepare = ["sed -i '/moon-buggy -c$/d' Makefile.in"]
+build = [
+  "./configure --prefix=\"$PREFIX\" --mandir=/usr/share/man --sharedstatedir=/var/games",
+  "make",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./moon-buggy --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/moon-buggy/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,28 @@
+[package]
+name = "brotli"
+version = "1.2.1"
+release = 1
+arch = "x86_64"
+desc = "Brotli compression tools and library"
+license = "MIT"
+deps = ["glibc"]
+provides = ["brotli"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz"
+blake3 = "1fa1b8b9120e13315c8ab32e4ea71c94bbf7e763e382a870a628cc478876434f"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" -DCMAKE_SYSROOT=\"$SYSROOT\" -DBUILD_TESTING=OFF -DBUILD_SHARED_LIBS=OFF",
+  "cmake --build build --parallel",
+]
+check = ["./build/brotli --version"]
+install = [
+  "DESTDIR=\"$DESTDIR\" cmake --install build",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/brotli/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,25 @@
+[package]
+name = "pbzip2"
+version = "1.1.13"
+release = 1
+arch = "x86_64"
+desc = "Parallel implementation of bzip2"
+license = "BSD-4-Clause"
+deps = ["glibc", "bzip2"]
+provides = ["pbzip2"]
+conflicts = []
+
+[[source]]
+url = "https://launchpad.net/pbzip2/1.1/1.1.13/+download/pbzip2-1.1.13.tar.gz"
+blake3 = "a5e50120648cfa08084a8ee2ec3775b2eea916c542e7ad5a0fd114605b7b3c13"
+extract = true
+strip = 1
+
+[build]
+build = ["make CXX=\"$CXX\""]
+check = ["./pbzip2 --version"]
+install = [
+  "install -Dm755 pbzip2 \"$DESTDIR/usr/bin/pbzip2\"",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/pbzip2/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

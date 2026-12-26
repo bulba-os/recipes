@@ -16,7 +16,7 @@ extract = true
 strip = 1
 
 [build]
-env = { CFLAGS = "-O2 -pipe -Wno-error=incompatible-pointer-types" }
-build = ["./configure --prefix=\"$PREFIX\" --disable-docs --disable-maintainer-mode", "make"]
+env = { CFLAGS = "-O2 -pipe -std=gnu11 -Wno-error=incompatible-pointer-types" }
+build = ["./configure --prefix=\"$PREFIX\" --disable-docs --disable-maintainer-mode --disable-shared", "make"]
 check = ["./jq --version"]
-install = ["make DESTDIR=\"$DESTDIR\" install"]
+install = ["make DESTDIR=\"$DESTDIR\" install", "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/jq/COPYING\""]

@@ -1,0 +1,29 @@
+[package]
+name = "lynis"
+version = "3.1.7"
+release = 1
+arch = "x86_64"
+desc = "Security and system auditing tool"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["lynis"]
+conflicts = []
+
+[[source]]
+url = "https://cisofy.com/files/lynis-3.1.7.tar.gz"
+blake3 = "d2ca40f275cccd5ab85e742356092c7b865e2eea9622ee74a7a1bb3c2c01c62d"
+extract = true
+strip = 1
+
+[build]
+build = ["true"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); SCRIPT=$(find . -maxdepth 8 -type f \\( -name 'lynis' -o -name 'lynis.sh' \\) | head -n1); [ -n \"$SCRIPT\" ] || SCRIPT=$(find . -maxdepth 8 -type f -name '*.sh' | head -n1); [ -n \"$SCRIPT\" ] || { echo 'no script found' >&2; exit 1; }; for p in --help --version -h ''; do OUT=$(TERM=vt100 timeout 5 sh \"$SCRIPT\" $p 2>&1); rc=$?; [ \"$rc\" -ne 124 ] && printf '%s' \"$OUT\" | grep -viE '(^|[^[:alnum:]])(error|errors|fatal|cannot|can.t|failed|failure|must be|not found|no such|denied|refused|invalid|unknown|unrecognized|unrecognised|abort|aborted|panic|segmentation|crash)' | grep -qiE '[0-9]+\\.[0-9]+|\\busage\\b|\\bhelp\\b|\\boptions\\b|\\bsynopsis\\b|\\bversion\\b|\\bsyntax\\b|\\bok\\b' && exit 0; done; echo 'no positive output from script' >&2; exit 1"]
+install = [
+  "mkdir -p \"$DESTDIR/usr/share/lynis\"",
+  "cp -r \"./db\" \"./include\" \"./plugins\" \"$DESTDIR/usr/share/lynis\"",
+  "install -Dm755 \"./lynis\" \"$DESTDIR/usr/sbin/lynis\"",
+  "install -Dm644 \"./lynis.8\" \"$DESTDIR/usr/share/man/man8/lynis.8\"",
+  "install -Dm644 \"./extras/bash_completion.d/lynis\"  \t\t\t\"$DESTDIR/usr/share/bash-completion/completions/lynis\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/lynis/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

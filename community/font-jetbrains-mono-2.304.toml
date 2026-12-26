@@ -1,0 +1,30 @@
+[package]
+name = "font-jetbrains-mono"
+version = "2.304"
+release = 1
+arch = "x86_64"
+desc = "JetBrains Mono typeface"
+license = "OFL-1.1"
+deps = ["glibc"]
+provides = ["font-jetbrains-mono"]
+conflicts = []
+
+[[source]]
+url = "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf"
+blake3 = "9dd51647d526d83d45d0784c817ade59d27773d41a3cd11059858d462389e2ec"
+dest = "JetBrainsMono-Regular.ttf"
+extract = false
+
+[[source]]
+url = "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/OFL.txt"
+blake3 = "4ad21e838c2a993c5cabc052011205bdda92a83189805e75d163ef27bebc2d5e"
+dest = "OFL.txt"
+extract = false
+
+[build]
+check = ["fc-scan --format \"%{family}\\\\n\" \"JetBrainsMono-Regular.ttf\" >/dev/null"]
+install = [
+  "install -Dm644 \"JetBrainsMono-Regular.ttf\" \"$DESTDIR/usr/share/fonts/jetbrainsmono/JetBrainsMono-Regular.ttf\"",
+  "install -Dm644 \"OFL.txt\" \"$DESTDIR/usr/share/licenses/font-jetbrains-mono/OFL.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,42 @@
+[package]
+name = "mako"
+version = "1.11.0"
+release = 1
+arch = "x86_64"
+desc = "Lightweight Wayland notification daemon"
+license = "MIT"
+deps = ["glibc", "wayland", "wayland-protocols", "cairo", "pango", "glib", "gdk-pixbuf", "systemd"]
+provides = ["mako", "makoctl"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/emersion/mako/releases/download/v1.11.0/mako-1.11.0.tar.gz"
+blake3 = "92087b50829db39c6887b37b99b75147b9049acc676608020bfdefb150ecb055"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Dman-pages=disabled",
+  "ninja -C build",
+]
+check = ["./build/mako -h 2>&1 | grep -q '^Usage:'", "./build/makoctl -h 2>&1 | grep -q '^Usage:'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/mako/LICENSE\"",
+]

@@ -1,0 +1,25 @@
+[package]
+name = "font-source-sans"
+version = "3.052"
+release = 1
+arch = "x86_64"
+desc = "Sans-serif font family for user interface environments"
+license = "OFL-1.1"
+deps = ["glibc"]
+provides = ["font-source-sans"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/adobe-fonts/source-sans/archive/refs/tags/3.052R.tar.gz"
+blake3 = "4f81a43f5ab3fb25eeb6b1d42679a314fde0f9102e6b622a9d06c268f332ba64"
+extract = true
+strip = 1
+
+[build]
+build = ["true"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); FONT=$(find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) | head -n1); [ -n \"$FONT\" ] || { echo 'no font file found' >&2; exit 1; }; fc-scan --format \"%{family}\\n\" \"$FONT\" | grep -q ."]
+install = [
+  "find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) -exec sh -c 'for f; do install -Dm644 \"$f\" \"$0/$(basename \"$f\")\"; done' \"$DESTDIR/usr/share/fonts/source-sans\" {} +",
+  "install -Dm644 \"LICENSE.md\" \"$DESTDIR/usr/share/licenses/font-source-sans/LICENSE.md\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

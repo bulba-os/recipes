@@ -8,7 +8,10 @@
       "deps": [],
       "file": "bat-0.27.0.toml",
       "size": 789,
-      "blake3": "84427968a30bb90459ca88c10a006461861706dd39dcaf8cc0b7edbf07db08a9"
+      "blake3": "84427968a30bb90459ca88c10a006461861706dd39dcaf8cc0b7edbf07db08a9",
+      "store": {
+        "license": "MIT OR Apache-2.0"
+      }
     },
     {
       "name": "fd",
@@ -17,7 +20,10 @@
       "deps": [],
       "file": "fd-10.5.2.toml",
       "size": 758,
-      "blake3": "f9fcb9c2ed4283867e1e5b0283712bc099941e771a376736388ada97db17b5ed"
+      "blake3": "f9fcb9c2ed4283867e1e5b0283712bc099941e771a376736388ada97db17b5ed",
+      "store": {
+        "license": "MIT OR Apache-2.0"
+      }
     },
     {
       "name": "fzf",
@@ -26,7 +32,10 @@
       "deps": [],
       "file": "fzf-0.75.0.toml",
       "size": 524,
-      "blake3": "86fff77eb444af2e58d8eee9084583d27a76a3a70acf7f0b0b2913356e486824"
+      "blake3": "86fff77eb444af2e58d8eee9084583d27a76a3a70acf7f0b0b2913356e486824",
+      "store": {
+        "license": "MIT"
+      }
     },
     {
       "name": "htop",
@@ -38,7 +47,10 @@
       ],
       "file": "htop-3.5.3.toml",
       "size": 594,
-      "blake3": "8cc9d60a55a155ed025d654704a577e23451680ce1283b2d62320f8753908b9b"
+      "blake3": "8cc9d60a55a155ed025d654704a577e23451680ce1283b2d62320f8753908b9b",
+      "store": {
+        "license": "GPL-2.0-or-later"
+      }
     },
     {
       "name": "jq",
@@ -49,8 +61,11 @@
         "oniguruma"
       ],
       "file": "jq-1.7.1.toml",
-      "size": 624,
-      "blake3": "50e07c3fb3bf1ce00282fe5c7cd870b0295f0edc4a26d9c2c20a70f0219c62d5"
+      "size": 721,
+      "blake3": "46bf1e09c425473167a5b05745a25a1baf4f07bd940cbb6c600af40eb6f90fb8",
+      "store": {
+        "license": "MIT"
+      }
     },
     {
       "name": "nano",
@@ -61,8 +76,11 @@
         "ncurses"
       ],
       "file": "nano-9.3.toml",
-      "size": 568,
-      "blake3": "a98c1f306d09fce5029ecc2db9ab7c2054167f859a596f7f3183ce0ad1e2d0de"
+      "size": 609,
+      "blake3": "14db3c04be490e366aa1cea54d2f39f23070455cda58c0615bef053d6acc905c",
+      "store": {
+        "license": "GPL-3.0-or-later"
+      }
     },
     {
       "name": "ripgrep",
@@ -71,7 +89,10 @@
       "deps": [],
       "file": "ripgrep-16.0.0.toml",
       "size": 788,
-      "blake3": "3b43c61f8ac103c2ce3dd5d338a5287a7aa2c4e1699d56573d0328c62b03f773"
+      "blake3": "3b43c61f8ac103c2ce3dd5d338a5287a7aa2c4e1699d56573d0328c62b03f773",
+      "store": {
+        "license": "MIT OR Apache-2.0"
+      }
     },
     {
       "name": "tmux",
@@ -84,7 +105,10 @@
       ],
       "file": "tmux-3.8.toml",
       "size": 509,
-      "blake3": "3365ad57980022788e49b5ed5f22914396cc55bea4aff1c34ea0dd4fdedb3dc5"
+      "blake3": "3365ad57980022788e49b5ed5f22914396cc55bea4aff1c34ea0dd4fdedb3dc5",
+      "store": {
+        "license": "ISC"
+      }
     },
     {
       "name": "zoxide",
@@ -93,7 +117,10 @@
       "deps": [],
       "file": "zoxide-0.10.0.toml",
       "size": 1042,
-      "blake3": "88d43c2ce3938bfc8bd244d33d07ee80d912e955803276d7164f921302eb65d5"
+      "blake3": "88d43c2ce3938bfc8bd244d33d07ee80d912e955803276d7164f921302eb65d5",
+      "store": {
+        "license": "MIT"
+      }
     }
   ]
 }

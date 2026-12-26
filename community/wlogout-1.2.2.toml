@@ -1,0 +1,30 @@
+[package]
+name = "wlogout"
+version = "1.2.2"
+release = 1
+arch = "x86_64"
+desc = "Wayland logout menu"
+license = "MIT"
+deps = ["glibc", "gtk+-3.0", "wayland"]
+provides = ["wlogout"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/ArtsyMacaw/wlogout/archive/refs/tags/1.2.2.tar.gz"
+blake3 = "b76ff2fa391189f92fd2817b68a6a8f18e25f696e173673ae60a70ef1b1e216c"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  "cat > cross.ini <<EOF\n[binaries]\nc = '${CC:-cc}'\ncpp = '${CXX:-c++}'\nar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'\npkg-config = 'pkg-config'\n\n[host_machine]\nsystem = 'linux'\ncpu_family = 'x86_64'\ncpu = 'x86_64'\nendian = 'little'\nEOF",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload",
+  "ninja -C build",
+]
+check = ["./build/wlogout -h 2>&1 | grep -q 'Gtk-WARNING'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/wlogout/LICENSE\"",
+]

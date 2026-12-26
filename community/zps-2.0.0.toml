@@ -1,0 +1,30 @@
+[package]
+name = "zps"
+version = "2.0.0"
+release = 1
+arch = "x86_64"
+desc = "Utility for listing and reaping zombie processes"
+license = "GPL-3.0-only"
+deps = ["glibc"]
+provides = ["zps"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/orhun/zps/archive/2.0.0/zps-2.0.0.tar.gz"
+blake3 = "b1e63ddeca8064044c4b4feafeaa961d27f2df16ebf0afa956417654d1d88650"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" -DCMAKE_SYSROOT=\"$SYSROOT\" -DBUILD_TESTING=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+  "cmake --build build --parallel",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'zps' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" cmake --install build",
+  "DESTDIR=\"$DESTDIR\" cmake --build build --target install",
+  "install -Dm644 -t \"$DESTDIR\"/usr/share/man/man1 man/zps.1",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/zps/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

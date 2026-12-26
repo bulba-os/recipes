@@ -1,0 +1,30 @@
+[package]
+name = "wlsunset"
+version = "0.4.0"
+release = 1
+arch = "x86_64"
+desc = "Day/night gamma adjustments for Wayland"
+license = "MIT"
+deps = ["glibc", "wayland", "wayland-protocols"]
+provides = ["wlsunset"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/kennylevinsen/wlsunset/archive/refs/tags/0.4.0.tar.gz"
+blake3 = "ed86bee0aba7057888282c3f42f7a6b98f6bd59e5daa8500af93fb41d092857a"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  "cat > cross.ini <<EOF\n[binaries]\nc = '${CC:-cc}'\ncpp = '${CXX:-c++}'\nar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'\npkg-config = 'pkg-config'\n\n[host_machine]\nsystem = 'linux'\ncpu_family = 'x86_64'\ncpu = 'x86_64'\nendian = 'little'\nEOF",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Dman-pages=disabled",
+  "ninja -C build",
+]
+check = ["./build/wlsunset -v"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/wlsunset/LICENSE\"",
+]

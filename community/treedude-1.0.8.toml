@@ -1,0 +1,25 @@
+[package]
+name = "treedude"
+version = "1.0.8"
+release = 1
+arch = "x86_64"
+desc = "Curses clone of the mini-game from Superhot"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["treedude"]
+conflicts = []
+
+[[source]]
+url = "https://gitlab.com/n-ivkovic/treedude/-/archive/v1.0.8/treedude-v1.0.8.tar.gz"
+blake3 = "aaff0931e1d09df4249e91f2b08ea71aba8791ad764c7b54b91acc85eaf8757e"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\" PREFIX=/usr"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'treedude' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "make CC=\"$CC\" CXX=\"$CXX\" PREFIX=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/treedude/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

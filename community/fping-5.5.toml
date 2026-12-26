@@ -1,0 +1,28 @@
+[package]
+name = "fping"
+version = "5.5"
+release = 1
+arch = "x86_64"
+desc = "High-performance ping program for many hosts"
+license = "MIT"
+deps = ["glibc"]
+provides = ["fping"]
+conflicts = []
+
+[[source]]
+url = "https://fping.org/dist/fping-5.5.tar.gz"
+blake3 = "3764d0832ce209d53c2f3aaba7e10f6cf0955731b90aaf85dca4308a52fd78bf"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --mandir=/usr/share/man --enable-ipv6",
+  "make",
+]
+check = ["./src/fping -h"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/fping/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,25 @@
+[package]
+name = "endlessh"
+version = "1.1"
+release = 1
+arch = "x86_64"
+desc = "SSH tarpit that very slowly sends an endless, random SSH banner"
+license = "Unlicense"
+deps = ["glibc"]
+provides = ["endlessh"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/skeeto/endlessh/archive/refs/tags/1.1.tar.gz"
+blake3 = "dc57c86caad8a05d2dacc54a148fa72ad59c10b832bf6895f3992a08802e838c"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\" PREFIX=/usr"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'endlessh' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "make CC=\"$CC\" CXX=\"$CXX\" PREFIX=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"UNLICENSE\" \"$DESTDIR/usr/share/licenses/endlessh/UNLICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

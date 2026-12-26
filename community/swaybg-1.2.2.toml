@@ -1,0 +1,42 @@
+[package]
+name = "swaybg"
+version = "1.2.2"
+release = 1
+arch = "x86_64"
+desc = "Wallpaper utility for Wayland"
+license = "MIT"
+deps = ["glibc", "wayland", "wayland-protocols", "cairo", "gdk-pixbuf"]
+provides = ["swaybg"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/swaywm/swaybg/releases/download/v1.2.2/swaybg-1.2.2.tar.gz"
+blake3 = "e79f86053f63cadc7fd779d5d881ee14853c3cb13be8a75da56f050fad90d68d"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Dman-pages=disabled",
+  "ninja -C build",
+]
+check = ["./build/swaybg --version"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/swaybg/LICENSE\"",
+]

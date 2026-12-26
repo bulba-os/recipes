@@ -18,4 +18,4 @@ strip = 1
 [build]
 env = { CFLAGS = "-O2 -pipe -DOPENSSL_NO_SSL3_METHOD" }
 build = ["./configure --prefix=\"$PREFIX\" --with-ssl=openssl --with-included-libunistring --without-libuuid --without-libpsl --disable-iri --disable-pcre --disable-pcre2 --disable-nls", "make"]
-install = ["make DESTDIR=\"$DESTDIR\" install"]
+install = ["make DESTDIR=\"$DESTDIR\" install", "rm -f \"$DESTDIR/usr/share/info/dir\""]

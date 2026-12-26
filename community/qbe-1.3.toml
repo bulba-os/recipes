@@ -1,0 +1,25 @@
+[package]
+name = "qbe"
+version = "1.3"
+release = 1
+arch = "x86_64"
+desc = "Quick compiler backend"
+license = "MIT"
+deps = ["glibc"]
+provides = ["qbe"]
+conflicts = []
+
+[[source]]
+url = "https://c9x.me/compile/release/qbe-1.3.tar.xz"
+blake3 = "420f18357d94b30af525b3eb5f4a1998d9d3fbe827c405417902b9eb399275cd"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\" PREFIX=/usr"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 8 -type f -perm -u+x \\( -name 'qbe' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 8 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; for p in --version -V --help -h ''; do OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" $p 2>&1); rc=$?; [ \"$rc\" -ne 124 ] && printf '%s' \"$OUT\" | grep -viE '(^|[^[:alnum:]])(error|errors|fatal|cannot|can.t|failed|failure|must be|not found|no such|denied|refused|invalid|unknown|unrecognized|unrecognised|abort|aborted|panic|segmentation|crash)' | grep -qiE '[0-9]+\\.[0-9]+|\\busage\\b|\\bhelp\\b|\\boptions\\b|\\bsynopsis\\b|\\bversion\\b|\\bsyntax\\b|\\bok\\b' && exit 0; done; echo 'no positive output from binary' >&2; exit 1"]
+install = [
+  "make CC=\"$CC\" CXX=\"$CXX\" PREFIX=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/qbe/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

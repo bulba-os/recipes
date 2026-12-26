@@ -1,0 +1,26 @@
+[package]
+name = "7zip"
+version = "26.06"
+release = 1
+arch = "x86_64"
+desc = "File archiver with a high compression ratio"
+license = "LGPL-2.0-only"
+deps = ["glibc", "libstdc++"]
+provides = ["7zip"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz"
+blake3 = "69b7fea17d0515a135ea72a514f922922204296a57439e5af133003592788e7b"
+extract = true
+strip = 0
+
+[build]
+build = ["cd CPP/7zip/Bundles/Alone2 && mkdir -p b/g && make -f ../../cmpl_gcc.mak  \t\tCC=\"${CC:-cc} $CFLAGS $LDFLAGS -D_GNU_SOURCE\"  \t\tCXX=\"${CXX:-c++} $CXXFLAGS $LDFLAGS -D_GNU_SOURCE\"  \t\tDISABLE_RAR=1"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 8 -type f -perm -u+x \\( -name '7zz' -o -name '7z' -o -name '7zip' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 8 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "install -Dm755 CPP/7zip/Bundles/Alone2/b/g/7zz \"$DESTDIR\"/usr/bin/7zz",
+  "ln -s 7zz \"$DESTDIR\"/usr/bin/7z",
+  "install -Dm644 \"DOC/License.txt\" \"$DESTDIR/usr/share/licenses/7zip/License.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

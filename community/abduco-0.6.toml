@@ -1,0 +1,25 @@
+[package]
+name = "abduco"
+version = "0.6"
+release = 1
+arch = "x86_64"
+desc = "Session management with minimal user interface"
+license = "ISC"
+deps = ["glibc"]
+provides = ["abduco"]
+conflicts = []
+
+[[source]]
+url = "https://www.brain-dump.org/projects/abduco/abduco-0.6.tar.gz"
+blake3 = "36498a484bbd3ab7a10b4036a272ea3912159b55155e7ff576453d4f60221fa3"
+extract = true
+strip = 1
+
+[build]
+build = ["make"]
+check = ["./abduco -v"]
+install = [
+  "make PREFIX=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/abduco/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

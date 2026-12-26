@@ -1,0 +1,28 @@
+[package]
+name = "zziplib"
+version = "0.13.80"
+release = 1
+arch = "x86_64"
+desc = "Lightweight library to easily extract data from zip files"
+license = "LGPL-2.0-or-later OR MPL-1.1"
+deps = ["glibc", "zlib"]
+provides = ["zziplib"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/gdraheim/zziplib/archive/refs/tags/v0.13.80.tar.gz"
+blake3 = "0b0b07e2a5bb27f7c58026866dca22d184a0bf649939bf44592ea7e793f88ed1"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" -DCMAKE_SYSROOT=\"$SYSROOT\" -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DMSVC_STATIC_RUNTIME=OFF -DZZIPSDL=OFF -DZZIP_TESTCVE=OFF -DZZIPWRAP=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+  "cmake --build build --parallel",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 8 -type f -perm -u+x \\( -name 'zziplib' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 8 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; for p in --version -V --help -h ''; do OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" $p 2>&1); rc=$?; [ \"$rc\" -ne 124 ] && printf '%s' \"$OUT\" | grep -viE '(^|[^[:alnum:]])(error|errors|fatal|cannot|can.t|failed|failure|must be|not found|no such|denied|refused|invalid|unknown|unrecognized|unrecognised|abort|aborted|panic|segmentation|crash)' | grep -qiE '[0-9]+\\.[0-9]+|\\busage\\b|\\bhelp\\b|\\boptions\\b|\\bsynopsis\\b|\\bversion\\b|\\bsyntax\\b|\\bok\\b' && exit 0; done; echo 'no positive output from binary' >&2; exit 1"]
+install = [
+  "DESTDIR=\"$DESTDIR\" cmake --install build",
+  "install -Dm644 \"COPYING.LIB\" \"$DESTDIR/usr/share/licenses/zziplib/COPYING.LIB\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

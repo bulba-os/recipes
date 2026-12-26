@@ -1,0 +1,25 @@
+[package]
+name = "babeld"
+version = "1.14"
+release = 1
+arch = "x86_64"
+desc = "A loop-avoiding distance-vector routing protocol"
+license = "MIT"
+deps = ["glibc"]
+provides = ["babeld"]
+conflicts = []
+
+[[source]]
+url = "https://www.irif.fr/~jch/software/files/babeld-1.14.tar.gz"
+blake3 = "b7d55d0841f28e09823122db44669c8b9542e1e630e28419041e12465df48685"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\""]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'babeld' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE 'syntax|usage|version|help'"]
+install = [
+  "make TARGET=\"$DESTDIR\" PREFIX=\"/usr\" install",
+  "install -Dm644 \"LICENCE\" \"$DESTDIR/usr/share/licenses/babeld/LICENCE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,21 @@
+[package]
+name = "gperf"
+version = "3.3"
+release = 1
+arch = "x86_64"
+desc = "Perfect hash function generator"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["gperf"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/gperf/gperf-3.3.tar.gz"
+blake3 = "6ad90515e3b8ac191a8ecef4e75fbb260236f8e78078ac099d5eccc175af0782"
+extract = true
+strip = 1
+
+[build]
+build = ["./configure --prefix=\"$PREFIX\"", "make"]
+check = ["./src/gperf --version"]
+install = ["make DESTDIR=\"$DESTDIR\" install"]

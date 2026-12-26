@@ -1,0 +1,25 @@
+[package]
+name = "font-juliamono"
+version = "0.63.2"
+release = 1
+arch = "x86_64"
+desc = "Monospaced font with reasonable Unicode support"
+license = "OFL-1.1"
+deps = ["glibc"]
+provides = ["font-juliamono"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/cormullion/juliamono/releases/download/v0.63.2/JuliaMono-ttf.tar.gz"
+blake3 = "c3d335d74caef6c3133032b0d7d4f5b6502707bd313f965df05f1d8cd6dd8f55"
+extract = true
+strip = 0
+
+[build]
+build = ["true"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); FONT=$(find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) | head -n1); [ -n \"$FONT\" ] || { echo 'no font file found' >&2; exit 1; }; fc-scan --format \"%{family}\\n\" \"$FONT\" | grep -q ."]
+install = [
+  "find . -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.otb' \\) -exec sh -c 'for f; do install -Dm644 \"$f\" \"$0/$(basename \"$f\")\"; done' \"$DESTDIR/usr/share/fonts/juliamono\" {} +",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/font-juliamono/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

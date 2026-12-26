@@ -1,0 +1,28 @@
+[package]
+name = "smartmontools"
+version = "7.5"
+release = 1
+arch = "x86_64"
+desc = "SMART monitoring tools for ATA/SATA/NVMe drives"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["smartmontools", "smartctl", "smartd"]
+conflicts = []
+
+[[source]]
+url = "https://downloads.sourceforge.net/project/smartmontools/smartmontools/7.5/smartmontools-7.5.tar.gz"
+blake3 = "7fc754ded6c0b328c9fab281233cdfc5f2cd24311b3180ca026c4ef659a54940"
+extract = true
+strip = 1
+
+[build]
+env = { CXXFLAGS = "-O2 -pipe" }
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" ./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var --without-selinux --without-libcap-ng --without-systemd --without-update-smart-drivedb --disable-dependency-tracking",
+  "make",
+]
+check = ["./smartctl --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/smartmontools/COPYING\"",
+]

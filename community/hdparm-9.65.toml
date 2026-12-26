@@ -1,0 +1,24 @@
+[package]
+name = "hdparm"
+version = "9.65"
+release = 1
+arch = "x86_64"
+desc = "Get and set SATA/IDE device parameters"
+license = "BSD-3-Clause"
+deps = ["glibc"]
+provides = ["hdparm"]
+conflicts = []
+
+[[source]]
+url = "https://downloads.sourceforge.net/project/hdparm/hdparm/hdparm-9.65.tar.gz"
+blake3 = "74c8196f458470d9a931eaac2a0138bc89e78acbbea6aa2433350b56b638e19a"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" STRIP=\"$(command -v x86_64-buildroot-linux-gnu-strip 2>/dev/null || echo strip)\""]
+check = ["./hdparm -V"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" sbindir=/usr/sbin mandir=/usr/share/man install",
+  "install -Dm644 LICENSE.TXT \"$DESTDIR/usr/share/licenses/hdparm/LICENSE.TXT\"",
+]

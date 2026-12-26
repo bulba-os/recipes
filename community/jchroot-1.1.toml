@@ -1,0 +1,26 @@
+[package]
+name = "jchroot"
+version = "1.1"
+release = 1
+arch = "x86_64"
+desc = "A chroot with more isolation"
+license = "ISC"
+deps = ["glibc"]
+provides = ["jchroot"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/vincentbernat/jchroot/archive/v1.1/jchroot-1.1.tar.gz"
+blake3 = "a85d8e71ae1a021235ca1d9a8acc39d810a0b0c1a3ca7ea12c519eed46527ff7"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\""]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'jchroot' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "install -D -m755 jchroot -t \"$DESTDIR\"/usr/bin/",
+  "install -D -m644 jchroot.8 -t \"$DESTDIR\"/usr/share/man/man8/",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/jchroot/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

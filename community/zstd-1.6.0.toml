@@ -17,4 +17,5 @@ strip = 1
 
 [build]
 build = ["make"]
-install = ["make PREFIX=\"$PREFIX\" DESTDIR=\"$DESTDIR\" install"]
+check = ["./programs/zstd --version | grep -q '1.6.0'"]
+install = ["make PREFIX=\"$PREFIX\" DESTDIR=\"$DESTDIR\" install", "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/zstd/LICENSE\""]

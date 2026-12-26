@@ -16,10 +16,11 @@ extract = true
 strip = 1
 
 [build]
-build = ["make -f unix/Makefile zip CC=cc CFLAGS=\"-O2 -pipe -I. -DUNIX -DLARGE_FILE_SUPPORT -DUNICODE_SUPPORT -DBZIP2_SUPPORT\" LFLAGS2=\"-s -lbz2\""]
+build = ["make -f unix/Makefile zip CC=\"$CC\" CFLAGS=\"-O2 -pipe -I. -DUNIX -DLARGE_FILE_SUPPORT -DUNICODE_SUPPORT -DBZIP2_SUPPORT\" LFLAGS2=\"-s -lbz2\""]
 check = ["./zip -v | grep -q 'Zip 3.0'", "printf 'smoke\\n' > smoke.txt && ./zip -q smoke.zip smoke.txt && test -s smoke.zip && rm -f smoke.zip smoke.txt"]
 install = [
   "install -Dm755 zip \"$DESTDIR/usr/bin/zip\"",
   "install -Dm644 man/zip.1 \"$DESTDIR/usr/share/man/man1/zip.1\"",
   "install -Dm644 LICENSE \"$DESTDIR/usr/share/doc/zip/LICENSE\"",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/zip/LICENSE\"",
 ]

@@ -29,4 +29,6 @@ install = [
   "ln -s libbz2.so.1.0.8 \"$DESTDIR/usr/lib/libbz2.so.1\"",
   "ln -s libbz2.so.1.0.8 \"$DESTDIR/usr/lib/libbz2.so\"",
   "install -Dm644 LICENSE \"$DESTDIR/usr/share/doc/bzip2/LICENSE\"",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/bzip2/LICENSE\"",
+  "cd \"$DESTDIR/usr/bin\" && ln -sf bzgrep bzegrep && ln -sf bzgrep bzfgrep && ln -sf bzmore bzless && ln -sf bzdiff bzcmp",
 ]

@@ -1,0 +1,25 @@
+[package]
+name = "lsb-release-minimal"
+version = "12.1"
+release = 1
+arch = "x86_64"
+desc = "Minimal fake lsb-release that uses os-release"
+license = "ISC"
+deps = ["glibc"]
+provides = ["lsb-release-minimal"]
+conflicts = []
+
+[[source]]
+url = "https://salsa.debian.org/gioele/lsb-release-minimal/-/archive/v12.1/lsb-release-minimal-v12.1.tar.gz"
+blake3 = "b900e2d4b57da45711d7979de3a2b68e879250a9585e6a9c5e7cf8cfd265ace7"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\""]
+check = ["out=$(sh ./lsb_release --help 2>&1 || true); printf '%s\\n' \"$out\" | grep -qi usage"]
+install = [
+  "make CC=\"$CC\" CXX=\"$CXX\" DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE.txt\" \"$DESTDIR/usr/share/licenses/lsb-release-minimal/LICENSE.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

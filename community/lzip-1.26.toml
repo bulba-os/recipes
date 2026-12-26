@@ -1,0 +1,28 @@
+[package]
+name = "lzip"
+version = "1.26"
+release = 1
+arch = "x86_64"
+desc = "LZMA-based compression utility with integrity checking"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["lzip"]
+conflicts = []
+
+[[source]]
+url = "https://download-mirror.savannah.gnu.org/releases/lzip/lzip-1.26.tar.gz"
+blake3 = "88a0c7db126f5e078b42e73f268c8ebdc2b57f7b0ba3266714073203577664fa"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["./lzip --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/lzip/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

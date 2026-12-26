@@ -1,0 +1,26 @@
+[package]
+name = "units"
+version = "2.27"
+release = 1
+arch = "x86_64"
+desc = "Unit conversion calculator"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["units"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/units/units-2.27.tar.gz"
+blake3 = "c45d1f7c461d3c01ca45889b028726cddefc0a00288f936efa2a5b3715a8bee5"
+extract = true
+strip = 1
+
+[build]
+# upstream configure has no readline flag; skip the unconditional probe loop
+prepare = ["sed -i 's/^for termlib in .*; do$/for termlib in; do/' configure"]
+build = ["./configure --prefix=\"$PREFIX\"", "make"]
+check = ["./units --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "for f in cpi crypto currency metal_prices; do ln -sfn ../../com/units/$f.units \"$DESTDIR/usr/share/units/$f.units\"; done",
+]

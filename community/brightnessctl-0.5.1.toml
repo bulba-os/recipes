@@ -1,0 +1,25 @@
+[package]
+name = "brightnessctl"
+version = "0.5.1"
+release = 1
+arch = "x86_64"
+desc = "Read and control device brightness"
+license = "MIT"
+deps = ["glibc"]
+provides = ["brightnessctl"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/Hummer12007/brightnessctl/archive/refs/tags/0.5.1.tar.gz"
+blake3 = "8fc390a9b9d261a5d479c18d7b9d09948acf8c269d6d9a502e5617b339175e50"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe" }
+build = ["make"]
+check = ["./brightnessctl --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" PREFIX=\"$PREFIX\" install",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/brightnessctl/LICENSE\"",
+]

@@ -1,0 +1,28 @@
+[package]
+name = "wdiff"
+version = "1.2.2"
+release = 1
+arch = "x86_64"
+desc = "Word-level diff front end for diff"
+license = "GPL-3.0-or-later"
+deps = ["glibc", "ncurses"]
+provides = ["wdiff"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/wdiff/wdiff-1.2.2.tar.gz"
+blake3 = "e2ca924ea96b6f76b9ea9b88d6cf85cbf1ed34bc9ff614ac0afa8ff70f68453c"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var",
+  "make",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./src/wdiff --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/wdiff/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

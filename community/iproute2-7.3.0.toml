@@ -1,0 +1,28 @@
+[package]
+name = "iproute2"
+version = "7.3.0"
+release = 1
+arch = "x86_64"
+desc = "Networking and traffic control utilities"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "libmnl", "libcap", "libelf"]
+provides = ["iproute2", "ip", "tc", "ss", "bridge"]
+conflicts = []
+
+[[source]]
+url = "https://mirrors.edge.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.3.0.tar.xz"
+blake3 = "88801d60c1279ac8dfaf6dba7755d5833507fdf0509cb86f772a09ceea32dc5a"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe" }
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" ./configure --prefix=\"$PREFIX\" --libdir=/usr/lib --sbindir=/usr/sbin --sysconfdir=/etc --datadir=/usr/share --mandir=/usr/share/man",
+  "make",
+]
+check = ["./ip/ip -V"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/iproute2/COPYING\"",
+]

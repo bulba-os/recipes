@@ -1,0 +1,28 @@
+[package]
+name = "yash"
+version = "2.61"
+release = 1
+arch = "x86_64"
+desc = "POSIX-compliant command line shell"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "ncurses"]
+provides = ["yash"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/magicant/yash/releases/download/2.61/yash-2.61.tar.xz"
+blake3 = "612f228929141f178432a1e87807878b8f353131e99b28c3d666efb0708c1769"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --mandir=/usr/share/man",
+  "make",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./yash -c \"echo ok\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/yash/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

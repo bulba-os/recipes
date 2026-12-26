@@ -1,0 +1,28 @@
+[package]
+name = "tinyproxy"
+version = "1.11.3"
+release = 1
+arch = "x86_64"
+desc = "Lightweight HTTP/HTTPS proxy daemon"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["tinyproxy"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/tinyproxy/tinyproxy/releases/download/1.11.3/tinyproxy-1.11.3.tar.gz"
+blake3 = "bdcfd607f4327c43d9131f247e80247aa354ef9038deb99eacd7a7b2c37b7f98"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --localstatedir=/var --sysconfdir=/etc --disable-dependency-tracking --enable-reverse",
+  "make",
+]
+check = ["./src/tinyproxy -v"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/tinyproxy/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

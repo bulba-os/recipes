@@ -1,0 +1,29 @@
+[package]
+name = "xisxwayland"
+version = "2"
+release = 1
+arch = "x86_64"
+desc = "Detect if X is XWayland"
+license = "MIT"
+deps = ["glibc", "libx11", "libxrandr"]
+provides = ["xisxwayland"]
+conflicts = []
+
+[[source]]
+url = "https://xorg.freedesktop.org/archive/individual/app/xisxwayland-2.tar.xz"
+blake3 = "947b2a0e0d32714d1debcbbc798172972b6cc2cdd809c1b76bd30e305983f6a1"
+extract = true
+strip = 1
+
+[build]
+prepare = ["printf \"[binaries]\\nc = '%s'\\ncpp = '%s'\\npkg-config = '%s'\\n[properties]\\nneeds_exe_wrapper = true\\n\" \"${CC:-cc}\" \"${CXX:-c++}\" \"${PKG_CONFIG:-pkg-config}\" > cross.ini"]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup builddir --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload",
+  "ninja -C builddir",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'xisxwayland' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C builddir",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/xisxwayland/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

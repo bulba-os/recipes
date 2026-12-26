@@ -1,0 +1,28 @@
+[package]
+name = "sshpass"
+version = "1.10"
+release = 1
+arch = "x86_64"
+desc = "Run ssh non-interactively with a password"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["sshpass"]
+conflicts = []
+
+[[source]]
+url = "https://downloads.sourceforge.net/sshpass/sshpass-1.10.tar.gz"
+blake3 = "edfff1b43b3cc8a5a28bf04e2c0906665bf4d51e6cde9a3f80b3679fe11182a1"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var",
+  "make",
+]
+check = ["./sshpass -V"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/sshpass/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

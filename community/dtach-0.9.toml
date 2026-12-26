@@ -1,0 +1,30 @@
+[package]
+name = "dtach"
+version = "0.9"
+release = 1
+arch = "x86_64"
+desc = "Program that emulates the detach feature of screen"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["dtach"]
+conflicts = []
+
+[[source]]
+url = "https://downloads.sourceforge.net/project/dtach/dtach/0.9/dtach-0.9.tar.gz"
+blake3 = "4b47782596fbdaf9b680fe66c44bc5b3a34877244eab571fd2c21425667f1d46"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe -Wno-error=incompatible-pointer-types" }
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["./dtach --help >/dev/null"]
+install = [
+  "install -Dm755 dtach \"$DESTDIR/usr/bin/dtach\"",
+  "install -Dm644 dtach.1 \"$DESTDIR/usr/share/man/man1/dtach.1\"",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/dtach/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

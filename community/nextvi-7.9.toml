@@ -1,0 +1,26 @@
+[package]
+name = "nextvi"
+version = "7.9"
+release = 1
+arch = "x86_64"
+desc = "A small vi/ex terminal text editor (neatvi rewrite)"
+license = "ISC"
+deps = ["glibc"]
+provides = ["nextvi"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/kyx0r/nextvi/archive/refs/tags/7.9.tar.gz"
+blake3 = "30bfb0ec0ea29e62bb88a8a14de416b8e2a4de6a5241c4e8c782e72e714c7d27"
+extract = true
+strip = 1
+
+[build]
+build = ["sh cbuild.sh"]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'nextvi' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "install -Dm0755 vi \"$DESTDIR\"/usr/bin/\"nextvi\"",
+  "install -Dm0644 vi.1 \"$DESTDIR\"/usr/share/man/man1/\"nextvi\".1",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/nextvi/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

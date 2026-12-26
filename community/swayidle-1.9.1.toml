@@ -1,0 +1,42 @@
+[package]
+name = "swayidle"
+version = "1.9.1"
+release = 1
+arch = "x86_64"
+desc = "Idle management daemon for Wayland"
+license = "MIT"
+deps = ["glibc", "wayland", "wayland-protocols", "systemd"]
+provides = ["swayidle"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/swaywm/swayidle/releases/download/v1.9.1/swayidle-1.9.1.tar.gz"
+blake3 = "28af47b0a20823a39193aafa9dc30332470f4f127eb8d6c3befd31a0fe1acaa7"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup build --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Dman-pages=disabled",
+  "ninja -C build",
+]
+check = ["./build/swayidle -h 2>&1 | grep -q '^Usage:'"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C build",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/swayidle/LICENSE\"",
+]

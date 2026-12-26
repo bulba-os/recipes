@@ -1,0 +1,29 @@
+[package]
+name = "mlocate"
+version = "0.26"
+release = 1
+arch = "x86_64"
+desc = "Utility for finding files by name quickly"
+license = "GPL-2.0-only"
+deps = ["glibc"]
+provides = ["mlocate"]
+conflicts = []
+
+[[source]]
+url = "https://dev.alpinelinux.org/archive/mlocate/mlocate-0.26.tar.xz"
+blake3 = "dd82ede946c95fcdb62d9b30c4ae2627e34145d33630f393069a6d38df0a753a"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --localstatedir=/var/lib",
+  "make",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 8 -type f -perm -u+x \\( -name 'slocate' -o -name 'mlocate' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 8 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; for p in --version -V --help -h ''; do OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" $p 2>&1); rc=$?; [ \"$rc\" -ne 124 ] && printf '%s' \"$OUT\" | grep -viE '(^|[^[:alnum:]])(error|errors|fatal|cannot|can.t|failed|failure|must be|not found|no such|denied|refused|invalid|unknown|unrecognized|unrecognised|abort|aborted|panic|segmentation|crash)' | grep -qiE '[0-9]+\\.[0-9]+|\\busage\\b|\\bhelp\\b|\\boptions\\b|\\bsynopsis\\b|\\bversion\\b|\\bsyntax\\b|\\bok\\b' && exit 0; done; echo 'no positive output from binary' >&2; exit 1"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "ln -s locate \"$DESTDIR\"/usr/bin/slocate",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/mlocate/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

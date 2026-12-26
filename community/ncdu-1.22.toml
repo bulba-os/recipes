@@ -18,5 +18,5 @@ strip = 1
 [build]
 env = { CFLAGS = "-O2 -pipe" }
 build = ["./configure --prefix=\"$PREFIX\" --with-ncursesw", "make"]
-check = ["./ncdu --version", "./ncdu -0 -o /dev/null src"]
-install = ["make DESTDIR=\"$DESTDIR\" install", "install -Dm644 COPYING \"$DESTDIR/usr/share/doc/ncdu/COPYING\""]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./ncdu --version", "LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./ncdu -0 -o /dev/null src"]
+install = ["make DESTDIR=\"$DESTDIR\" install", "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/ncdu/COPYING\""]

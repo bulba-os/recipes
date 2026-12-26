@@ -1,0 +1,29 @@
+[package]
+name = "sharutils"
+version = "4.15.2"
+release = 1
+arch = "x86_64"
+desc = "Shell archive utilities: shar, unshar, uudecode"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["sharutils"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/sharutils/sharutils-4.15.2.tar.xz"
+blake3 = "4efc9c0402ecd8eadd8a537742e06eeb9378a367c8e4c849da2f177a051c7333"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe -std=gnu11 -fcommon -DENABLE_NLS=1 -DHAVE_GETTEXT=1" }
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var --disable-dependency-tracking",
+  "make",
+]
+check = ["./src/shar --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/sharutils/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

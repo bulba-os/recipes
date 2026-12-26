@@ -1,0 +1,25 @@
+[package]
+name = "cpio"
+version = "2.15"
+release = 1
+arch = "x86_64"
+desc = "Copy files into and out of cpio and tar archives"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["cpio"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/cpio/cpio-2.15.tar.gz"
+blake3 = "dcb55cb76417f0a4f46da27a9ca69c87c1bcae2d6d9b18901b33d376c4f05dca"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe -std=gnu11" }
+build = ["./configure --prefix=\"$PREFIX\"", "make"]
+check = ["./src/cpio --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "rm -f \"$DESTDIR/usr/share/info/dir\" \"$DESTDIR/usr/libexec/rmt\" \"$DESTDIR/usr/share/man/man8/rmt.8\"",
+]

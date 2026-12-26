@@ -1,0 +1,29 @@
+[package]
+name = "flatpak-xdg-utils"
+version = "1.0.6"
+release = 1
+arch = "x86_64"
+desc = "Simple portal-based commandline tools for use inside flatpak sandboxes"
+license = "LGPL-2.1-only"
+deps = ["glibc", "glib"]
+provides = ["flatpak-xdg-utils"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/flatpak/flatpak-xdg-utils/releases/download/1.0.6/flatpak-xdg-utils-1.0.6.tar.xz"
+blake3 = "e0cf5a38658a996543a05791d935bbb76ac03fce1ea136b9fca70c776a8de856"
+extract = true
+strip = 1
+
+[build]
+prepare = ["printf \"[binaries]\\nc = '%s'\\ncpp = '%s'\\npkg-config = '%s'\\n[properties]\\nneeds_exe_wrapper = true\\n\" \"${CC:-cc}\" \"${CXX:-c++}\" \"${PKG_CONFIG:-pkg-config}\" > cross.ini"]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup builddir --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload",
+  "ninja -C builddir",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 8 -type f -perm -u+x \\( -name 'xdg-email' -o -name 'flatpak-xdg-email' -o -name 'xdg-open' -o -name 'flatpak-xdg-open' -o -name 'flatpak-xdg-utils' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 8 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; for p in --version -V --help -h ''; do OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" $p 2>&1); rc=$?; [ \"$rc\" -ne 124 ] && printf '%s' \"$OUT\" | grep -viE '(^|[^[:alnum:]])(error|errors|fatal|cannot|can.t|failed|failure|must be|not found|no such|denied|refused|invalid|unknown|unrecognized|unrecognised|abort|aborted|panic|segmentation|crash)' | grep -qiE '[0-9]+\\.[0-9]+|\\busage\\b|\\bhelp\\b|\\boptions\\b|\\bsynopsis\\b|\\bversion\\b|\\bsyntax\\b|\\bok\\b' && exit 0; done; echo 'no positive output from binary' >&2; exit 1"]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C builddir",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/flatpak-xdg-utils/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

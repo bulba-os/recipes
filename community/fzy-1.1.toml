@@ -1,0 +1,25 @@
+[package]
+name = "fzy"
+version = "1.1"
+release = 1
+arch = "x86_64"
+desc = "Fast fuzzy text selector"
+license = "MIT"
+deps = ["glibc", "ncurses"]
+provides = ["fzy"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/jhawthorn/fzy/archive/refs/tags/1.1.tar.gz"
+blake3 = "7f60b990c122782391f9eab97bbb9bfa8747c058b69b51c50f06c8d91ea51d1c"
+extract = true
+strip = 1
+
+[build]
+build = ["make PREFIX=/usr"]
+check = ["./fzy --version"]
+install = [
+  "make install PREFIX=/usr DESTDIR=\"$DESTDIR\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/fzy/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

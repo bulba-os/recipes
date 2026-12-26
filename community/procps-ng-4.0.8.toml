@@ -1,0 +1,29 @@
+[package]
+name = "procps-ng"
+version = "4.0.8"
+release = 1
+arch = "x86_64"
+desc = "System and process monitoring utilities"
+license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
+deps = ["glibc", "ncurses"]
+provides = ["procps-ng", "ps", "top", "free", "vmstat", "watch", "pkill", "pgrep"]
+conflicts = []
+
+[[source]]
+url = "https://downloads.sourceforge.net/project/procps-ng/Production/procps-ng-4.0.8.tar.xz"
+blake3 = "2a88a715c76fe93f1b7737a66cfeacad759a6a804d8348397e4dc689ddc7aeb9"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe" }
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" ./configure --prefix=\"$PREFIX\" --disable-nls --without-systemd --without-elogind --disable-shared --enable-static",
+  "make",
+]
+check = ["./src/ps/pscommand --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "rm -rf \"$DESTDIR/usr/include/libproc2\" \"$DESTDIR/usr/lib/libproc2.a\" \"$DESTDIR/usr/lib/libproc2.la\" \"$DESTDIR/usr/lib/pkgconfig/libproc2.pc\"",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/procps-ng/COPYING\"",
+]

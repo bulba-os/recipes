@@ -1,0 +1,28 @@
+[package]
+name = "lzop"
+version = "1.04"
+release = 1
+arch = "x86_64"
+desc = "Fast file compressor using the LZO library"
+license = "GPL-2.0-only"
+deps = ["glibc", "lzo"]
+provides = ["lzop"]
+conflicts = []
+
+[[source]]
+url = "https://www.lzop.org/download/lzop-1.04.tar.gz"
+blake3 = "e6e1379c17dbc1d46845114b39326a57680584c4c0881933c55cc5cd4a220968"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var --bindir=/usr/bin",
+  "make",
+]
+check = ["./src/lzop --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/lzop/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

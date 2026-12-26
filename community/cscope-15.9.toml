@@ -1,0 +1,28 @@
+[package]
+name = "cscope"
+version = "15.9"
+release = 1
+arch = "x86_64"
+desc = "Interactive tool for browsing C source code"
+license = "BSD-3-Clause"
+deps = ["glibc", "ncurses"]
+provides = ["cscope"]
+conflicts = []
+
+[[source]]
+url = "https://downloads.sourceforge.net/cscope/cscope-15.9.tar.gz"
+blake3 = "3a2d39831644841d608abf9d56742441451f31f15288757ede559982c18a10ce"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var",
+  "make",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./src/cscope --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/cscope/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

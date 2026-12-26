@@ -1,0 +1,29 @@
+[package]
+name = "byacc"
+version = "20260126"
+release = 1
+arch = "x86_64"
+desc = "The Berkeley Yacc general-purpose parser generator"
+license = "LicenseRef-$pkgname-Public-Domain"
+deps = ["glibc"]
+provides = ["byacc"]
+conflicts = []
+
+[[source]]
+url = "https://invisible-mirror.net/archives/byacc/byacc-20260126.tgz"
+blake3 = "de5d3d0c966d474a4995f0240cabcbf19456724e1c6ac98c9289e8d5f32cc2e5"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'byacc' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "ln -sfv yacc \"$DESTDIR\"/usr/bin/byacc",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/byacc/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

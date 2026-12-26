@@ -1,0 +1,25 @@
+[package]
+name = "dnsmasq"
+version = "2.93"
+release = 1
+arch = "x86_64"
+desc = "Lightweight DNS forwarder and DHCP server"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["dnsmasq"]
+conflicts = []
+
+[[source]]
+url = "https://www.thekelleys.org.uk/dnsmasq/dnsmasq-2.93.tar.xz"
+blake3 = "1f105a064239a1abc406c6fb0f2c727826074ef0441ae81b536f8985ae177790"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CFLAGS=\"-O2 -pipe\""]
+check = ["./src/dnsmasq --help >/dev/null"]
+install = [
+  "make PREFIX=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/dnsmasq/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

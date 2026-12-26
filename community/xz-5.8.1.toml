@@ -25,4 +25,6 @@ install = [
   "install -Dm644 COPYING.0BSD \"$DESTDIR/usr/share/doc/xz/COPYING.0BSD\"",
   "install -Dm644 COPYING.GPLv2 \"$DESTDIR/usr/share/doc/xz/COPYING.GPLv2\"",
   "install -Dm644 COPYING.LGPLv2.1 \"$DESTDIR/usr/share/doc/xz/COPYING.LGPLv2.1\"",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/xz/COPYING\"",
+  "install -Dm644 COPYING.0BSD \"$DESTDIR/usr/share/licenses/xz/COPYING.0BSD\"",
 ]

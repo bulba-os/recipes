@@ -1,0 +1,29 @@
+[package]
+name = "cmatrix"
+version = "2.0"
+release = 1
+arch = "x86_64"
+desc = "Matrix-like screen saver for the terminal"
+license = "GPL-3.0-or-later"
+deps = ["glibc", "ncurses"]
+provides = ["cmatrix"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/abishekvashok/cmatrix/archive/v2.0.tar.gz"
+blake3 = "e401e9915e41654fa32d95e96a333c3035b8db42db927a213f689c3d2603fbba"
+extract = true
+strip = 1
+
+[build]
+prepare = ["autoreconf -i"]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var",
+  "make",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./cmatrix -V"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/cmatrix/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

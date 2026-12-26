@@ -1,0 +1,28 @@
+[package]
+name = "patchutils"
+version = "0.4.5"
+release = 1
+arch = "x86_64"
+desc = "Utilities to manipulate and inspect patch files"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["patchutils"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/twaugh/patchutils/releases/download/0.4.5/patchutils-0.4.5.tar.xz"
+blake3 = "4a45eb0d59ef4cbc586a1e4417a729610d7dc577050d4e1a0927c96ea8589603"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var",
+  "make",
+]
+check = ["./src/filterdiff --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/patchutils/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,29 @@
+[package]
+name = "ragel"
+version = "6.10"
+release = 1
+arch = "x86_64"
+desc = "State machine compiler"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "libstdc++"]
+provides = ["ragel"]
+conflicts = []
+
+[[source]]
+url = "https://www.colm.net/files/ragel/ragel-6.10.tar.gz"
+blake3 = "60ff703c7c2f6c688eda26a911339e75e7d5a8d53faa7e436465a9c00037d2b9"
+extract = true
+strip = 1
+
+[build]
+env = { CXXFLAGS = "-O2 -pipe -std=gnu++98" }
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["./ragel/ragel --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/ragel/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

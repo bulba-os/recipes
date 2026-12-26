@@ -1,0 +1,31 @@
+[package]
+name = "6tunnel"
+version = "0.14"
+release = 1
+arch = "x86_64"
+desc = "TCP proxy for non-IPv6 applications"
+license = "GPL-2.0-only"
+deps = ["glibc"]
+provides = ["6tunnel"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/wojtekka/6tunnel/archive/0.14.tar.gz"
+blake3 = "05b647aa0164747ed7f9b5e45596eda8d44524cb19fd3070bfb4957964fb7ff1"
+extract = true
+strip = 1
+
+[build]
+prepare = ["autoreconf -i"]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name '6tunnel' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "mkdir -p \"$DESTDIR\"/usr/share/6tunnel",
+  "install -m644 contrib/* \"$DESTDIR\"/usr/share/6tunnel",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/6tunnel/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

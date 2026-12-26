@@ -1,0 +1,28 @@
+[package]
+name = "axel"
+version = "2.17.14"
+release = 1
+arch = "x86_64"
+desc = "Light command-line download accelerator"
+license = "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception"
+deps = ["glibc", "openssl"]
+provides = ["axel"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/axel-download-accelerator/axel/releases/download/v2.17.14/axel-2.17.14.tar.xz"
+blake3 = "d48f3bc329bccf0ddbb00c36e5f8a114c50dc06acc61b38ed956f7035589c7f3"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --sysconfdir=/etc --localstatedir=/var",
+  "make",
+]
+check = ["./axel --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/axel/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

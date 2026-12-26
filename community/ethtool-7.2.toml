@@ -1,0 +1,28 @@
+[package]
+name = "ethtool"
+version = "7.2"
+release = 1
+arch = "x86_64"
+desc = "Display and change Ethernet device settings"
+license = "GPL-2.0-only"
+deps = ["glibc", "libmnl"]
+provides = ["ethtool"]
+conflicts = []
+
+[[source]]
+url = "https://mirrors.edge.kernel.org/pub/software/network/ethtool/ethtool-7.2.tar.xz"
+blake3 = "c1aca3ec4cacd74c4efcf691b0f1fe7f300026c3ec1618670f5ac6b18960ea63"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -pipe" }
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" ./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["./ethtool --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/ethtool/COPYING\"",
+]

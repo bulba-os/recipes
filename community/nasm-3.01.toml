@@ -1,0 +1,28 @@
+[package]
+name = "nasm"
+version = "3.01"
+release = 1
+arch = "x86_64"
+desc = "Netwide Assembler for x86 and x86-64"
+license = "BSD-2-Clause"
+deps = ["glibc"]
+provides = ["nasm"]
+conflicts = []
+
+[[source]]
+url = "https://www.nasm.us/pub/nasm/releasebuilds/3.01/nasm-3.01.tar.xz"
+blake3 = "68d7d5d4a40f935bde5447a11c8cfb8e80d8b8f4b58d76761d9e0e4977906b4f"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["./nasm --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/nasm/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

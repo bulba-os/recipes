@@ -1,0 +1,24 @@
+[package]
+name = "sed"
+version = "4.10"
+release = 1
+arch = "x86_64"
+desc = "GNU stream editor"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["sed"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/sed/sed-4.10.tar.xz"
+blake3 = "b48115aadef05df0018c3081bc5d7d2d55bf455b0679c6bae665e8498df38be2"
+extract = true
+strip = 1
+
+[build]
+build = ["./configure --prefix=\"$PREFIX\" --disable-acl --disable-xattr", "make"]
+check = ["./sed/sed --version"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "rm -f \"$DESTDIR/usr/share/info/dir\"",
+]

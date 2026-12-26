@@ -1,0 +1,26 @@
+[package]
+name = "antiword"
+version = "0.37"
+release = 1
+arch = "x86_64"
+desc = "A free MS Word reader"
+license = "GPL-2.0-only"
+deps = ["glibc"]
+provides = ["antiword"]
+conflicts = []
+
+[[source]]
+url = "https://dev.alpinelinux.org/archive/antiword/antiword-0.37.tar.gz"
+blake3 = "a5c00610b68e197a3a8ee2aa8e1d82e49e9f8cad45d59d020ce957157182c8d3"
+extract = true
+strip = 1
+
+[build]
+build = ["make CC=\"$CC\" CXX=\"$CXX\" OPT=\"$CFLAGS\""]
+check = ["(grep -q '^root:' /etc/passwd 2>/dev/null || printf 'root:x:0:0:root:/root:/bin/sh\\npostgres:x:1000:1000::/home/postgres:/bin/sh\\nnobody:x:65534:65534::/:/bin/false\\n' >> /etc/passwd); BIN=$(find . -maxdepth 4 -type f -perm -u+x \\( -name 'antiword' \\) -not -name '*.so*' -not -name '*.a' -not -name '*.o' | head -n1); [ -n \"$BIN\" ] || BIN=$(find . -maxdepth 4 -type f -perm -u+x -not -name '*.so*' -not -name '*.a' -not -name '*.o' -exec sh -c 'head -c4 \"$1\" 2>/dev/null | grep -q ELF' _ {} \\; -print 2>/dev/null | head -n1); [ -n \"$BIN\" ] || { echo 'no built binary found' >&2; exit 1; }; OUT=$(LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --version 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -V 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" --help 2>&1 || LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 5 \"$BIN\" -h 2>&1 || true); printf '%s' \"$OUT\" | grep -qiE '[0-9]+\\.[0-9]|usage|version|help'"]
+install = [
+  "install -Dm755 antiword -t \"$DESTDIR\"/usr/bin/",
+  "install -Dm644 Resources/* -t \"$DESTDIR\"/usr/share/antiword/",
+  "install -Dm644 \"Docs/COPYING\" \"$DESTDIR/usr/share/licenses/antiword/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -19,4 +19,4 @@ strip = 1
 env = { CFLAGS = "-O2 -pipe" }
 build = ["./configure --prefix=\"$PREFIX\" --disable-nls", "make"]
 check = ["make check"]
-install = ["make DESTDIR=\"$DESTDIR\" install", "install -Dm644 COPYING \"$DESTDIR/usr/share/doc/gzip/COPYING\""]
+install = ["make DESTDIR=\"$DESTDIR\" install", "install -Dm644 COPYING \"$DESTDIR/usr/share/doc/gzip/COPYING\"", "rm -f \"$DESTDIR/usr/share/info/dir\""]
