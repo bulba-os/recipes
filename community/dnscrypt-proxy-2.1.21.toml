@@ -1,0 +1,26 @@
+[package]
+name = "dnscrypt-proxy"
+version = "2.1.21"
+release = 1
+arch = "x86_64"
+desc = "Flexible DNS proxy supporting DNSCrypt and DoH"
+license = "ISC"
+deps = ["glibc"]
+provides = ["dnscrypt-proxy"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/DNSCrypt/dnscrypt-proxy/releases/download/2.1.21/dnscrypt-proxy-linux_x86_64-2.1.21.tar.gz"
+blake3 = "c09b2675657cd78ad65e5dad2c5b245745c078ff942b245b1eb3b542ac7abb89"
+extract = true
+strip = 1
+
+[build]
+build = ["test -x dnscrypt-proxy"]
+check = ["./dnscrypt-proxy -version 2>&1 | grep -q '2.1.21'"]
+install = [
+  "install -Dm755 dnscrypt-proxy \"$DESTDIR/usr/bin/dnscrypt-proxy\"",
+  "install -d \"$DESTDIR/etc/dnscrypt-proxy\" && install -m644 example-dnscrypt-proxy.toml example-*.txt localhost.pem \"$DESTDIR/etc/dnscrypt-proxy/\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/dnscrypt-proxy/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

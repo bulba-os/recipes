@@ -1,0 +1,28 @@
+[package]
+name = "autoconf-archive"
+version = "2024.10.16"
+release = 1
+arch = "x86_64"
+desc = "Autoconf macros for a wide range of common tasks"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["autoconf-archive"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/autoconf-archive/autoconf-archive-2024.10.16.tar.xz"
+blake3 = "bd0297ddaa18e7691d723b315c82a94b050068bd1b257f8055996f7cd696755e"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["test -s m4/ax_check_compile_flag.m4 && grep -q \"AC_DEFUN\" m4/ax_check_compile_flag.m4"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/autoconf-archive/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

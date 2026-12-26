@@ -1,0 +1,25 @@
+[package]
+name = "btop"
+version = "1.4.8"
+release = 1
+arch = "x86_64"
+desc = "A monitor of resources"
+license = "Apache-2.0"
+deps = ["glibc", "libstdc++"]
+provides = ["btop"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/aristocratos/btop/archive/v1.4.8/btop-1.4.8.tar.gz"
+blake3 = "4f85fcbc15ce1b12c7c39bdcc18cc50f1e470491bfe742d2eb42ee013b0f3f4e"
+extract = true
+strip = 1
+
+[build]
+build = ["make PREFIX=/usr"]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./bin/btop --version 2>&1 | grep -qi btop"]
+install = [
+  "make PREFIX=/usr DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/btop/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

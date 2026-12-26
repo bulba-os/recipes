@@ -1,0 +1,31 @@
+[package]
+name = "opencode"
+version = "2.6.7"
+release = 1
+arch = "x86_64"
+desc = "AI coding agent CLI (upstream Bun compiled binary)"
+license = "MIT"
+deps = ["glibc"]
+provides = ["opencode"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64.tar.gz"
+blake3 = "680bc04d22c63af996ab127b5b15e7707beb56fff2cfc168092c036ba5880b32"
+extract = true
+strip = 0
+
+[[source]]
+url = "https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/LICENSE"
+blake3 = "b9b5cf1a3ecb2747d4ba8dfe1a57811f41a00d4ea0e8c88b8649782b85a70a20"
+dest = "LICENSE"
+extract = false
+
+[build]
+build = ["test -x opencode"]
+check = ["./opencode --version 2>&1 | grep -q 'opencode v2.6.7'"]
+install = [
+  "install -Dm755 opencode \"$DESTDIR/usr/bin/opencode\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/opencode/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

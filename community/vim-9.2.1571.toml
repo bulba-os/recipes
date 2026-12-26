@@ -1,0 +1,29 @@
+[package]
+name = "vim"
+version = "9.2.1571"
+release = 1
+arch = "x86_64"
+desc = "Vim text editor"
+license = "Vim"
+deps = ["glibc", "ncurses"]
+provides = ["vim"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/vim/vim/archive/refs/tags/v9.2.1571.tar.gz"
+blake3 = "e8dfc75c636bc3c1c0205151c5dc51d6b05744659772d55dddcf3022f77c5ac5"
+extract = true
+strip = 1
+
+[build]
+env = { ac_cv_sizeof_wchar_t = "4", ac_cv_sizeof_int = "4", ac_cv_sizeof_long = "8", ac_cv_sizeof_time_t = "8", ac_cv_sizeof_off_t = "8" }
+build = [
+  "LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./configure --prefix=\"$PREFIX\" --disable-nls --disable-gui --without-x --disable-netbeans --with-tlib=ncurses --without-local-dir",
+  "make",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" TERM=vt100 timeout 10 ./src/vim --version 2>&1 | grep -q \"VIM - Vi IMproved\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/vim/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

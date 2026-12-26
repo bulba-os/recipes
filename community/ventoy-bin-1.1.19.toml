@@ -1,0 +1,38 @@
+[package]
+name = "ventoy-bin"
+version = "1.1.19"
+release = 1
+arch = "x86_64"
+desc = "Bootable USB creator with multi-boot support (upstream release bundle)"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["ventoy-bin", "ventoy"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz"
+blake3 = "0532e712d2af3862559c6fce3cdb7f50f5eb173de9218a3b4c28ff460a6eb9ce"
+extract = true
+strip = 1
+
+[[source]]
+url = "https://raw.githubusercontent.com/ventoy/Ventoy/v1.1.19/COPYING"
+blake3 = "9531546decbed2aa21abd964d148ded0bbd272d98b13698629883de3abfa9b30"
+dest = "COPYING"
+extract = false
+
+[build]
+build = ["test -f Ventoy2Disk.sh && test -x VentoyGUI.x86_64"]
+check = ["bash ./Ventoy2Disk.sh -h 2>&1 | grep -q 'Ventoy: 1.1.19'"]
+install = [
+  "install -d \"$DESTDIR/opt/ventoy\" && cp -a boot plugin tool ventoy WebUI README log.txt *.sh VentoyGUI.x86_64 \"$DESTDIR/opt/ventoy/\" && rm -f \"$DESTDIR/opt/ventoy/tool/x86_64/Ventoy2Disk.gtk2\" \"$DESTDIR/opt/ventoy/tool/x86_64/Ventoy2Disk.qt5\" && rm -r \"$DESTDIR/opt/ventoy/tool/i386\" \"$DESTDIR/opt/ventoy/tool/aarch64\" \"$DESTDIR/opt/ventoy/tool/mips64el\"",
+  "install -d \"$DESTDIR/usr/bin\" && cat > \"$DESTDIR/usr/bin/Ventoy2Disk.sh\" <<\"EOF\"\n#!/bin/sh\ncd /opt/ventoy || exit 1\nexec bash /opt/ventoy/Ventoy2Disk.sh \"$@\"\nEOF\nchmod 755 \"$DESTDIR/usr/bin/Ventoy2Disk.sh\"",
+  "install -d \"$DESTDIR/usr/bin\" && cat > \"$DESTDIR/usr/bin/VentoyWeb.sh\" <<\"EOF\"\n#!/bin/sh\ncd /opt/ventoy || exit 1\nexec bash /opt/ventoy/VentoyWeb.sh \"$@\"\nEOF\nchmod 755 \"$DESTDIR/usr/bin/VentoyWeb.sh\"",
+  "install -d \"$DESTDIR/usr/bin\" && cat > \"$DESTDIR/usr/bin/VentoyVlnk.sh\" <<\"EOF\"\n#!/bin/sh\ncd /opt/ventoy || exit 1\nexec bash /opt/ventoy/VentoyVlnk.sh \"$@\"\nEOF\nchmod 755 \"$DESTDIR/usr/bin/VentoyVlnk.sh\"",
+  "install -d \"$DESTDIR/usr/bin\" && cat > \"$DESTDIR/usr/bin/VentoyPlugson.sh\" <<\"EOF\"\n#!/bin/sh\ncd /opt/ventoy || exit 1\nexec bash /opt/ventoy/VentoyPlugson.sh \"$@\"\nEOF\nchmod 755 \"$DESTDIR/usr/bin/VentoyPlugson.sh\"",
+  "install -d \"$DESTDIR/usr/bin\" && cat > \"$DESTDIR/usr/bin/CreatePersistentImg.sh\" <<\"EOF\"\n#!/bin/sh\ncd /opt/ventoy || exit 1\nexec bash /opt/ventoy/CreatePersistentImg.sh \"$@\"\nEOF\nchmod 755 \"$DESTDIR/usr/bin/CreatePersistentImg.sh\"",
+  "install -d \"$DESTDIR/usr/bin\" && cat > \"$DESTDIR/usr/bin/ExtendPersistentImg.sh\" <<\"EOF\"\n#!/bin/sh\ncd /opt/ventoy || exit 1\nexec bash /opt/ventoy/ExtendPersistentImg.sh \"$@\"\nEOF\nchmod 755 \"$DESTDIR/usr/bin/ExtendPersistentImg.sh\"",
+  "install -d \"$DESTDIR/usr/bin\" && cat > \"$DESTDIR/usr/bin/VentoyGUI\" <<\"EOF\"\n#!/bin/sh\nexec /opt/ventoy/VentoyGUI.x86_64 \"$@\"\nEOF\nchmod 755 \"$DESTDIR/usr/bin/VentoyGUI\"",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/ventoy-bin/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

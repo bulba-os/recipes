@@ -1,0 +1,29 @@
+[package]
+name = "ipmitool"
+version = "1.8.19"
+release = 1
+arch = "x86_64"
+desc = "Command-line interface to IPMI and BMCs"
+license = "MIT"
+deps = ["glibc", "openssl", "ncurses", "readline"]
+provides = ["ipmitool"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/ipmitool/ipmitool/archive/IPMITOOL_1_8_19.tar.gz"
+blake3 = "2284bdbd7b017cd7db39b74b4e063b4ec460a8c2c0a9e8029ebeabb52bf2d0f5"
+extract = true
+strip = 1
+
+[build]
+prepare = ["autoreconf -fi && sed -i 's/^install-data-local: install-pen-database$/install-data-local:/' Makefile.in"]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["LD_LIBRARY_PATH=\"src/.libs:$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 ./src/ipmitool -V 2>&1 | grep -qi ipmitool"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/ipmitool/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

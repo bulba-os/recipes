@@ -1,0 +1,28 @@
+[package]
+name = "iwd"
+version = "3.12"
+release = 1
+arch = "x86_64"
+desc = "Internet Wireless Daemon"
+license = "LGPL-2.1-or-later"
+deps = ["glibc", "dbus", "readline"]
+provides = ["iwd"]
+conflicts = []
+
+[[source]]
+url = "https://mirrors.edge.kernel.org/pub/linux/network/wireless/iwd-3.12.tar.gz"
+blake3 = "542a5be966bd09c049d58dc469fbe7aa0de697c7cfc6031cd7867ef690ea874a"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --enable-external-ell=no --with-systemd-unitdir=/usr/lib/systemd/system --with-systemd-networkdir=/usr/lib/systemd/network --with-systemd-modloaddir=/usr/lib/modules-load.d",
+  "make",
+]
+check = ["BIN=$(find . -maxdepth 3 -type f -perm -u+x -name iwd | head -n1); [ -n \"$BIN\" ] || { echo \"no iwd\" >&2; exit 1; }; LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 \"$BIN\" --version 2>&1 | grep -q \"3\\.12\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/iwd/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,29 @@
+[package]
+name = "jfsutils"
+version = "1.1.15"
+release = 1
+arch = "x86_64"
+desc = "IBM JFS utilities"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["jfsutils"]
+conflicts = []
+
+[[source]]
+url = "https://jfs.sourceforge.net/project/pub/jfsutils-1.1.15.tar.gz"
+blake3 = "895bc978892847d723b073737b481bf1a95bfd13b9eb3a96a5b413eae4e64bba"
+extract = true
+strip = 1
+
+[build]
+env = { CFLAGS = "-O2 -std=gnu17 -fcommon -D_GNU_SOURCE -include sys/sysmacros.h -include stdint.h" }
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["BIN=$(find . -maxdepth 3 -type f -perm -u+x -name jfs_mkfs | head -n1); [ -n \"$BIN\" ] || { echo \"no jfs_mkfs\" >&2; exit 1; }; LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 \"$BIN\" -V 2>&1 | grep -qi jfs"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/jfsutils/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

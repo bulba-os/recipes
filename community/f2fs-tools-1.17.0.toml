@@ -1,0 +1,33 @@
+[package]
+name = "f2fs-tools"
+version = "1.17.0"
+release = 1
+arch = "x86_64"
+desc = "Tools for the Flash-Friendly File System"
+license = "GPL-2.0-or-later OR LGPL-2.1-or-later"
+deps = ["glibc"]
+provides = ["f2fs-tools"]
+conflicts = []
+
+[[source]]
+url = "https://distfiles.alpinelinux.org/distfiles/edge/f2fs-tools-1.17.0.tar.gz"
+blake3 = "9a5b8cdf1567f94f230dd49d9360bb66a6a22a0926070477daec97c66202dcad"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  "autoreconf -fi",
+  "sed -i 's|add_dir=-L\\$lt_sysroot\\$libdir|add_dir=|g' build-aux/ltmain.sh",
+]
+build = [
+  "./configure --prefix=\"$PREFIX\" --without-selinux --without-lzo2 --without-lz4 --without-blkid",
+  "make",
+]
+check = ["BIN=$(find . -type f -perm -u+x -name mkfs.f2fs | head -n1); [ -n \"$BIN\" ] || { echo \"no mkfs.f2fs\" >&2; exit 1; }; LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 \"$BIN\" -V 2>&1 | grep -qi f2fs"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "for f in $(find \"$DESTDIR\" -type f); do if head -c 4 \"$f\" 2>/dev/null | grep -q ELF; then patchelf --remove-rpath \"$f\"; fi; done",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/f2fs-tools/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

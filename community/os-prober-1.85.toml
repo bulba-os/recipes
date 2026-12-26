@@ -1,0 +1,30 @@
+[package]
+name = "os-prober"
+version = "1.85"
+release = 1
+arch = "x86_64"
+desc = "Detect other operating systems for bootloaders"
+license = "GPL-3.0-only"
+deps = ["glibc"]
+provides = ["os-prober"]
+conflicts = []
+
+[[source]]
+url = "https://deb.debian.org/debian/pool/main/o/os-prober/os-prober_1.85.tar.xz"
+blake3 = "7120ed2127587f14ac100af5ace0334572fc4cf2fed99a93800802d21d94bd62"
+extract = true
+strip = 1
+
+[build]
+build = ["make"]
+check = ["test -x newns && sh -n os-prober && sh -n linux-boot-prober && sh -n os-probes/common/50mounted-tests && grep -q os-prober os-prober"]
+install = [
+  "install -Dm755 os-prober \"$DESTDIR/usr/bin/os-prober\"",
+  "install -Dm755 linux-boot-prober \"$DESTDIR/usr/bin/linux-boot-prober\"",
+  "install -Dm755 newns \"$DESTDIR/usr/lib/os-prober/newns\"",
+  "install -Dm644 common.sh \"$DESTDIR/usr/share/os-prober/common.sh\"",
+  "cp -a os-probes \"$DESTDIR/usr/lib/os-probes\"",
+  "cp -a linux-boot-probes \"$DESTDIR/usr/lib/linux-boot-probes\"",
+  "install -Dm644 \"debian/copyright\" \"$DESTDIR/usr/share/licenses/os-prober/copyright\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

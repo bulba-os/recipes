@@ -1,0 +1,28 @@
+[package]
+name = "dmraid"
+version = "1.0.0.rc16.3"
+release = 1
+arch = "x86_64"
+desc = "Device-mapper RAID tools"
+license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
+deps = ["glibc"]
+provides = ["dmraid"]
+conflicts = []
+
+[[source]]
+url = "https://people.redhat.com/~heinzm/sw/dmraid/src/dmraid-1.0.0.rc16-3.tar.bz2"
+blake3 = "5154bea3412e527a7a8aea73197ca7a17db8c4ff5e3f40d5309494427ce00e2b"
+extract = false
+
+[build]
+env = { CFLAGS = "-O2 -std=gnu17" }
+prepare = ["tar -xjf dmraid-1.0.0.rc16-3.tar.bz2 --strip-components=1"]
+build = ["cd 1.0.0.rc16-3/dmraid && ./configure --prefix=\"$PREFIX\" && make -j1"]
+check = ["cd 1.0.0.rc16-3/dmraid && LD_LIBRARY_PATH=\".:$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 ./dmraid --version 2>&1 | grep -qi dmraid"]
+install = [
+  "cd 1.0.0.rc16-3/dmraid && make -j1 DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"1.0.0.rc16-3/dmraid/LICENSE_GPL\" \"$DESTDIR/usr/share/licenses/dmraid/LICENSE_GPL\"",
+  "install -Dm644 \"1.0.0.rc16-3/dmraid/LICENSE_LGPL\" \"$DESTDIR/usr/share/licenses/dmraid/LICENSE_LGPL\"",
+  "install -Dm644 \"1.0.0.rc16-3/dmraid/LICENSE\" \"$DESTDIR/usr/share/licenses/dmraid/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

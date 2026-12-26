@@ -1,0 +1,25 @@
+[package]
+name = "ufw-extras"
+version = "1.3.0"
+release = 1
+arch = "x86_64"
+desc = "Extra application profiles for ufw"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["ufw-extras"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/xyproto/ufw-extras/archive/refs/tags/v1.3.0.tar.gz"
+blake3 = "2c877aa587300b8e015126195626f6651be9294df55a5f7b602c577d76ddb0cf"
+extract = true
+strip = 1
+
+[build]
+build = ["test -s ufw-cups"]
+check = ["test -s ufw-cups && grep -q \"^\\[\" ufw-cups && grep -q \"^\\[\" ufw-steam"]
+install = [
+  "install -d \"$DESTDIR/etc/ufw/applications.d\" && install -m644 ufw-* \"$DESTDIR/etc/ufw/applications.d/\"",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/ufw-extras/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

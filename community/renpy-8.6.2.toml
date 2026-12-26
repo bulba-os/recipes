@@ -1,0 +1,27 @@
+[package]
+name = "renpy"
+version = "8.6.2"
+release = 1
+arch = "x86_64"
+desc = "Ren'Py visual novel engine SDK"
+license = "MIT"
+deps = ["glibc"]
+provides = ["renpy"]
+conflicts = []
+
+[[source]]
+url = "https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2"
+blake3 = "637d6f3897f37941727f231ec48d6484254620940917da5c3b11e1e64c32c53f"
+extract = false
+
+[build]
+prepare = ["tar -xjf renpy-8.6.2-sdk.tar.bz2 --strip-components=1"]
+build = ["test -x renpy.sh && test -x lib/py3-linux-x86_64/renpy"]
+check = ["./renpy.sh --version 2>&1 | grep -q '^8.6.2'"]
+install = [
+  "install -d \"$DESTDIR/usr/lib/renpy\" && cp -a . \"$DESTDIR/usr/lib/renpy/\" && rm -f \"$DESTDIR/usr/lib/renpy/lib/py3-linux-x86_64/libprism.so\"",
+  "for f in \"$DESTDIR/usr/lib/renpy/lib/py3-linux-x86_64/renpy\" \"$DESTDIR/usr/lib/renpy/lib/py3-linux-x86_64/python\" \"$DESTDIR/usr/lib/renpy/lib/py3-linux-x86_64/pythonw\"; do patchelf --remove-rpath \"$f\"; done",
+  "install -d \"$DESTDIR/usr/bin\" && cat > \"$DESTDIR/usr/bin/renpy\" <<\"EOF\"\n#!/bin/sh\nexport LD_LIBRARY_PATH=/usr/lib/renpy/lib/py3-linux-x86_64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexec /usr/lib/renpy/renpy.sh \"$@\"\nEOF\nchmod 755 \"$DESTDIR/usr/bin/renpy\"",
+  "install -Dm644 \"LICENSE.txt\" \"$DESTDIR/usr/share/licenses/renpy/LICENSE.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

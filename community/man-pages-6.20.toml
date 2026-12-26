@@ -1,0 +1,25 @@
+[package]
+name = "man-pages"
+version = "6.20"
+release = 1
+arch = "x86_64"
+desc = "Linux manual pages"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["man-pages"]
+conflicts = []
+
+[[source]]
+url = "https://cdn.kernel.org/pub/linux/docs/man-pages/man-pages-6.20.tar.xz"
+blake3 = "c5f98cc91dcdc3dc2273ae996e7742225c9f632d489a5478b398b8be4804ca25"
+extract = true
+strip = 1
+
+[build]
+build = ["make -R"]
+check = ["test -s man/man2/chmod.2 && test -s man/man1/intro.1 && grep -q \"\\.TH\" man/man2/chmod.2"]
+install = [
+  "make -R install DESTDIR=\"$DESTDIR\" prefix=/usr",
+  "install -Dm644 \"LICENSES/GPL-2.0-or-later.txt\" \"$DESTDIR/usr/share/licenses/man-pages/GPL-2.0-or-later.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

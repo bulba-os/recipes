@@ -1,0 +1,26 @@
+[package]
+name = "awesome-terminal-fonts"
+version = "1.1.0"
+release = 1
+arch = "x86_64"
+desc = "Awesome terminal fonts and glyphs for powerline and icon users"
+license = "MIT"
+deps = ["glibc"]
+provides = ["awesome-terminal-fonts"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/gabrielelana/awesome-terminal-fonts/archive/v1.1.0.tar.gz"
+blake3 = "e1e1c3ee0bdba704b492c3c77451a47e451cd07213afe40e42913ed5de987a64"
+extract = true
+strip = 1
+
+[build]
+build = ["test -s build/fontawesome-regular.ttf"]
+check = ["FONT=$(find build -type f -name \"*.ttf\" | head -n1); [ -n \"$FONT\" ] && test -s \"$FONT\" && fc-scan --format \"%{family}\\n\" \"$FONT\" | grep -q ."]
+install = [
+  "mkdir -p \"$DESTDIR/usr/share/fonts/awesome-terminal-fonts\" && install -m644 build/*.ttf \"$DESTDIR/usr/share/fonts/awesome-terminal-fonts/\"",
+  "install -Dm644 config/10-symbols.conf \"$DESTDIR/etc/fonts/conf.d/10-symbols.conf\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/awesome-terminal-fonts/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

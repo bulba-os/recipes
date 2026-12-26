@@ -1,0 +1,28 @@
+[package]
+name = "inetutils"
+version = "2.8"
+release = 1
+arch = "x86_64"
+desc = "GNU network utilities"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["inetutils"]
+conflicts = []
+
+[[source]]
+url = "https://ftp.gnu.org/gnu/inetutils/inetutils-2.8.tar.gz"
+blake3 = "0ab19735ea3e993ca85c2269a5a407a97b2612435416172bca13878a1e2d64e6"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --disable-nls --disable-servers",
+  "make",
+]
+check = ["BIN=$(find . -maxdepth 3 -type f -perm -u+x \\( -name ping -o -name telnet -o -name whois -o -name ftp \\) | head -n1); [ -n \"$BIN\" ] || { echo \"no inetutils binary\" >&2; exit 1; }; LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 \"$BIN\" --version 2>&1 | grep -qi \"inetutils\\|ping\\|telnet\\|whois\\|ftp\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/inetutils/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

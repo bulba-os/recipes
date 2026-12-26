@@ -1,0 +1,25 @@
+[package]
+name = "usb_modeswitch"
+version = "2.6.3"
+release = 1
+arch = "x86_64"
+desc = "Mode switching tool for USB devices"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "libusb"]
+provides = ["usb_modeswitch"]
+conflicts = []
+
+[[source]]
+url = "https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-2.6.3.tar.bz2"
+blake3 = "9f7a7c6e9400cf4c98dbec68d2d35529ad8b2f01663de213ef3d80362749ad85"
+extract = false
+
+[build]
+prepare = ["tar -xjf usb-modeswitch-2.6.3.tar.bz2 --strip-components=1"]
+build = ["make"]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 ./usb_modeswitch --version 2>&1 | grep -qi usb_mode"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/usb_modeswitch/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

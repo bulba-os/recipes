@@ -1,0 +1,29 @@
+[package]
+name = "e2fsprogs"
+version = "1.47.4"
+release = 1
+arch = "x86_64"
+desc = "Ext2/3/4 filesystem tools"
+license = "GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT"
+deps = ["glibc"]
+provides = ["e2fsprogs"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/tytso/e2fsprogs/archive/v1.47.4.tar.gz"
+blake3 = "f7a8e47875891018fb9d71562565d2bb155da5f620bc7f94a0efd9deac32e6c0"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --disable-nls --disable-uuidd --disable-fuse2fs",
+  "make",
+]
+check = ["BIN=$(find . -type f -perm -u+x -name mke2fs | head -n1); [ -n \"$BIN\" ] || { echo \"no mke2fs\" >&2; exit 1; }; LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib:$(dirname \"$BIN\")\" timeout 10 \"$BIN\" -V 2>&1 | grep -qi mke2fs"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"NOTICE\" \"$DESTDIR/usr/share/licenses/e2fsprogs/NOTICE\"",
+  "install -Dm644 \"lib/uuid/COPYING\" \"$DESTDIR/usr/share/licenses/e2fsprogs/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,28 @@
+[package]
+name = "libdvdcss"
+version = "1.4.3"
+release = 1
+arch = "x86_64"
+desc = "Library for accessing encrypted DVDs"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["libdvdcss"]
+conflicts = []
+
+[[source]]
+url = "https://download.videolan.org/pub/libdvdcss/1.4.3/libdvdcss-1.4.3.tar.bz2"
+blake3 = "7da62cdd2a575cac967fcff97a29662d4422485c05a513e39481535c0b8692b1"
+extract = false
+
+[build]
+prepare = ["tar -xjf libdvdcss-1.4.3.tar.bz2 --strip-components=1"]
+build = [
+  "./configure --prefix=\"$PREFIX\" --disable-doc --disable-static --disable-nls",
+  "make",
+]
+check = ["LIB=$(find . -type f -name \"libdvdcss.so.*\" | head -n1); [ -n \"$LIB\" ] || { echo \"no libdvdcss.so\" >&2; exit 1; }; readelf -Ws \"$LIB\" | grep -q dvdcss_open"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/libdvdcss/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -232,6 +232,34 @@
       }
     },
     {
+      "name": "autoconf-archive",
+      "version": "2024.10.16",
+      "desc": "Autoconf macros for a wide range of common tasks",
+      "deps": [
+        "glibc"
+      ],
+      "file": "autoconf-archive-2024.10.16.toml",
+      "size": 790,
+      "blake3": "fa249f2a8ed9aaeec9a94f3656ef87ccc6cdc23841832bddac2c88a40b49eb9f",
+      "store": {
+        "license": "GPL-3.0-or-later"
+      }
+    },
+    {
+      "name": "awesome-terminal-fonts",
+      "version": "1.1.0",
+      "desc": "Awesome terminal fonts and glyphs for powerline and icon users",
+      "deps": [
+        "glibc"
+      ],
+      "file": "awesome-terminal-fonts-1.1.0.toml",
+      "size": 1057,
+      "blake3": "22efb1914f7864e6042cd1e5b41d1d72e137e976c0df3dfa39a70d11e2a5c06a",
+      "store": {
+        "license": "MIT"
+      }
+    },
+    {
       "name": "axel",
       "version": "2.17.14",
       "desc": "Light command-line download accelerator",
@@ -258,6 +286,20 @@
       "blake3": "701b65bd74e40c41b91400b81f6119b279f092df6bdf7b6577d7fd6856c3d6f3",
       "store": {
         "license": "MIT"
+      }
+    },
+    {
+      "name": "bash-completion",
+      "version": "2.19.0",
+      "desc": "Programmable completion functions for bash",
+      "deps": [
+        "glibc"
+      ],
+      "file": "bash-completion-2.19.0.toml",
+      "size": 788,
+      "blake3": "1615aeee1865e1050a64e1897f60f27848fd30707404716476b5258fcf2e7f7e",
+      "store": {
+        "license": "GPL-2.0-or-later"
       }
     },
     {
@@ -430,6 +472,21 @@
       "blake3": "90aab5c374db55c2a429f7a0de29edd954383ad192c48e5f1842099e90214eb8",
       "store": {
         "license": "MIT"
+      }
+    },
+    {
+      "name": "btop",
+      "version": "1.4.8",
+      "desc": "A monitor of resources",
+      "deps": [
+        "glibc",
+        "libstdc++"
+      ],
+      "file": "btop-1.4.8.toml",
+      "size": 709,
+      "blake3": "f97cf7e4d8b8da81670eab843327713d2afdbc6126ea3c67a6ec8937ac99d9ed",
+      "store": {
+        "license": "Apache-2.0"
       }
     },
     {
@@ -1074,6 +1131,34 @@
       }
     },
     {
+      "name": "dmraid",
+      "version": "1.0.0.rc16.3",
+      "desc": "Device-mapper RAID tools",
+      "deps": [
+        "glibc"
+      ],
+      "file": "dmraid-1.0.0.rc16.3.toml",
+      "size": 1191,
+      "blake3": "d3b17c5f0ee247973da705c8bb207d61b7da99bd2f8933a7f69835b024ef2c09",
+      "store": {
+        "license": "GPL-2.0-or-later AND LGPL-2.1-or-later"
+      }
+    },
+    {
+      "name": "dnscrypt-proxy",
+      "version": "2.1.21",
+      "desc": "Flexible DNS proxy supporting DNSCrypt and DoH",
+      "deps": [
+        "glibc"
+      ],
+      "file": "dnscrypt-proxy-2.1.21.toml",
+      "size": 922,
+      "blake3": "6f4c18df2419c1b981ccb8bb29f5e3d6d21ce23871ee03cfe1eb45a8323bce43",
+      "store": {
+        "license": "ISC"
+      }
+    },
+    {
       "name": "dnsmasq",
       "version": "2.93",
       "desc": "Lightweight DNS forwarder and DHCP server",
@@ -1211,6 +1296,20 @@
       }
     },
     {
+      "name": "e2fsprogs",
+      "version": "1.47.4",
+      "desc": "Ext2/3/4 filesystem tools",
+      "deps": [
+        "glibc"
+      ],
+      "file": "e2fsprogs-1.47.4.toml",
+      "size": 1050,
+      "blake3": "b1cce3c80c566a6665269e200b3c878936b82c8cfe3aed54af77fd916b73c909",
+      "store": {
+        "license": "GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT"
+      }
+    },
+    {
       "name": "earlyoom",
       "version": "1.9.0",
       "desc": "Early OOM Daemon for Linux",
@@ -1265,6 +1364,20 @@
       "blake3": "ebf1adfba5cefb6a15b6f583a7070ae86007cfce6b1e7b9ccbf568149e4e173d",
       "store": {
         "license": "MIT"
+      }
+    },
+    {
+      "name": "eigen",
+      "version": "5.0.1",
+      "desc": "C++ template library for linear algebra",
+      "deps": [
+        "glibc"
+      ],
+      "file": "eigen-5.0.1.toml",
+      "size": 1010,
+      "blake3": "39e1ab379f26bc567a6cb2b44472f89e836e869645640347731c05721acecf89",
+      "store": {
+        "license": "MPL-2.0"
       }
     },
     {
@@ -1354,6 +1467,20 @@
       }
     },
     {
+      "name": "exfatprogs",
+      "version": "1.4.5",
+      "desc": "Userspace utilities for exFAT filesystems",
+      "deps": [
+        "glibc"
+      ],
+      "file": "exfatprogs-1.4.5.toml",
+      "size": 1003,
+      "blake3": "9263af9f63f6230aff533c670e03c46b0b53b0ea44d33e202d4d13fa3626d838",
+      "store": {
+        "license": "GPL-2.0-or-later"
+      }
+    },
+    {
       "name": "expat",
       "version": "2.11.0",
       "desc": "XML Parser library written in C",
@@ -1366,6 +1493,20 @@
       "blake3": "ee5c507bfd2089472ceba1f9e1eedf128ff8da37571bbd6247bf31372a0a6124",
       "store": {
         "license": "MIT"
+      }
+    },
+    {
+      "name": "f2fs-tools",
+      "version": "1.17.0",
+      "desc": "Tools for the Flash-Friendly File System",
+      "deps": [
+        "glibc"
+      ],
+      "file": "f2fs-tools-1.17.0.toml",
+      "size": 1222,
+      "blake3": "79151e4ef2a3295ab36792304e05d3eb85b28e34f6adfd39538eafd1166989b1",
+      "store": {
+        "license": "GPL-2.0-or-later OR LGPL-2.1-or-later"
       }
     },
     {
@@ -1952,6 +2093,20 @@
       }
     },
     {
+      "name": "github-cli",
+      "version": "2.108.0",
+      "desc": "GitHub command line tool (upstream static release)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "github-cli-2.108.0.toml",
+      "size": 822,
+      "blake3": "d89c15f5c7cd6a6bab9bce2d1d4a35966b132eb844fbdf49fdffc665e19c2cd9",
+      "store": {
+        "license": "MIT"
+      }
+    },
+    {
       "name": "gperf",
       "version": "3.3",
       "desc": "Perfect hash function generator",
@@ -2094,6 +2249,20 @@
       "file": "hello-1.0.0.toml",
       "size": 614,
       "blake3": "0cd8761c49792c7b48d62b45a145f82181fb3e3449aeea38585e624208fb7ec1",
+      "store": {
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "hex-bin",
+      "version": "3.9.1",
+      "desc": "Hex voice dictation app by Anomaly",
+      "deps": [
+        "glibc"
+      ],
+      "file": "hex-bin-3.9.1.toml",
+      "size": 892,
+      "blake3": "016a63417ef8036e85ca9336bbcacd8496dae39e4cf7aee28a14f81b2f453d55",
       "store": {
         "license": "MIT"
       }
@@ -2268,6 +2437,20 @@
       }
     },
     {
+      "name": "inetutils",
+      "version": "2.8",
+      "desc": "GNU network utilities",
+      "deps": [
+        "glibc"
+      ],
+      "file": "inetutils-2.8.toml",
+      "size": 984,
+      "blake3": "cc808dc77486ec468fd10199831b224ff157d3abc368ad2c7c03b44da89e3e3c",
+      "store": {
+        "license": "GPL-3.0-or-later"
+      }
+    },
+    {
       "name": "iperf",
       "version": "2.2.1",
       "desc": "A tool to measure IP bandwidth using UDP or TCP",
@@ -2294,6 +2477,23 @@
       "blake3": "4ef30240a9ddf3392ba84e867495937910c5bdf0558986ece6b7e16bab3b7922",
       "store": {
         "license": "BSD-3-Clause"
+      }
+    },
+    {
+      "name": "ipmitool",
+      "version": "1.8.19",
+      "desc": "Command-line interface to IPMI and BMCs",
+      "deps": [
+        "glibc",
+        "openssl",
+        "ncurses",
+        "readline"
+      ],
+      "file": "ipmitool-1.8.19.toml",
+      "size": 911,
+      "blake3": "b1c325ad6b43e738026715f7b5c59103d2129de27ba6d16c9a4cae17f4a1d966",
+      "store": {
+        "license": "MIT"
       }
     },
     {
@@ -2360,6 +2560,22 @@
       }
     },
     {
+      "name": "iwd",
+      "version": "3.12",
+      "desc": "Internet Wireless Daemon",
+      "deps": [
+        "glibc",
+        "dbus",
+        "readline"
+      ],
+      "file": "iwd-3.12.toml",
+      "size": 1052,
+      "blake3": "35055a1884a53e8bebe99490fd539137f0d725900ac1541d47f0c548bf7b281f",
+      "store": {
+        "license": "LGPL-2.1-or-later"
+      }
+    },
+    {
       "name": "janet",
       "version": "1.43.1",
       "desc": "Dynamic Lisp dialect and bytecode VM",
@@ -2413,6 +2629,20 @@
       "blake3": "bbc4056d0d4a49a27eb992e8bc2d6602dbf1c0202944bba3498922475eba9dde",
       "store": {
         "license": "ISC"
+      }
+    },
+    {
+      "name": "jfsutils",
+      "version": "1.1.15",
+      "desc": "IBM JFS utilities",
+      "deps": [
+        "glibc"
+      ],
+      "file": "jfsutils-1.1.15.toml",
+      "size": 955,
+      "blake3": "16ebf038bfffecc10544f6ec1ee1feccf3917289574f08e8364bd866b1b1a5aa",
+      "store": {
+        "license": "GPL-2.0-or-later"
       }
     },
     {
@@ -2575,6 +2805,37 @@
       }
     },
     {
+      "name": "libdvdcss",
+      "version": "1.4.3",
+      "desc": "Library for accessing encrypted DVDs",
+      "deps": [
+        "glibc"
+      ],
+      "file": "libdvdcss-1.4.3.toml",
+      "size": 930,
+      "blake3": "ce0155a9c96cb5bcdefdbaabb94995d3a5af15c22db43e0d7c19d0edbbe3e207",
+      "store": {
+        "license": "GPL-2.0-or-later"
+      }
+    },
+    {
+      "name": "libgsf",
+      "version": "1.14.62",
+      "desc": "Structured File Library",
+      "deps": [
+        "glibc",
+        "glib",
+        "libxml2",
+        "zlib"
+      ],
+      "file": "libgsf-1.14.62.toml",
+      "size": 1126,
+      "blake3": "67a6f8660ec7f26522a2fb76d9a81dcd0ffdb461aa24f333c90e5880961e75a1",
+      "store": {
+        "license": "LGPL-2.1-only"
+      }
+    },
+    {
       "name": "lm-sensors",
       "version": "3.6.2",
       "desc": "Hardware sensor monitoring tools and library",
@@ -2658,6 +2919,20 @@
       "blake3": "387398d845a5da3c0c20d6fbe9d3739711f3311a938f1dd360c0ca067caaec47",
       "store": {
         "license": "BSD-4-Clause"
+      }
+    },
+    {
+      "name": "lsscsi",
+      "version": "0.32",
+      "desc": "List SCSI devices",
+      "deps": [
+        "glibc"
+      ],
+      "file": "lsscsi-0.32.toml",
+      "size": 852,
+      "blake3": "2ab25539f55a48bfe6b8fdae721503e4bee3832aefba7fc9ca8483d1d4c8d025",
+      "store": {
+        "license": "GPL-2.0-or-later"
       }
     },
     {
@@ -2840,6 +3115,20 @@
       }
     },
     {
+      "name": "man-pages",
+      "version": "6.20",
+      "desc": "Linux manual pages",
+      "deps": [
+        "glibc"
+      ],
+      "file": "man-pages-6.20.toml",
+      "size": 740,
+      "blake3": "5235c2c0dbcdd53e5c312136ac10df63607d1ecd6acd26baf455902ae3fa9239",
+      "store": {
+        "license": "GPL-2.0-or-later"
+      }
+    },
+    {
       "name": "mandoc",
       "version": "1.14.6",
       "desc": "mandoc (formerly mdocml) UNIX manpage compiler toolset",
@@ -2913,6 +3202,20 @@
       "blake3": "6d37a11474dfb82e33b07fa6f310e2e36d4e574fc9ed951642aeeefd337632fe",
       "store": {
         "license": "MIT"
+      }
+    },
+    {
+      "name": "mdadm",
+      "version": "4.6",
+      "desc": "Tool for managing software RAID",
+      "deps": [
+        "glibc"
+      ],
+      "file": "mdadm-4.6.toml",
+      "size": 803,
+      "blake3": "42f390fde136ceb78b00ec67c10fb73c106dd92589ef44b6e20b3d2330169648",
+      "store": {
+        "license": "GPL-2.0-only"
       }
     },
     {
@@ -3179,6 +3482,20 @@
       }
     },
     {
+      "name": "nano-syntax-highlighting",
+      "version": "2026.12.01",
+      "desc": "Nano syntax highlighting definitions",
+      "deps": [
+        "glibc"
+      ],
+      "file": "nano-syntax-highlighting-2026.12.01.toml",
+      "size": 806,
+      "blake3": "0e7e770036aede1dfcd5d5e7a0fa4351593202afaae8d283d53c6a1f4cf33e9d",
+      "store": {
+        "license": "GPL-3.0-or-later"
+      }
+    },
+    {
       "name": "nasm",
       "version": "3.01",
       "desc": "Netwide Assembler for x86 and x86-64",
@@ -3264,6 +3581,20 @@
       }
     },
     {
+      "name": "nilfs-utils",
+      "version": "2.3.1",
+      "desc": "Utilities for the NILFS2 filesystem",
+      "deps": [
+        "glibc"
+      ],
+      "file": "nilfs-utils-2.3.1.toml",
+      "size": 1199,
+      "blake3": "9682bbb8122ab96ffd85c92a06bed8c3dddb4f172e43109b0e8ade66f5bf26b6",
+      "store": {
+        "license": "GPL-2.0-or-later"
+      }
+    },
+    {
       "name": "ninja",
       "version": "1.13.0",
       "desc": "Small build system with a focus on speed",
@@ -3290,6 +3621,20 @@
       "blake3": "361b837ee490a36b07a501b597bbd1a48a89ae05f5088a6db46308823df2b821",
       "store": {
         "license": "Apache-2.0"
+      }
+    },
+    {
+      "name": "nlohmann-json",
+      "version": "3.12.0",
+      "desc": "JSON for Modern C++",
+      "deps": [
+        "glibc"
+      ],
+      "file": "nlohmann-json-3.12.0.toml",
+      "size": 1083,
+      "blake3": "aa078ed602392bcbdb6a6db60963de4fd0f39a24b481b01c96571f899398205b",
+      "store": {
+        "license": "MIT"
       }
     },
     {
@@ -3353,6 +3698,20 @@
       }
     },
     {
+      "name": "opencode",
+      "version": "2.6.7",
+      "desc": "AI coding agent CLI (upstream Bun compiled binary)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "opencode-2.6.7.toml",
+      "size": 915,
+      "blake3": "2ca86aad0a88e40b8957b00776bc0f97ddbd533a2db8be0ff53ee9aeb67e4eef",
+      "store": {
+        "license": "MIT"
+      }
+    },
+    {
       "name": "openresolv",
       "version": "3.17.4",
       "desc": "A framework for managing DNS information",
@@ -3380,6 +3739,20 @@
       "blake3": "935d44866f4a8cc96073397c0b44ccbd550b5359224b0a7e5060223bdaa72273",
       "store": {
         "license": "Zlib"
+      }
+    },
+    {
+      "name": "os-prober",
+      "version": "1.85",
+      "desc": "Detect other operating systems for bootloaders",
+      "deps": [
+        "glibc"
+      ],
+      "file": "os-prober-1.85.toml",
+      "size": 1123,
+      "blake3": "91c428ef238424c6c28fc57acfc78ceaee77eca6ef915c1bcd8f47d0b7ba18b2",
+      "store": {
+        "license": "GPL-3.0-only"
       }
     },
     {
@@ -3900,6 +4273,20 @@
       }
     },
     {
+      "name": "renpy",
+      "version": "8.6.2",
+      "desc": "Ren'Py visual novel engine SDK",
+      "deps": [
+        "glibc"
+      ],
+      "file": "renpy-8.6.2.toml",
+      "size": 1334,
+      "blake3": "e6f5b263946b30d2063ee3b609c7896adf6d07f7c1d9c4a4821550e4f6a1c506",
+      "store": {
+        "license": "MIT"
+      }
+    },
+    {
       "name": "reptyr",
       "version": "0.10.0",
       "desc": "Utility for moving a running process to a new terminal",
@@ -4098,6 +4485,20 @@
       "blake3": "b6725528e388dbfe5f8d2a750a439c98108a50972dc1257b05aba9c64a33ed75",
       "store": {
         "license": "GPL-3.0-only"
+      }
+    },
+    {
+      "name": "sg3_utils",
+      "version": "1.48",
+      "desc": "Utilities for SCSI devices",
+      "deps": [
+        "glibc"
+      ],
+      "file": "sg3_utils-1.48.toml",
+      "size": 1155,
+      "blake3": "6e919881457dfcb94f99417538f99a3e1792e0161cb01143f9b597447c4d5186",
+      "store": {
+        "license": "BSD-2-Clause AND GPL-2.0-or-later"
       }
     },
     {
@@ -4376,6 +4777,20 @@
       }
     },
     {
+      "name": "steam",
+      "version": "1.0.0.87",
+      "desc": "Valve Steam client launcher (official steam_latest.deb)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "steam-1.0.0.87.toml",
+      "size": 1211,
+      "blake3": "1e9ab0d00c670e5bb9c6baa0feb236ab7b64811b0ca889f9ff5324996785c3e0",
+      "store": {
+        "license": "LicenseRef-steam-subscriber-agreement"
+      }
+    },
+    {
       "name": "stm32flash",
       "version": "0.7",
       "desc": "Flash STM32 ARM SoCs using built-in ST serial bootloader over UART or I2C",
@@ -4430,6 +4845,29 @@
       "blake3": "7841cda8609374d73167fde1dd73ba5a98bb3a523bce1016e90dd03058c68371",
       "store": {
         "license": "BSD-3-Clause-Clear"
+      }
+    },
+    {
+      "name": "sway",
+      "version": "1.12",
+      "desc": "i3-compatible Wayland compositor",
+      "deps": [
+        "glibc",
+        "wayland",
+        "wayland-protocols",
+        "wlroots",
+        "cairo",
+        "pango",
+        "gdk-pixbuf",
+        "pcre2",
+        "json-c",
+        "systemd"
+      ],
+      "file": "sway-1.12.toml",
+      "size": 1374,
+      "blake3": "de7077e4e4aadd0a0241595b6b97aaad82c9452eee7e134806ccb28b089b7c05",
+      "store": {
+        "license": "MIT"
       }
     },
     {
@@ -4590,6 +5028,20 @@
       }
     },
     {
+      "name": "tailscale",
+      "version": "1.106.6",
+      "desc": "Mesh VPN built on WireGuard (official static binaries)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "tailscale-1.106.6.toml",
+      "size": 1291,
+      "blake3": "af1aa0bb0efa4ddb1b8bff9dfd614622a21c3e1f3d0e0ddb533fa8faacb63d5d",
+      "store": {
+        "license": "BSD-3-Clause"
+      }
+    },
+    {
       "name": "tar",
       "version": "1.35",
       "desc": "GNU tar archive utility",
@@ -4646,6 +5098,48 @@
       "blake3": "3517fc9562133f9c65f4a98ca119cfadd174f192aab3e202a574ed728a0ce753",
       "store": {
         "license": "GPL-2.0-or-later"
+      }
+    },
+    {
+      "name": "tesseract-data-eng",
+      "version": "4.1.0",
+      "desc": "Tesseract OCR data for English",
+      "deps": [
+        "glibc"
+      ],
+      "file": "tesseract-data-eng-4.1.0.toml",
+      "size": 775,
+      "blake3": "746f453a445f56ec3c0d89026bcd763df72ea6ef7cdfe63fdfc2d4eaf7635b4d",
+      "store": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "name": "tesseract-data-rus",
+      "version": "4.1.0",
+      "desc": "Tesseract OCR data for Russian",
+      "deps": [
+        "glibc"
+      ],
+      "file": "tesseract-data-rus-4.1.0.toml",
+      "size": 775,
+      "blake3": "e302c469ee424719bedc07546d3180a2a6eca2fa5a0f6fd4c5e3a775089abd55",
+      "store": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "name": "texinfo",
+      "version": "7.3",
+      "desc": "GNU documentation system",
+      "deps": [
+        "glibc"
+      ],
+      "file": "texinfo-7.3.toml",
+      "size": 1022,
+      "blake3": "35ef4097336afc0d4db9de6c73e42d498ffb1e46fb01247b0716353c42205a94",
+      "store": {
+        "license": "GPL-3.0-or-later"
       }
     },
     {
@@ -4848,6 +5342,34 @@
       }
     },
     {
+      "name": "ttf-bitstream-vera",
+      "version": "1.10",
+      "desc": "Bitstream Vera fonts",
+      "deps": [
+        "glibc"
+      ],
+      "file": "ttf-bitstream-vera-1.10.toml",
+      "size": 910,
+      "blake3": "733fcdad79a450e9c0d8ea225527b6b68f5d7792ed656de260ac503628ce1732",
+      "store": {
+        "license": "Bitstream-Vera"
+      }
+    },
+    {
+      "name": "ttf-opensans",
+      "version": "0_git20210927",
+      "desc": "Open Sans fonts",
+      "deps": [
+        "glibc"
+      ],
+      "file": "ttf-opensans-0_git20210927.toml",
+      "size": 914,
+      "blake3": "75020bf3fb3222cbefa5be589103edc16f093f168b7676f19871d4e56dc00a4d",
+      "store": {
+        "license": "Apache-2.0"
+      }
+    },
+    {
       "name": "txr",
       "version": "302",
       "desc": "Programming language for convenient data munging",
@@ -4861,6 +5383,20 @@
       "blake3": "fca3423390b2b2a8515dd5e2d8e8794ce68741dc92caccd557345f9275c34f48",
       "store": {
         "license": "BSD-2-Clause"
+      }
+    },
+    {
+      "name": "typst",
+      "version": "0.15.1",
+      "desc": "Modern markup-based typesetting system (upstream static musl build)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "typst-0.15.1.toml",
+      "size": 793,
+      "blake3": "1b1060bae2b950e16d0c361692e9929ba3359ce3848fb974652ee3f5af6ab749",
+      "store": {
+        "license": "Apache-2.0"
       }
     },
     {
@@ -4948,6 +5484,20 @@
       "blake3": "5e60b79c42cc631dae7b6f9fc5ba2ae93e64f2c4f312423f1828c80bb7ad9b22",
       "store": {
         "license": "GPL-2.0-or-later AND BSD-2-Clause"
+      }
+    },
+    {
+      "name": "ufw-extras",
+      "version": "1.3.0",
+      "desc": "Extra application profiles for ufw",
+      "deps": [
+        "glibc"
+      ],
+      "file": "ufw-extras-1.3.0.toml",
+      "size": 777,
+      "blake3": "66f2ad4f4225fa3dde8997524364a46b378cc5ce75616fa98f1633c7e7926113",
+      "store": {
+        "license": "GPL-2.0-or-later"
       }
     },
     {
@@ -5095,6 +5645,21 @@
       }
     },
     {
+      "name": "usb_modeswitch",
+      "version": "2.6.3",
+      "desc": "Mode switching tool for USB devices",
+      "deps": [
+        "glibc",
+        "libusb"
+      ],
+      "file": "usb_modeswitch-2.6.3.toml",
+      "size": 818,
+      "blake3": "a60d525ddfc38f4e2534c491aca7fbb18cb9a72f0ccb8271423e059f85941a55",
+      "store": {
+        "license": "GPL-2.0-or-later"
+      }
+    },
+    {
       "name": "usbutils",
       "version": "020",
       "desc": "USB device listing utilities",
@@ -5108,6 +5673,20 @@
       "blake3": "137a52c9281ecdbe2048bf1d6556c1afb5a9766c76055f08bb604cd18162e16a",
       "store": {
         "license": "GPL-2.0-or-later"
+      }
+    },
+    {
+      "name": "uv",
+      "version": "0.14.0",
+      "desc": "Extremely fast Python package and project manager (upstream binary release)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "uv-0.14.0.toml",
+      "size": 984,
+      "blake3": "64578b64e6b945c0318a4c14c643fd0d1517986f1c48995b53b37c15971b8c1f",
+      "store": {
+        "license": "Apache-2.0 OR MIT"
       }
     },
     {
@@ -5169,6 +5748,35 @@
       }
     },
     {
+      "name": "ventoy-bin",
+      "version": "1.1.19",
+      "desc": "Bootable USB creator with multi-boot support (upstream release bundle)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "ventoy-bin-1.1.19.toml",
+      "size": 2897,
+      "blake3": "f729617794b05f0ce8de05cb5e949be11b769652fe965d7bb3407dec3499fa7f",
+      "store": {
+        "license": "GPL-3.0-or-later"
+      }
+    },
+    {
+      "name": "vim",
+      "version": "9.2.1571",
+      "desc": "Vim text editor",
+      "deps": [
+        "glibc",
+        "ncurses"
+      ],
+      "file": "vim-9.2.1571.toml",
+      "size": 1029,
+      "blake3": "12688e7b5514ff67461363ebcbce8be6f97efa8e7d7c3a7af7612e2b8c8ea839",
+      "store": {
+        "license": "Vim"
+      }
+    },
+    {
       "name": "virt-what",
       "version": "1.27",
       "desc": "Detect if we are running in a virtual machine",
@@ -5181,6 +5789,20 @@
       "blake3": "69301784f7b9e145708b59ba85b78b41fc555c3fa4675b6d0a25146caa7fabc9",
       "store": {
         "license": "GPL-2.0-or-later"
+      }
+    },
+    {
+      "name": "volk",
+      "version": "1.4.370.0",
+      "desc": "Meta loader for Vulkan API",
+      "deps": [
+        "glibc"
+      ],
+      "file": "volk-1.4.370.0.toml",
+      "size": 1007,
+      "blake3": "de0c7916c1967d811f57e1799b3d117c1e24ed9b7850a0fe7dc46970226367fa",
+      "store": {
+        "license": "MIT"
       }
     },
     {
@@ -5388,6 +6010,20 @@
       }
     },
     {
+      "name": "xdg-user-dirs",
+      "version": "0.20",
+      "desc": "Manage user directories",
+      "deps": [
+        "glibc"
+      ],
+      "file": "xdg-user-dirs-0.20.toml",
+      "size": 1276,
+      "blake3": "05a52ba9a2649d6ecc898d1ccb8e3a8eccb654f84f8455a0372131ad080c3932",
+      "store": {
+        "license": "MIT AND GPL-2.0-only"
+      }
+    },
+    {
       "name": "xdg-utils",
       "version": "1.2.1",
       "desc": "Desktop integration utilities for XDG",
@@ -5399,6 +6035,20 @@
       "blake3": "40768a4ff1371f15bf3b934a0931f7d71e57cdf4a7d3cc41ba45d3eea35cf7a3",
       "store": {
         "license": "MIT"
+      }
+    },
+    {
+      "name": "xdotool",
+      "version": "4.20260303.1",
+      "desc": "Fake keyboard/mouse input and window management",
+      "deps": [
+        "glibc"
+      ],
+      "file": "xdotool-4.20260303.1.toml",
+      "size": 967,
+      "blake3": "2e6e9ad9d7ea535d1d5a2c7b46904b91afb8d5c440926134e10c075bf805b270",
+      "store": {
+        "license": "BSD-3-Clause"
       }
     },
     {
@@ -5428,6 +6078,20 @@
       "file": "xisxwayland-2.toml",
       "size": 2069,
       "blake3": "1f0e22a3f3e2636ec648e299a17fa0675f2273afdbffeeb9d6f12d6176682c3b",
+      "store": {
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "xorg-xwininfo",
+      "version": "1.1.7",
+      "desc": "Command-line utility to print information about windows",
+      "deps": [
+        "glibc"
+      ],
+      "file": "xorg-xwininfo-1.1.7.toml",
+      "size": 818,
+      "blake3": "f38e79fe8ee0d78289dc5c8b043736a24e5307a113e5a6b9649d19725b20cf17",
       "store": {
         "license": "MIT"
       }
@@ -5543,6 +6207,34 @@
       "blake3": "6dd8dddd7f1f7803a9e78f237d4aa3a4b053418cf896990dcbaee6399dbdb9d5",
       "store": {
         "license": "MIT"
+      }
+    },
+    {
+      "name": "ydotool",
+      "version": "1.0.4",
+      "desc": "Generic Linux command-line automation tool",
+      "deps": [
+        "glibc"
+      ],
+      "file": "ydotool-1.0.4.toml",
+      "size": 1068,
+      "blake3": "0f3bc45e4a058e2d037c3b21decc3d2648605c17f8e6f3f6573d62679f71aa17",
+      "store": {
+        "license": "AGPL-3.0-or-later"
+      }
+    },
+    {
+      "name": "ytdlp-gui",
+      "version": "3.5.1",
+      "desc": "Rust GTK GUI for yt-dlp",
+      "deps": [
+        "glibc"
+      ],
+      "file": "ytdlp-gui-3.5.1.toml",
+      "size": 845,
+      "blake3": "fdf1edb79de65b394c44c14647f45b8be765e62518eb3470509f531ffad734ea",
+      "store": {
+        "license": "GPL-3.0-only"
       }
     },
     {

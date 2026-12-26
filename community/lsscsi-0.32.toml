@@ -1,0 +1,28 @@
+[package]
+name = "lsscsi"
+version = "0.32"
+release = 1
+arch = "x86_64"
+desc = "List SCSI devices"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["lsscsi"]
+conflicts = []
+
+[[source]]
+url = "https://deb.debian.org/debian/pool/main/l/lsscsi/lsscsi_0.32.orig.tar.gz"
+blake3 = "87e595545be634da4a50127f3b5b4888c8feef6880eaf3ebfea15a885829d11d"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\"",
+  "make",
+]
+check = ["BIN=$(find . -type f -perm -u+x -name lsscsi | head -n1); [ -n \"$BIN\" ] || { echo \"no lsscsi\" >&2; exit 1; }; LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 \"$BIN\" --version 2>&1 | grep -q \"0\\.32\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/lsscsi/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

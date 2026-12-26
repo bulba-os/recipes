@@ -1,0 +1,25 @@
+[package]
+name = "nano-syntax-highlighting"
+version = "2026.12.01"
+release = 1
+arch = "x86_64"
+desc = "Nano syntax highlighting definitions"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["nano-syntax-highlighting"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/galenguyer/nano-syntax-highlighting/archive/refs/tags/2026.12.01.tar.gz"
+blake3 = "bd44f1413e69930628941920b8e9267b693c43533437761a73a4438c369162e4"
+extract = true
+strip = 1
+
+[build]
+build = ["test -s c.nanorc"]
+check = ["test -s c.nanorc && grep -q \"^syntax \" c.nanorc"]
+install = [
+  "mkdir -p \"$DESTDIR/usr/share/nano\" && install -m644 *.nanorc \"$DESTDIR/usr/share/nano/\"",
+  "install -Dm644 \"license\" \"$DESTDIR/usr/share/licenses/nano-syntax-highlighting/license\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

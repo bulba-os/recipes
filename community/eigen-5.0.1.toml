@@ -1,0 +1,28 @@
+[package]
+name = "eigen"
+version = "5.0.1"
+release = 1
+arch = "x86_64"
+desc = "C++ template library for linear algebra"
+license = "MPL-2.0"
+deps = ["glibc"]
+provides = ["eigen"]
+conflicts = []
+
+[[source]]
+url = "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz"
+blake3 = "086707ed76b3942d6ad177c794099eea0cf34c9293bc0ab4847719e0e56b99d9"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" -DCMAKE_SYSROOT=\"$SYSROOT\" -DBUILD_TESTING=OFF",
+  "cmake --build build --parallel",
+]
+check = ["printf \"#include <Eigen/Core>\\nint main(){Eigen::Matrix2d m; return (int)m(0,0);}\\n\" > check.cpp && ${CXX:-c++} -I. -c check.cpp -o check.o && rm -f check.cpp check.o"]
+install = [
+  "DESTDIR=\"$DESTDIR\" cmake --install build",
+  "install -Dm644 \"COPYING.MPL2\" \"$DESTDIR/usr/share/licenses/eigen/COPYING.MPL2\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

@@ -1,0 +1,32 @@
+[package]
+name = "tailscale"
+version = "1.106.6"
+release = 1
+arch = "x86_64"
+desc = "Mesh VPN built on WireGuard (official static binaries)"
+license = "BSD-3-Clause"
+deps = ["glibc"]
+provides = ["tailscale", "tailscaled"]
+conflicts = []
+
+[[source]]
+url = "https://pkgs.tailscale.com/stable/tailscale_1.106.6_amd64.tgz"
+blake3 = "d02bc4d889958d890de1cc8d543bfaf33bf649d49f91b08522b4d8bfe4d5cf60"
+extract = true
+strip = 1
+
+[[source]]
+url = "https://raw.githubusercontent.com/tailscale/tailscale/v1.106.6/LICENSE"
+blake3 = "10c87ff0acb850dcca4219b8cf8d6d6cf04ee86a44cd7211fff836c13c0b9c89"
+dest = "LICENSE"
+extract = false
+
+[build]
+build = ["test -x tailscale && test -x tailscaled"]
+check = ["./tailscale version | head -n1 | grep -q '1.106.6'"]
+install = [
+  "install -Dm755 tailscale \"$DESTDIR/usr/bin/tailscale\" && install -Dm755 tailscaled \"$DESTDIR/usr/bin/tailscaled\"",
+  "install -d \"$DESTDIR/usr/lib/systemd/system\" && install -m644 systemd/tailscaled.service systemd/tailscale-online.target systemd/tailscale-wait-online.service \"$DESTDIR/usr/lib/systemd/system/\" && install -Dm644 systemd/tailscaled.defaults \"$DESTDIR/etc/default/tailscaled\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/tailscale/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

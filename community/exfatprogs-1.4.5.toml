@@ -1,0 +1,30 @@
+[package]
+name = "exfatprogs"
+version = "1.4.5"
+release = 1
+arch = "x86_64"
+desc = "Userspace utilities for exFAT filesystems"
+license = "GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["exfatprogs"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/exfatprogs/exfatprogs/archive/1.4.5.tar.gz"
+blake3 = "2c9a23c69d3c645a93d827de13a05ffd7ec958191b66ec1a185c8f5a72258da3"
+extract = true
+strip = 1
+
+[build]
+prepare = ["autoreconf -fi"]
+build = [
+  "./configure --prefix=\"$PREFIX\" --disable-nls --disable-rpath",
+  "make",
+]
+check = ["BIN=$(find . -type f -perm -u+x -name mkfs.exfat | head -n1); [ -n \"$BIN\" ] || { echo \"no mkfs.exfat\" >&2; exit 1; }; LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 \"$BIN\" --version 2>&1 | grep -qi exfat"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "patchelf --remove-rpath \"$DESTDIR/usr/sbin/mkfs.exfat\"",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/exfatprogs/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

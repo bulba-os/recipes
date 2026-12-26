@@ -1,0 +1,25 @@
+[package]
+name = "mdadm"
+version = "4.6"
+release = 1
+arch = "x86_64"
+desc = "Tool for managing software RAID"
+license = "GPL-2.0-only"
+deps = ["glibc"]
+provides = ["mdadm"]
+conflicts = []
+
+[[source]]
+url = "https://distfiles.alpinelinux.org/distfiles/edge/mdadm-4.6.tar.gz"
+blake3 = "b7482f4d48629d1c369b2f01ab97feb4a8f7d3347813018c004b3150eff459e1"
+extract = true
+strip = 1
+
+[build]
+build = ["make all UDEVDIR=/usr/lib/udev BINDIR=/usr/sbin CHECK_RUN_DIR=0"]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 ./mdadm --version 2>&1 | grep -qi mdadm"]
+install = [
+  "make UDEVDIR=/usr/lib/udev BINDIR=/usr/sbin CHECK_RUN_DIR=0 DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/mdadm/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

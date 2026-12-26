@@ -1,0 +1,29 @@
+[package]
+name = "xdg-user-dirs"
+version = "0.20"
+release = 1
+arch = "x86_64"
+desc = "Manage user directories"
+license = "MIT AND GPL-2.0-only"
+deps = ["glibc"]
+provides = ["xdg-user-dirs"]
+conflicts = []
+
+[[source]]
+url = "https://user-dirs.freedesktop.org/releases/xdg-user-dirs-0.20.tar.xz"
+blake3 = "cb95fa26bc741d1cea6abb3e15042deb89efe9a9ca41a0953da5a725c991f006"
+extract = true
+strip = 1
+
+[build]
+prepare = ["printf \"[binaries]\\nc = '%s'\\ncpp = '%s'\\npkg-config = '%s'\\n[properties]\\nneeds_exe_wrapper = true\\n\" \"${CC:-cc}\" \"${CXX:-c++}\" \"${PKG_CONFIG:-pkg-config}\" > cross.ini"]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup builddir --cross-file cross.ini --prefix=\"$PREFIX\" --buildtype=release --wrap-mode=nodownload -Ddocs=false",
+  "ninja -C builddir",
+]
+check = ["T=$(mktemp -d); printf 'XDG_DOCUMENTS_DIR=\"$HOME/Documents\"\\n' > \"$T/user-dirs.dirs\"; OUT=$(HOME=/tmp XDG_CONFIG_HOME=\"$T\" timeout 10 ./builddir/src/xdg-user-dir DOCUMENTS 2>/dev/null); rm -rf \"$T\"; printf \"%s\" \"$OUT\" | grep -q \"/Documents$\""]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C builddir",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/xdg-user-dirs/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

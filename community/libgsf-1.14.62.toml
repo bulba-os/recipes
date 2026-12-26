@@ -1,0 +1,32 @@
+[package]
+name = "libgsf"
+version = "1.14.62"
+release = 1
+arch = "x86_64"
+desc = "Structured File Library"
+license = "LGPL-2.1-only"
+deps = ["glibc", "glib", "libxml2", "zlib"]
+provides = ["libgsf"]
+conflicts = []
+
+[[source]]
+url = "https://download.gnome.org/sources/libgsf/1.14/libgsf-1.14.62.tar.xz"
+blake3 = "8ed41270a38bf7a6b584e33e0f545338dcd7fbfa50e8d3c71ade6bdc8f8849db"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --disable-nls --disable-gtk-doc",
+  "make",
+]
+check = ["LIB=$(find . -type f -name \"libgsf-1.so.*\" | head -n1); [ -n \"$LIB\" ] || { echo \"no libgsf\" >&2; exit 1; }; readelf -Ws \"$LIB\" | grep -q gsf_input_gio_new_for_path"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "patchelf --remove-rpath \"$DESTDIR/usr/bin/gsf\"",
+  "patchelf --remove-rpath \"$DESTDIR/usr/bin/gsf-office-thumbnailer\"",
+  "patchelf --remove-rpath \"$DESTDIR/usr/bin/gsf-vba-dump\"",
+  "patchelf --remove-rpath \"$DESTDIR/usr/lib/libgsf-1.so.114.0.62\"",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/libgsf/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

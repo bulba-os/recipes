@@ -1,0 +1,28 @@
+[package]
+name = "nlohmann-json"
+version = "3.12.0"
+release = 1
+arch = "x86_64"
+desc = "JSON for Modern C++"
+license = "MIT"
+deps = ["glibc"]
+provides = ["nlohmann-json"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/nlohmann/json/archive/v3.12.0/nlohmann-json-3.12.0.tar.gz"
+blake3 = "49337bc7bf6f77c878c0e55b956bdc680eb9a3af4511cc18dae15ecba82770f1"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" -DCMAKE_SYSROOT=\"$SYSROOT\" -DBUILD_TESTING=OFF -DJSON_BuildTests=OFF",
+  "cmake --build build --parallel",
+]
+check = ["printf '%s\\n' '#include <nlohmann/json.hpp>' 'int main(){nlohmann::json j = 1; return j.get<int>() == 1 ? 0 : 1;}' > check.cpp && ${CXX:-c++} -std=c++11 -Iinclude -c check.cpp -o check.o && rm -f check.cpp check.o"]
+install = [
+  "DESTDIR=\"$DESTDIR\" cmake --install build",
+  "install -Dm644 \"LICENSE.MIT\" \"$DESTDIR/usr/share/licenses/nlohmann-json/LICENSE.MIT\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

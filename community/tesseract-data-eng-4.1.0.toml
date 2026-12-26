@@ -1,0 +1,25 @@
+[package]
+name = "tesseract-data-eng"
+version = "4.1.0"
+release = 1
+arch = "x86_64"
+desc = "Tesseract OCR data for English"
+license = "Apache-2.0"
+deps = ["glibc"]
+provides = ["tesseract-data-eng"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/tesseract-ocr/tessdata/archive/4.1.0/tessdata-4.1.0.tar.gz"
+blake3 = "99e337ebcbbaa8f34a36a58877b56f540194632905c1a87d731ac6eb7fcf2f4e"
+extract = true
+strip = 1
+
+[build]
+build = ["test -s eng.traineddata"]
+check = ["test -s eng.traineddata && [ \"$(wc -c < eng.traineddata)\" -gt 100000 ]"]
+install = [
+  "install -Dm644 eng.traineddata \"$DESTDIR/usr/share/tessdata/eng.traineddata\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/tesseract-data-eng/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

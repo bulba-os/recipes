@@ -1,0 +1,27 @@
+[package]
+name = "steam"
+version = "1.0.0.87"
+release = 1
+arch = "x86_64"
+desc = "Valve Steam client launcher (official steam_latest.deb)"
+license = "LicenseRef-steam-subscriber-agreement"
+deps = ["glibc"]
+provides = ["steam"]
+conflicts = []
+
+[[source]]
+url = "https://repo.steampowered.com/steam/archive/stable/steam_latest.deb"
+blake3 = "dba5e8fc1bbd1634567d19a7d8deab17afc3339f66bbbff15e122149b874a729"
+extract = false
+
+[build]
+prepare = ["mkdir -p debroot && ar x steam_latest.deb && tar -xJf data.tar.xz -C debroot"]
+build = ["test -x debroot/usr/bin/steam"]
+check = ["sh -n debroot/usr/bin/steam && test -s debroot/usr/lib/steam/bootstraplinux_ubuntu12_32.tar.xz && grep -q 'steam' debroot/usr/bin/steam"]
+install = [
+  "cp -a debroot/usr \"$DESTDIR/\"",
+  "install -d \"$DESTDIR/lib/udev/rules.d\" && install -m644 debroot/lib/udev/rules.d/*.rules \"$DESTDIR/lib/udev/rules.d/\"",
+  "install -Dm644 \"debroot/usr/share/doc/steam-launcher/copyright\" \"$DESTDIR/usr/share/licenses/steam/copyright\"",
+  "install -Dm644 \"debroot/usr/share/doc/steam/steam_subscriber_agreement.txt.gz\" \"$DESTDIR/usr/share/licenses/steam/steam_subscriber_agreement.txt.gz\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

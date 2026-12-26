@@ -1,0 +1,29 @@
+[package]
+name = "ydotool"
+version = "1.0.4"
+release = 1
+arch = "x86_64"
+desc = "Generic Linux command-line automation tool"
+license = "AGPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["ydotool"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/ReimuNotMoe/ydotool/archive/refs/tags/v1.0.4.tar.gz"
+blake3 = "6a53ae567d3e7b33ef77cc1fa6de06f24a1b8c8fddb9cd06df376533cb01794f"
+extract = true
+strip = 1
+
+[build]
+prepare = ["sed -i '/add_subdirectory(manpage)/d' CMakeLists.txt"]
+build = [
+  "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" -DCMAKE_SYSROOT=\"$SYSROOT\" -DBUILD_TESTING=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+  "cmake --build build --parallel",
+]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 ./build/ydotool help 2>&1 | grep -q \"Usage: ydotool\""]
+install = [
+  "DESTDIR=\"$DESTDIR\" cmake --install build",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/ydotool/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

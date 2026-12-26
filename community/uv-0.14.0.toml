@@ -1,0 +1,31 @@
+[package]
+name = "uv"
+version = "0.14.0"
+release = 1
+arch = "x86_64"
+desc = "Extremely fast Python package and project manager (upstream binary release)"
+license = "Apache-2.0 OR MIT"
+deps = ["glibc"]
+provides = ["uv", "uvx"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz"
+blake3 = "0c3f1689a0da8d4d2e335ac4a17057a708f118d37898b899ee471b6e7a833e6b"
+extract = true
+strip = 1
+
+[[source]]
+url = "https://raw.githubusercontent.com/astral-sh/uv/0.14.0/LICENSE-MIT"
+blake3 = "934c34cdb5504b6ba740f2aef257315a9c1eaed815d548638c3a044413f8df60"
+dest = "LICENSE-MIT"
+extract = false
+
+[build]
+build = ["test -x uv && test -x uvx"]
+check = ["./uv --version | grep -q 'uv 0.14.0'"]
+install = [
+  "install -Dm755 uv \"$DESTDIR/usr/bin/uv\" && install -Dm755 uvx \"$DESTDIR/usr/bin/uvx\"",
+  "install -Dm644 \"LICENSE-MIT\" \"$DESTDIR/usr/share/licenses/uv/LICENSE-MIT\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

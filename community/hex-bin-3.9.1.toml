@@ -1,0 +1,30 @@
+[package]
+name = "hex-bin"
+version = "3.9.1"
+release = 1
+arch = "x86_64"
+desc = "Hex voice dictation app by Anomaly"
+license = "MIT"
+deps = ["glibc"]
+provides = ["hex-bin", "hex"]
+conflicts = []
+
+[[source]]
+url = "https://anoma.ly/release/hex/files/c954afdfa9cc596fe56c4b8cd4f7c48a72544ff62c453c1ab85669a2d8a5889e/hex"
+blake3 = "53827ffd1679207c4e1ef5247feb57081a6ddb568f3c7ce7b1451d185fabe4ba"
+extract = false
+
+[[source]]
+url = "https://raw.githubusercontent.com/anomalyco/hex/main/LICENSE"
+blake3 = "1d6c6200b53c87eed6e1a7ad0b09c3312a6808d693c1620beb8c47952e8bd518"
+dest = "LICENSE"
+extract = false
+
+[build]
+build = ["chmod +x hex && test -s hex"]
+check = ["./hex --version 2>&1 | grep -q 'hex 3.9.1'"]
+install = [
+  "install -Dm755 hex \"$DESTDIR/usr/bin/hex\"",
+  "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/hex-bin/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

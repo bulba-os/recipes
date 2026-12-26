@@ -1,0 +1,25 @@
+[package]
+name = "ytdlp-gui"
+version = "3.5.1"
+release = 1
+arch = "x86_64"
+desc = "Rust GTK GUI for yt-dlp"
+license = "GPL-3.0-only"
+deps = ["glibc"]
+provides = ["ytdlp-gui"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/BKSalman/ytdlp-gui/releases/download/v3.5.1/ytdlp-gui_3.5.1-1_amd64.deb"
+blake3 = "a86f2698da4508c365d76f9a8e639ebb7cd72bd718e449b596851f9d8757d2a6"
+extract = false
+
+[build]
+prepare = ["mkdir -p debroot && ar x ytdlp-gui_3.5.1-1_amd64.deb && tar -xJf data.tar.xz -C debroot"]
+build = ["test -x debroot/usr/bin/ytdlp-gui"]
+check = ["./debroot/usr/bin/ytdlp-gui --version 2>&1 | grep -q 'version: 3.5.1'"]
+install = [
+  "cp -a debroot/usr \"$DESTDIR/\"",
+  "install -Dm644 \"debroot/usr/share/doc/ytdlp-gui/copyright\" \"$DESTDIR/usr/share/licenses/ytdlp-gui/copyright\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

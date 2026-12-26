@@ -1,0 +1,29 @@
+[package]
+name = "sg3_utils"
+version = "1.48"
+release = 1
+arch = "x86_64"
+desc = "Utilities for SCSI devices"
+license = "BSD-2-Clause AND GPL-2.0-or-later"
+deps = ["glibc"]
+provides = ["sg3_utils"]
+conflicts = []
+
+[[source]]
+url = "https://deb.debian.org/debian/pool/main/s/sg3-utils/sg3-utils_1.48.orig.tar.xz"
+blake3 = "10a3b6b7e2158d784a3d6b12192e64dcd142f4a04e6dcae6420b265e9102eec0"
+extract = true
+strip = 1
+
+[build]
+build = [
+  "./configure --prefix=\"$PREFIX\" --disable-nls --disable-static",
+  "make",
+]
+check = ["BIN=$(find . -type f -perm -u+x -path \"*/.libs/sg_inq\" | head -n1); [ -n \"$BIN\" ] || { echo \"no sg_inq\" >&2; exit 1; }; LIB=$(dirname \"$(find . -type f -name \"libsgutils2.so.*\" | head -n1)\"); LD_LIBRARY_PATH=\"$LIB:$(dirname \"$BIN\"):$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 \"$BIN\" --version 2>&1 | grep -qiE \"sg_inq|Version string|2\\.48\""]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/sg3_utils/COPYING\"",
+  "install -Dm644 \"src/BSD_LICENSE\" \"$DESTDIR/usr/share/licenses/sg3_utils/BSD_LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

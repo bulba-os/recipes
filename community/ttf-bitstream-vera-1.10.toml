@@ -1,0 +1,25 @@
+[package]
+name = "ttf-bitstream-vera"
+version = "1.10"
+release = 1
+arch = "x86_64"
+desc = "Bitstream Vera fonts"
+license = "Bitstream-Vera"
+deps = ["glibc"]
+provides = ["ttf-bitstream-vera"]
+conflicts = []
+
+[[source]]
+url = "https://download.gnome.org/sources/ttf-bitstream-vera/1.10/ttf-bitstream-vera-1.10.tar.gz"
+blake3 = "df180582430d6b3aa7780545252a72976903f4b47157200439408d9005b774ac"
+extract = true
+strip = 1
+
+[build]
+build = ["test -s Vera.ttf"]
+check = ["FONT=$(find . -type f -name \"*.ttf\" | head -n1); [ -n \"$FONT\" ] && test -s \"$FONT\" && fc-scan --format \"%{family}\\n\" \"$FONT\" | grep -q ."]
+install = [
+  "mkdir -p \"$DESTDIR/usr/share/fonts/ttf-bitstream-vera\" && install -m644 *.ttf \"$DESTDIR/usr/share/fonts/ttf-bitstream-vera/\"",
+  "install -Dm644 \"COPYRIGHT.TXT\" \"$DESTDIR/usr/share/licenses/ttf-bitstream-vera/COPYRIGHT.TXT\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

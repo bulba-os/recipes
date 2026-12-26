@@ -1,0 +1,25 @@
+[package]
+name = "texinfo"
+version = "7.3"
+release = 1
+arch = "x86_64"
+desc = "GNU documentation system"
+license = "GPL-3.0-or-later"
+deps = ["glibc"]
+provides = ["texinfo"]
+conflicts = []
+
+[[source]]
+url = "https://ftpmirror.gnu.org/gnu/texinfo/texinfo-7.3.tar.xz"
+blake3 = "01eae8c848df2fbd6903aeba43fef7ac45a019b4c72d4cd853f9369404081025"
+extract = true
+strip = 1
+
+[build]
+build = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./configure --prefix=\"$PREFIX\" --disable-nls && LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" make"]
+check = ["BIN=$(find . -type f -perm -u+x -name ginstall-info | head -n1); [ -n \"$BIN\" ] || { echo \"no install-info\" >&2; exit 1; }; LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" timeout 10 \"$BIN\" --version 2>&1 | grep -qi \"install-info\""]
+install = [
+  "LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/texinfo/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]
