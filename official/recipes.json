@@ -76,8 +76,8 @@
         "ncurses"
       ],
       "file": "nano-9.3.toml",
-      "size": 609,
-      "blake3": "14db3c04be490e366aa1cea54d2f39f23070455cda58c0615bef053d6acc905c",
+      "size": 733,
+      "blake3": "686dad545c3258fe087bfbdbd9a28c5d870be42fcdddb1d41575b500e494d8cd",
       "store": {
         "license": "GPL-3.0-or-later"
       }
@@ -104,8 +104,8 @@
         "ncurses"
       ],
       "file": "tmux-3.8.toml",
-      "size": 509,
-      "blake3": "3365ad57980022788e49b5ed5f22914396cc55bea4aff1c34ea0dd4fdedb3dc5",
+      "size": 637,
+      "blake3": "5e31937771c8b16280888e86276aecc682bb036123a24ae0a600998c13d23487",
       "store": {
         "license": "ISC"
       }

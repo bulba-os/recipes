@@ -556,8 +556,8 @@
         "zstd"
       ],
       "file": "ccache-4.11.3.toml",
-      "size": 912,
-      "blake3": "2f18633d5a284ec8d9645b7095b56e26a1e07f5033736d3bdf07931535313595",
+      "size": 1320,
+      "blake3": "e55b18aef9872badb0bf4fa2866685cb5a93b94811c3636553e0c419fda42268",
       "store": {
         "license": "GPL-3.0-or-later"
       }
@@ -1633,12 +1633,11 @@
       "version": "2.5.2",
       "desc": "Find duplicate files in a directory tree",
       "deps": [
-        "glibc",
-        "ncurses"
+        "glibc"
       ],
       "file": "fdupes-2.5.2.toml",
-      "size": 766,
-      "blake3": "c054c9eff53b688b80b8fcdb2a55a97af15d25f6ba96804ce5934a2f4d938d93",
+      "size": 1999,
+      "blake3": "2a830990b4991a71318dcb409c57dd8a6a1399d05ed7d87fb78327a48823a478",
       "store": {
         "license": "MIT"
       }
@@ -1684,6 +1683,20 @@
       "blake3": "5960103ea46901585a47dee8e7047c644636eb7269616f263263166c58808727",
       "store": {
         "license": "GPL-3.0-or-later"
+      }
+    },
+    {
+      "name": "firefox",
+      "version": "162.0.2",
+      "desc": "Mozilla Firefox web browser (official Linux x86_64 tarball)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "firefox-162.0.2.toml",
+      "size": 2677,
+      "blake3": "7cba7500bebb190ae70f880e350f60c71aa67a5a3165ea08a4ff7071924bff41",
+      "store": {
+        "license": "MPL-2.0"
       }
     },
     {
@@ -2076,6 +2089,21 @@
       }
     },
     {
+      "name": "girara",
+      "version": "2026.07.18",
+      "desc": "GTK user interface library focusing on simplicity",
+      "deps": [
+        "glibc",
+        "glib"
+      ],
+      "file": "girara-2026.07.18.toml",
+      "size": 1302,
+      "blake3": "5def697b09fdd727d47561f59b7c88b17f41636e993fb620cd49554b2b08fd60",
+      "store": {
+        "license": "Zlib"
+      }
+    },
+    {
       "name": "git",
       "version": "2.56.1",
       "desc": "Distributed version control system",
@@ -2167,6 +2195,23 @@
       "blake3": "dd18c128e1d84172d14187dba4d4646abb4e7937a869c548d48d444021124903",
       "store": {
         "license": "MIT"
+      }
+    },
+    {
+      "name": "gtksourceview4",
+      "version": "4.8.4",
+      "desc": "Source code editing widget library for GTK 3",
+      "deps": [
+        "glibc",
+        "gtk+-3.0",
+        "libxml2",
+        "fribidi"
+      ],
+      "file": "gtksourceview4-4.8.4.toml",
+      "size": 2460,
+      "blake3": "96c3d45fd3e14b3f55ad4f0e4645b3bfb68a7a54d1e91c414a6a9957f914b22e",
+      "store": {
+        "license": "LGPL-2.1-or-later"
       }
     },
     {
@@ -3237,11 +3282,12 @@
       "version": "1.5.2",
       "desc": "High-productivity build system",
       "deps": [
-        "glibc"
+        "glibc",
+        "python3"
       ],
       "file": "meson-1.5.2.toml",
-      "size": 743,
-      "blake3": "0e121b13c6976b27522db3274f974ebc22df475e72691d9c80f02be8345f3791",
+      "size": 747,
+      "blake3": "6df187a29499c38dee038ced614c0e76f01ac7f3e12347376a14e2ebfc8eeed0",
       "store": {
         "license": "Apache-2.0"
       }
@@ -3389,6 +3435,23 @@
       "file": "most-5.2.0.toml",
       "size": 1709,
       "blake3": "46f21239a575d790341344b61cf54231829b61541736717bf4515bc9ec72f4b8",
+      "store": {
+        "license": "GPL-2.0-or-later"
+      }
+    },
+    {
+      "name": "mousepad",
+      "version": "0.6.2",
+      "desc": "Simple GTK text editor",
+      "deps": [
+        "glibc",
+        "gtk+-3.0",
+        "glib",
+        "gtksourceview4"
+      ],
+      "file": "mousepad-0.6.2.toml",
+      "size": 1344,
+      "blake3": "d61054d0208b6ab6a268ef580f672fb10a05973e5fcee565dd66a7ae1de32fc6",
       "store": {
         "license": "GPL-2.0-or-later"
       }
@@ -5762,6 +5825,39 @@
       }
     },
     {
+      "name": "vesktop",
+      "version": "1.7.0",
+      "desc": "Custom Discord desktop client (Electron)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "vesktop-1.7.0.toml",
+      "size": 7102,
+      "blake3": "9d6c3d6c4b8dfb6391ea7164598fc631f29a64f7e52d06c1897321aa1b226793",
+      "store": {
+        "license": "GPL-3.0-only"
+      }
+    },
+    {
+      "name": "viewnior",
+      "version": "1.8",
+      "desc": "Elegant GTK image viewer",
+      "deps": [
+        "glibc",
+        "gtk+-3.0",
+        "gdk-pixbuf",
+        "glib",
+        "exiv2",
+        "shared-mime-info"
+      ],
+      "file": "viewnior-1.8.toml",
+      "size": 1779,
+      "blake3": "143bf8e556bb3d52023abf414463d9ff3940e63d8ae2678a6a8aef80f2d0079e",
+      "store": {
+        "license": "GPL-3.0-or-later"
+      }
+    },
+    {
       "name": "vim",
       "version": "9.2.1571",
       "desc": "Vim text editor",
@@ -6010,6 +6106,22 @@
       }
     },
     {
+      "name": "xarchiver",
+      "version": "0.5.4.26",
+      "desc": "GTK frontend to command line archive tools",
+      "deps": [
+        "glibc",
+        "gtk+-3.0",
+        "glib"
+      ],
+      "file": "xarchiver-0.5.4.26.toml",
+      "size": 1124,
+      "blake3": "b90e69845f80004ba9619b6736e67b1dde91e0ed5ad11e00054f3a19ff702082",
+      "store": {
+        "license": "GPL-2.0-or-later"
+      }
+    },
+    {
       "name": "xdg-user-dirs",
       "version": "0.20",
       "desc": "Manage user directories",
@@ -6249,6 +6361,46 @@
       "blake3": "83564ced30a14fd8ce5268fc688c85192f58109adb896d612f401bb218fb2a9b",
       "store": {
         "license": "GPL-2.0-or-later"
+      }
+    },
+    {
+      "name": "zathura",
+      "version": "2026.10.23",
+      "desc": "Minimalistic document viewer",
+      "deps": [
+        "glibc",
+        "girara",
+        "gtk4.0",
+        "glib",
+        "cairo",
+        "json-glib-1.0",
+        "libmagic",
+        "sqlite3",
+        "libxxhash"
+      ],
+      "file": "zathura-2026.10.23.toml",
+      "size": 1467,
+      "blake3": "442edcd2fb6beed5a133d42f3523d2334aaecf4d6aa53e83dd2e76cebd6616fe",
+      "store": {
+        "license": "Zlib"
+      }
+    },
+    {
+      "name": "zathura-pdf-poppler",
+      "version": "2026.07.18",
+      "desc": "Poppler PDF plugin for zathura",
+      "deps": [
+        "glibc",
+        "zathura",
+        "girara",
+        "glib",
+        "poppler-glib"
+      ],
+      "file": "zathura-pdf-poppler-2026.07.18.toml",
+      "size": 1411,
+      "blake3": "09cb4702692e3977e18ae1dde96d0362959a60bd14eae32563c7db3d4dee6a45",
+      "store": {
+        "license": "Zlib"
       }
     },
     {

@@ -1,0 +1,34 @@
+[package]
+name = "mousepad"
+version = "0.6.2"
+release = 1
+arch = "x86_64"
+desc = "Simple GTK text editor"
+license = "GPL-2.0-or-later"
+deps = ["glibc", "gtk+-3.0", "glib", "gtksourceview4"]
+provides = ["mousepad"]
+conflicts = []
+
+[[source]]
+url = "https://archive.xfce.org/src/apps/mousepad/0.6/mousepad-0.6.2.tar.bz2"
+blake3 = "5ee8c6baa91e7730dfc528665c6409cb13385365b41f0f11ac14af0a1436103c"
+extract = false
+dest = "mousepad-0.6.2.tar.bz2"
+
+[build]
+prepare = [
+  "mkdir mousepad-src && tar -xjf mousepad-0.6.2.tar.bz2 -C mousepad-src --strip-components=1",
+]
+build = [
+  "cd mousepad-src && PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" ./configure --prefix=\"$PREFIX\" --libdir=\"$PREFIX/lib\" --disable-nls --disable-debug --enable-gtksourceview4 --disable-plugin-gspell --disable-plugin-shortcuts --disable-polkit --disable-schemas-compile",
+  "cd mousepad-src && make",
+]
+check = [
+  "cd mousepad-src && LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./mousepad/mousepad --version",
+]
+install = [
+  "cd mousepad-src && make DESTDIR=\"$DESTDIR\" install",
+  "for f in $(find \"$DESTDIR\" -type f); do if head -c 4 \"$f\" 2>/dev/null | grep -q ELF; then patchelf --remove-rpath \"$f\"; fi; done",
+  "install -Dm644 mousepad-src/COPYING \"$DESTDIR/usr/share/licenses/mousepad/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

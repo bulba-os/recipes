@@ -1,0 +1,46 @@
+[package]
+name = "zathura-pdf-poppler"
+version = "2026.07.18"
+release = 1
+arch = "x86_64"
+desc = "Poppler PDF plugin for zathura"
+license = "Zlib"
+deps = ["glibc", "zathura", "girara", "glib", "poppler-glib"]
+provides = ["zathura-pdf-poppler"]
+conflicts = []
+
+[[source]]
+url = "https://pwmt.org/projects/zathura-pdf-poppler/download/zathura-pdf-poppler-2026.07.18.tar.xz"
+blake3 = "13948e74754c5ee87bcecde79f2a441d7481903761883bf67c85edef60f636bc"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup builddir --cross-file cross.ini --prefix=\"$PREFIX\" --libdir=lib --buildtype=release --wrap-mode=nodownload -Dplugindir=/usr/lib/zathura",
+  "ninja -C builddir",
+]
+check = [
+  "test -f builddir/libpdf-poppler.so",
+  "LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" \"$SYSROOT/usr/bin/zathura\" --plugins-dir \"$PWD/builddir\" --version | grep -q 'pdf-poppler'",
+]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C builddir",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/zathura-pdf-poppler/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

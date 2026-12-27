@@ -17,5 +17,8 @@ strip = 1
 
 [build]
 build = ["./configure --prefix=\"$PREFIX\"", "make"]
-check = ["./tmux -V"]
-install = ["make DESTDIR=\"$DESTDIR\" install"]
+check = ["LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./tmux -V"]
+install = [
+  "make DESTDIR=\"$DESTDIR\" install",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/tmux/COPYING\"",
+]

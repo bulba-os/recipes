@@ -7,8 +7,8 @@ Signed catalogs of native BulbaOS recipes. Each catalog points to portable `reci
 - Repository: https://github.com/bulba-os/recipes
 - BulbaOS: https://github.com/bulba-os/bulbaos
 - Official recipes: [official/](official/), 9 recipes
-- Community recipes: [community/](community/), 436 recipes
-- Total: 445 recipes, 442 with a check phase
+- Community recipes: [community/](community/), 445 recipes
+- Total: 454 recipes, 451 with a check phase
 - Public keys: [keys/recipes-official.pub](keys/recipes-official.pub) and [keys/recipes-community.pub](keys/recipes-community.pub)
 
 BulbaOS ships this GitHub catalog as its default recipe source (`/etc/bulb/repos.json`).

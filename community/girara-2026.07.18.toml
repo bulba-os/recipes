@@ -1,0 +1,45 @@
+[package]
+name = "girara"
+version = "2026.07.18"
+release = 1
+arch = "x86_64"
+desc = "GTK user interface library focusing on simplicity"
+license = "Zlib"
+deps = ["glibc", "glib"]
+provides = ["girara"]
+conflicts = []
+
+[[source]]
+url = "https://pwmt.org/projects/girara/download/girara-2026.07.18.tar.xz"
+blake3 = "000a873795844da0cc51960fbe3c7ac158007d48e71ced810b1f70022f7005e1"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup builddir --cross-file cross.ini --prefix=\"$PREFIX\" --libdir=lib --buildtype=release --wrap-mode=nodownload -Ddefault_library=shared -Ddocs=disabled",
+  "ninja -C builddir",
+]
+check = [
+  "test -x builddir/tests/test_datastructures && LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib:$PWD/builddir\" ./builddir/tests/test_datastructures",
+]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C builddir",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/girara/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

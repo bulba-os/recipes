@@ -1,0 +1,59 @@
+[package]
+name = "viewnior"
+version = "1.8"
+release = 1
+arch = "x86_64"
+desc = "Elegant GTK image viewer"
+license = "GPL-3.0-or-later"
+deps = ["glibc", "gtk+-3.0", "gdk-pixbuf", "glib", "exiv2", "shared-mime-info"]
+provides = ["viewnior"]
+conflicts = []
+
+[[source]]
+url = "https://deb.debian.org/debian/pool/main/v/viewnior/viewnior_1.8.orig.tar.gz"
+blake3 = "88603735882bdbd1437b35081f8e7838cbe366b3f3e4944ecc6a35ea31183eb7"
+extract = true
+strip = 1
+
+[[source]]
+path = "port-to-gtk3.patch"
+blake3 = "8a6b6e98e49dd98ce92ac01edaa9327ab38df66c572ba933221b52bff11ce0a6"
+extract = false
+dest = "port-to-gtk3.patch"
+
+[[source]]
+path = "fix-build-with-exiv2.patch"
+blake3 = "876580c0e27e613fe18b5d2bab4c0c418e4dd7c5728abf0ed9adf04bdd09a6a9"
+extract = false
+dest = "fix-build-with-exiv2.patch"
+
+[build]
+prepare = [
+  "patch -p1 < port-to-gtk3.patch",
+  "patch -p1 < fix-build-with-exiv2.patch",
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup builddir --cross-file cross.ini --prefix=\"$PREFIX\" --libdir=lib --buildtype=release --wrap-mode=nodownload",
+  "ninja -C builddir",
+]
+check = [
+  "mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix && xvfb-run -a -s \"-screen 0 640x480x24 -extension GLX\" env LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./builddir/src/viewnior --version",
+]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C builddir",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/viewnior/COPYING\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

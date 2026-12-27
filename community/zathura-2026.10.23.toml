@@ -1,0 +1,45 @@
+[package]
+name = "zathura"
+version = "2026.10.23"
+release = 1
+arch = "x86_64"
+desc = "Minimalistic document viewer"
+license = "Zlib"
+deps = ["glibc", "girara", "gtk4.0", "glib", "cairo", "json-glib-1.0", "libmagic", "sqlite3", "libxxhash"]
+provides = ["zathura"]
+conflicts = []
+
+[[source]]
+url = "https://pwmt.org/projects/zathura/download/zathura-2026.10.23.tar.xz"
+blake3 = "1ba2a00df920e52a6baeb7d5e25eaf7e17fac23cdef2ffd860ea022fbb654809"
+extract = true
+strip = 1
+
+[build]
+prepare = [
+  """cat > cross.ini <<EOF
+[binaries]
+c = '${CC:-cc}'
+cpp = '${CXX:-c++}'
+ar = '$(command -v x86_64-buildroot-linux-gnu-ar 2>/dev/null || command -v ar)'
+pkg-config = 'pkg-config'
+
+[host_machine]
+system = 'linux'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF""",
+]
+build = [
+  "PKG_CONFIG_PATH=\"$SYSROOT/usr/share/pkgconfig\" meson setup builddir --cross-file cross.ini --prefix=\"$PREFIX\" --libdir=lib --buildtype=release --wrap-mode=nodownload -Dsynctex=disabled -Dseccomp=disabled -Dlandlock=disabled -Dmanpages=disabled -Dshell-completions=disabled -Dtests-x11=disabled -Dtests-wayland=disabled -Dconvert-icon=disabled",
+  "ninja -C builddir",
+]
+check = [
+  "LD_LIBRARY_PATH=\"$SYSROOT/lib:$SYSROOT/usr/lib\" ./builddir/zathura --version | grep -q 'zathura 2026.10.23'",
+]
+install = [
+  "DESTDIR=\"$DESTDIR\" meson install -C builddir",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/zathura/LICENSE\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

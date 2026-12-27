@@ -15,7 +15,14 @@ blake3 = "4f7d8658ff78757bc984a6e17c4f674527ad829af630ea37a1468eef80378579"
 extract = true
 strip = 1
 
+[[source]]
+url = "https://github.com/Cyan4973/xxHash/archive/v0.8.3.tar.gz"
+blake3 = "64073932284e6076cec589aefbff9df671f8a18042f9ba6474d295179bc5eed2"
+extract = false
+dest = "xxhash-v0.8.3.tar.gz"
+
 [build]
-build = ["cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DENABLE_DOCUMENTATION=OFF -DENABLE_TESTING=OFF -DREDIS_STORAGE_BACKEND=OFF -DHTTP_STORAGE_BACKEND=OFF", "cmake --build build --parallel"]
+prepare = ["mkdir -p xxhash-src && bsdtar -xf \"$SRC_DIR/xxhash-v0.8.3.tar.gz\" -C xxhash-src --strip-components 1"]
+build = ["cmake -S . -B build -DCMAKE_INSTALL_PREFIX=\"$PREFIX\" -DCMAKE_BUILD_TYPE=Release -DENABLE_DOCUMENTATION=OFF -DENABLE_TESTING=OFF -DREDIS_STORAGE_BACKEND=OFF -DHTTP_STORAGE_BACKEND=OFF -DDEP_BLAKE3=BUNDLED -DDEP_FMT=BUNDLED -DFETCHCONTENT_SOURCE_DIR_XXHASH=\"$PWD/xxhash-src\"", "cmake --build build --parallel"]
 check = ["./build/ccache --version", "printf 'int main(void){return 0;}\\n' > smoke.c && CCACHE_DIR=\"$PWD/.ccache\" ./build/ccache gcc -c smoke.c -o smoke.o"]
 install = ["cmake --install build", "install -Dm644 LICENSE.adoc \"$DESTDIR/usr/share/licenses/ccache/LICENSE\""]

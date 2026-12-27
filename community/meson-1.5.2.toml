@@ -5,7 +5,7 @@ release = 1
 arch = "x86_64"
 desc = "High-productivity build system"
 license = "Apache-2.0"
-deps = ["glibc"]
+deps = ["glibc", "python3"]
 provides = ["meson"]
 conflicts = []
 
@@ -17,4 +17,8 @@ strip = 1
 
 [build]
 check = ["python3 meson.py --version", "python3 meson.py setup --help | grep -q builddir"]
-install = ["python3 -m pip install --no-index --no-build-isolation --disable-pip-version-check --break-system-packages --ignore-installed --no-compile --prefix=\"$DESTDIR$PREFIX\" .", "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/meson/COPYING\""]
+install = [
+  "python3 setup.py install --prefix=\"$PREFIX\" --root=\"$DESTDIR\" --no-compile",
+  "sed -i '1s|^#!.*|#!/usr/bin/env python3|' \"$DESTDIR$PREFIX/bin/meson\"",
+  "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/meson/COPYING\"",
+]

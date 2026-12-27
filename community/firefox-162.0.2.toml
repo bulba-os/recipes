@@ -1,0 +1,46 @@
+[package]
+name = "firefox"
+version = "162.0.2"
+release = 1
+arch = "x86_64"
+desc = "Mozilla Firefox web browser (official Linux x86_64 tarball)"
+license = "MPL-2.0"
+deps = ["glibc"]
+provides = ["firefox"]
+conflicts = []
+
+[[source]]
+url = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/linux-x86_64/en-US/firefox-162.0.2.tar.xz"
+blake3 = "a35d04876624eb994ca0e542ec1466c3d23fe1302e0b846819a606b12e6b7c27"
+extract = true
+strip = 1
+
+[[source]]
+url = "https://www.mozilla.org/media/MPL/2.0/index.txt"
+blake3 = "7ad11002cb765572342fc15096832825a9071dfc7f4f427d92c6906d83ea9b54"
+dest = "MPL-2.0.txt"
+extract = false
+
+[build]
+prepare = [
+  "patchelf --remove-rpath updater libonnxruntime.so",
+  "cat > firefox.sh <<'SH'\n#!/bin/sh\nif [ -n \"${WAYLAND_DISPLAY:-}\" ] && [ \"${XDG_SESSION_TYPE:-}\" != \"x11\" ]; then\n  export MOZ_ENABLE_WAYLAND=\"${MOZ_ENABLE_WAYLAND:-1}\"\nfi\nexec /usr/lib/firefox/firefox \"$@\"\nSH",
+  "cat > firefox.desktop <<'DESKTOP'\n[Desktop Entry]\nType=Application\nName=Firefox\nGenericName=Web Browser\nComment=Browse the World Wide Web\nExec=firefox %u\nIcon=firefox\nTerminal=false\nCategories=Network;WebBrowser;\nMimeType=text/html;text/xml;application/xhtml+xml;application/vnd.mozilla.xul+xml;x-scheme-handler/http;x-scheme-handler/https;\nStartupNotify=true\nStartupWMClass=firefox\nDESKTOP",
+]
+build = ["test -x firefox && test -f libxul.so"]
+check = [
+  "sh -n firefox.sh && grep -q 'MOZ_ENABLE_WAYLAND' firefox.sh",
+  "./firefox --version 2>&1 | grep -q 'Mozilla Firefox 162.0.2'",
+]
+install = [
+  "install -d \"$DESTDIR/usr/lib/firefox\" && cp -a . \"$DESTDIR/usr/lib/firefox/\" && rm -f \"$DESTDIR/usr/lib/firefox/firefox.sh\" \"$DESTDIR/usr/lib/firefox/firefox.desktop\" \"$DESTDIR/usr/lib/firefox/MPL-2.0.txt\"",
+  "install -Dm755 firefox.sh \"$DESTDIR/usr/bin/firefox\"",
+  "install -Dm644 firefox.desktop \"$DESTDIR/usr/share/applications/firefox.desktop\"",
+  "install -Dm644 browser/chrome/icons/default/default128.png \"$DESTDIR/usr/share/icons/hicolor/128x128/apps/firefox.png\"",
+  "install -Dm644 browser/chrome/icons/default/default64.png \"$DESTDIR/usr/share/icons/hicolor/64x64/apps/firefox.png\"",
+  "install -Dm644 browser/chrome/icons/default/default48.png \"$DESTDIR/usr/share/icons/hicolor/48x48/apps/firefox.png\"",
+  "install -Dm644 browser/chrome/icons/default/default32.png \"$DESTDIR/usr/share/icons/hicolor/32x32/apps/firefox.png\"",
+  "install -Dm644 browser/chrome/icons/default/default16.png \"$DESTDIR/usr/share/icons/hicolor/16x16/apps/firefox.png\"",
+  "install -Dm644 \"MPL-2.0.txt\" \"$DESTDIR/usr/share/licenses/firefox/MPL-2.0.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]
