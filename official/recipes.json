@@ -111,6 +111,20 @@
       }
     },
     {
+      "name": "winboat",
+      "version": "0.9.2",
+      "desc": "Run Windows apps on Linux (WinBoat desktop app, official .deb payload)",
+      "deps": [
+        "glibc"
+      ],
+      "file": "winboat-0.9.2.toml",
+      "size": 2019,
+      "blake3": "0edd46894c491a9417eaee95c9e49fb588f0e75216de2707d1043fe1fd29f824",
+      "store": {
+        "license": "MIT"
+      }
+    },
+    {
       "name": "zoxide",
       "version": "0.10.0",
       "desc": "Smarter cd command for navigating directories",

@@ -1,0 +1,42 @@
+[package]
+name = "winboat"
+version = "0.9.2"
+release = 1
+arch = "x86_64"
+desc = "Run Windows apps on Linux (WinBoat desktop app, official .deb payload)"
+license = "MIT"
+deps = ["glibc"]
+provides = ["winboat"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/winboat-org/winboat/releases/download/v0.9.2/winboat-0.9.2-amd64.deb"
+blake3 = "623889e25be6f7905b5289760c7b42f0d78e566b2a0ec048eec0ce3e9d1c554b"
+extract = false
+
+[[source]]
+url = "https://raw.githubusercontent.com/winboat-org/winboat/v0.9.2/LICENSE"
+blake3 = "0661d3dadb8befbc32be6bfebb5dbb987e0312b2d7e51cc5dee333d08edc4bdd"
+dest = "LICENSE"
+extract = false
+
+[build]
+prepare = [
+  "mkdir -p debroot && ar x winboat-0.9.2-amd64.deb && tar -xJf data.tar.xz -C debroot",
+  "sed -i 's|^Exec=/opt/winboat/winboat %U$|Exec=winboat %U|' debroot/usr/share/applications/winboat.desktop",
+]
+build = [
+  "test -x debroot/opt/winboat/winboat && test -s debroot/opt/winboat/resources/app.asar && test -s debroot/usr/share/applications/winboat.desktop && test -s debroot/usr/share/icons/hicolor/scalable/apps/winboat.svg",
+]
+check = [
+  "grep -a -q 'new WinboatVersion(\"0.9.2\")' debroot/opt/winboat/resources/app.asar",
+  "grep -q '^Exec=winboat %U$' debroot/usr/share/applications/winboat.desktop && grep -q '^Icon=winboat$' debroot/usr/share/applications/winboat.desktop",
+  "grep -q '^Name=winboat$' debroot/usr/share/applications/winboat.desktop && grep -q '<svg' debroot/usr/share/icons/hicolor/scalable/apps/winboat.svg",
+]
+install = [
+  "install -d \"$DESTDIR/opt/winboat\" && cp -a debroot/opt/winboat/. \"$DESTDIR/opt/winboat/\"",
+  "chmod 0755 \"$DESTDIR/opt/winboat/winboat\" \"$DESTDIR/opt/winboat/chrome-sandbox\"",
+  "install -Dm644 debroot/usr/share/applications/winboat.desktop \"$DESTDIR/usr/share/applications/winboat.desktop\"",
+  "install -Dm644 debroot/usr/share/icons/hicolor/scalable/apps/winboat.svg \"$DESTDIR/usr/share/icons/hicolor/scalable/apps/winboat.svg\"",
+  "install -Dm644 LICENSE \"$DESTDIR/usr/share/licenses/winboat/LICENSE\"",
+]

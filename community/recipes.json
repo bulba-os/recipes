@@ -5832,8 +5832,8 @@
         "glibc"
       ],
       "file": "vesktop-1.7.0.toml",
-      "size": 7102,
-      "blake3": "9d6c3d6c4b8dfb6391ea7164598fc631f29a64f7e52d06c1897321aa1b226793",
+      "size": 7230,
+      "blake3": "2b8cd0f199d827ec4c7743b38c72aeefcc276b7be630fdf085bd693f0f31270b",
       "store": {
         "license": "GPL-3.0-only"
       }
