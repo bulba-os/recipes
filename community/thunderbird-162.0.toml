@@ -1,0 +1,46 @@
+[package]
+name = "thunderbird"
+version = "162.0"
+release = 1
+arch = "x86_64"
+desc = "Mozilla Thunderbird email and calendar client (official Linux x86_64 tarball)"
+license = "MPL-2.0"
+deps = ["glibc"]
+provides = ["thunderbird"]
+conflicts = []
+
+[[source]]
+url = "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/linux-x86_64/en-US/thunderbird-162.0.tar.xz"
+blake3 = "5526af83bad0eb31971d84a86fbba1ee7aa33ddd1f713ad79f32abe362d456d4"
+extract = true
+strip = 1
+
+[[source]]
+url = "https://www.mozilla.org/media/MPL/2.0/index.txt"
+blake3 = "7ad11002cb765572342fc15096832825a9071dfc7f4f427d92c6906d83ea9b54"
+dest = "MPL-2.0.txt"
+extract = false
+
+[build]
+prepare = [
+  "patchelf --remove-rpath updater",
+  "cat > thunderbird.sh <<'SH'\n#!/bin/sh\nexec /usr/lib/thunderbird/thunderbird \"$@\"\nSH",
+  "cat > thunderbird.desktop <<'DESKTOP'\n[Desktop Entry]\nType=Application\nName=Thunderbird\nGenericName=Mail Client\nComment=Read and write mail, manage calendar and feeds\nExec=thunderbird %u\nIcon=thunderbird\nTerminal=false\nCategories=Network;Email;Calendar;News;\nMimeType=message/rfc822;text/calendar;x-scheme-handler/mailto;\nStartupNotify=true\nStartupWMClass=thunderbird\nDESKTOP",
+]
+build = ["test -x thunderbird && test -f libxul.so"]
+check = [
+  "sh -n thunderbird.sh && grep -q '/usr/lib/thunderbird/thunderbird' thunderbird.sh",
+  "./thunderbird --version 2>&1 | grep -q 'Mozilla Thunderbird 162.0'",
+]
+install = [
+  "install -d \"$DESTDIR/usr/lib/thunderbird\" && cp -a . \"$DESTDIR/usr/lib/thunderbird/\" && rm -f \"$DESTDIR/usr/lib/thunderbird/thunderbird.sh\" \"$DESTDIR/usr/lib/thunderbird/thunderbird.desktop\" \"$DESTDIR/usr/lib/thunderbird/MPL-2.0.txt\"",
+  "install -Dm755 thunderbird.sh \"$DESTDIR/usr/bin/thunderbird\"",
+  "install -Dm644 thunderbird.desktop \"$DESTDIR/usr/share/applications/thunderbird.desktop\"",
+  "install -Dm644 chrome/icons/default/default128.png \"$DESTDIR/usr/share/icons/hicolor/128x128/apps/thunderbird.png\"",
+  "install -Dm644 chrome/icons/default/default64.png \"$DESTDIR/usr/share/icons/hicolor/64x64/apps/thunderbird.png\"",
+  "install -Dm644 chrome/icons/default/default48.png \"$DESTDIR/usr/share/icons/hicolor/48x48/apps/thunderbird.png\"",
+  "install -Dm644 chrome/icons/default/default32.png \"$DESTDIR/usr/share/icons/hicolor/32x32/apps/thunderbird.png\"",
+  "install -Dm644 chrome/icons/default/default16.png \"$DESTDIR/usr/share/icons/hicolor/16x16/apps/thunderbird.png\"",
+  "install -Dm644 MPL-2.0.txt \"$DESTDIR/usr/share/licenses/thunderbird/MPL-2.0.txt\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

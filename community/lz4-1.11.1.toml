@@ -17,4 +17,5 @@ strip = 1
 
 [build]
 build = ["make"]
+check = ["BIN=$(find . -maxdepth 3 -type f -perm -u+x -name lz4 | head -n1); [ -n \"$BIN\" ] || exit 1; \"$BIN\" --version | grep -q 'LZ4 command line interface'"]
 install = ["make PREFIX=\"$PREFIX\" DESTDIR=\"$DESTDIR\" install"]

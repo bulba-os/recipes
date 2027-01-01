@@ -17,4 +17,5 @@ strip = 1
 
 [build]
 build = ["sh configure --prefix=\"$PREFIX\" --with-regex=posix", "make"]
+check = ["./less --version | grep -q 'less 710'"]
 install = ["make DESTDIR=\"$DESTDIR\" install"]

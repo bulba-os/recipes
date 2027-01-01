@@ -1,0 +1,42 @@
+[package]
+name = "element-desktop"
+version = "1.12.38"
+release = 1
+arch = "x86_64"
+desc = "Element secure messaging and chat client (official .deb payload)"
+license = "AGPL-3.0-only"
+deps = ["glibc"]
+provides = ["element-desktop", "element"]
+conflicts = []
+
+[[source]]
+url = "https://packages.element.io/debian/pool/main/e/element-desktop/element-desktop_1.12.38_amd64.deb"
+blake3 = "c874ea887d6b6e4bd1790f6013fe0663263e846f836faf699530dd4e922357df"
+extract = false
+
+[[source]]
+url = "https://raw.githubusercontent.com/element-hq/element-desktop/develop/LICENSE-AGPL-3.0"
+blake3 = "319eb5c963a9bffc730b6db8b1da8c2c2520603c2484a4ad1553341692a2750d"
+dest = "LICENSE-AGPL-3.0"
+extract = false
+
+[build]
+prepare = [
+  "mkdir -p debroot && ar x element-desktop_1.12.38_amd64.deb && tar -xJf data.tar.xz -C debroot",
+  "patchelf --remove-rpath debroot/opt/Element/element-desktop debroot/opt/Element/libffmpeg.so",
+  "cat > element-desktop.sh <<'SH'\n#!/bin/sh\nexport LD_LIBRARY_PATH=\"/usr/lib/element-desktop${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\nexec /usr/lib/element-desktop/element-desktop --ozone-platform-hint=auto \"$@\"\nSH",
+  "cat > element-desktop.desktop <<'DESKTOP'\n[Desktop Entry]\nType=Application\nName=Element\nGenericName=Chat Client\nComment=Secure messaging and chat\nExec=element-desktop %U\nIcon=element-desktop\nTerminal=false\nCategories=Network;InstantMessaging;Chat;\nMimeType=x-scheme-handler/io.element.desktop;x-scheme-handler/element;\nStartupNotify=true\nStartupWMClass=element-desktop\nDESKTOP",
+]
+build = ["test -x debroot/opt/Element/element-desktop && test -f debroot/opt/Element/resources/app.asar"]
+check = [
+  "sh -n element-desktop.sh && grep -q -- '--ozone-platform-hint=auto' element-desktop.sh",
+  "grep -a -q '1.12.38' debroot/opt/Element/resources/app.asar",
+]
+install = [
+  "install -d \"$DESTDIR/usr/lib/element-desktop\" && cp -a debroot/opt/Element/. \"$DESTDIR/usr/lib/element-desktop/\"",
+  "install -Dm755 element-desktop.sh \"$DESTDIR/usr/bin/element-desktop\"",
+  "install -Dm644 element-desktop.desktop \"$DESTDIR/usr/share/applications/element-desktop.desktop\"",
+  "install -Dm644 debroot/usr/share/icons/hicolor/512x512/apps/element-desktop.png \"$DESTDIR/usr/share/icons/hicolor/512x512/apps/element-desktop.png\"",
+  "install -Dm644 LICENSE-AGPL-3.0 \"$DESTDIR/usr/share/licenses/element-desktop/LICENSE-AGPL-3.0\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]

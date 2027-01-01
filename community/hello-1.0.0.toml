@@ -10,8 +10,9 @@ provides = ["hello"]
 conflicts = []
 
 [[source]]
-path = "hello.c"
+url = "https://raw.githubusercontent.com/bulba-os/bulbaos/06d8e2db04a55aac4d07bc1b7227276747a3d21f/recipes/hello/hello.c"
 blake3 = "0f23b267b577af0992cf20e83172e8a0c92359ed85598176141856c46c6a68c3"
+dest = "hello.c"
 extract = false
 
 [build]

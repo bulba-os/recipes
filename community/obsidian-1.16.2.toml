@@ -1,0 +1,42 @@
+[package]
+name = "obsidian"
+version = "1.16.2"
+release = 1
+arch = "x86_64"
+desc = "Obsidian Markdown knowledge base (proprietary Electron app, upstream tarball)"
+license = "LicenseRef-Obsidian"
+deps = ["glibc"]
+provides = ["obsidian"]
+conflicts = []
+
+[[source]]
+url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/obsidian-1.16.2.tar.gz"
+blake3 = "b0f051c6a249fdcf1fbef073dbebfb5d7d271554a131b7ad0128f81ff313d7c4"
+extract = true
+strip = 1
+
+[[source]]
+url = "https://obsidian.md/eula"
+blake3 = "b0a89a72d5e6caf63999e0e4e35df9739e737642a65bb286a2c881081875a9f5"
+dest = "Obsidian-EULA.html"
+extract = false
+
+[build]
+prepare = [
+  "patchelf --remove-rpath obsidian libffmpeg.so",
+  "cat > obsidian.sh <<'SH'\n#!/bin/sh\nexport LD_LIBRARY_PATH=\"/usr/lib/obsidian${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\nexec /usr/lib/obsidian/obsidian --ozone-platform-hint=auto \"$@\"\nSH",
+  "cat > obsidian.desktop <<'DESKTOP'\n[Desktop Entry]\nType=Application\nName=Obsidian\nGenericName=Markdown Notes\nComment=Markdown-based knowledge base and note taking\nExec=obsidian %U\nIcon=obsidian\nTerminal=false\nCategories=Office;TextEditor;Utility;\nMimeType=x-scheme-handler/obsidian;text/markdown;\nStartupNotify=true\nStartupWMClass=obsidian\nDESKTOP",
+]
+build = ["test -x obsidian && test -f resources/obsidian.asar"]
+check = [
+  "sh -n obsidian.sh && grep -q -- '--ozone-platform-hint=auto' obsidian.sh",
+  "grep -a -q '1.16.2' resources/obsidian.asar",
+]
+install = [
+  "install -d \"$DESTDIR/usr/lib/obsidian\" && cp -a . \"$DESTDIR/usr/lib/obsidian/\" && rm -f \"$DESTDIR/usr/lib/obsidian/obsidian.sh\" \"$DESTDIR/usr/lib/obsidian/obsidian.desktop\" \"$DESTDIR/usr/lib/obsidian/Obsidian-EULA.html\"",
+  "install -Dm755 obsidian.sh \"$DESTDIR/usr/bin/obsidian\"",
+  "install -Dm644 obsidian.desktop \"$DESTDIR/usr/share/applications/obsidian.desktop\"",
+  "install -Dm644 resources/icon.png \"$DESTDIR/usr/share/icons/hicolor/512x512/apps/obsidian.png\"",
+  "install -Dm644 Obsidian-EULA.html \"$DESTDIR/usr/share/licenses/obsidian/Obsidian-EULA.html\"",
+  "rm -rf \"$DESTDIR/usr/share/info/dir\"",
+]
